@@ -139,3 +139,37 @@ Una búsqueda individual posterior permitió resolver varios estados preliminare
 
 ### Estado corregido
 La mayor parte de las recetas marcadas inicialmente como no localizadas ya tiene correspondencia. Permanecen abiertos: la equivalencia Garden Soup/Garden Salad por versión; ingredientes completos de Dim sum; confirmación independiente de Three Cup Chicken; y las listas de ingredientes de Spaghetti Carbonara y Spaghetti Bolognese. Las recetas de Gamezebo siguen siendo una fuente válida para conservar los datos de partida, pero no todas han sido verificadas con una fuente primaria.
+
+
+## Adenda 2 — contraste con archivo fechado de junio de 2009
+
+La apertura del archivo histórico de Play Hard, Work Harder permitió recuperar la tabla de platos completa y no solo el fragmento que aparecía en resultados de búsqueda. La página está fechada el 29-06-2009 y presenta una tabla de niveles y cantidades de ingredientes por plato. Es una fuente comunitaria contemporánea, no un archivo oficial de Playfish.
+
+Fuente: https://lhyw.wordpress.com/2009/06/29/ (secciones de platos en líneas 34–305).
+
+### Recetas que quedan corroboradas por el archivo de 2009
+- **Chicken and Leek Soup:** Chicken ×10, Leek ×20 (Leek repetido en dos entradas).
+- **Garden Salad:** Salad, Tomato y Egg; coincide con los ingredientes de Gamezebo bajo el nombre Garden Soup. La evidencia apoya una relación de nombre/versión, pero no demuestra por sí sola que ambos nombres fueran oficiales.
+- **Margarita Pizza:** Cheese, Tomato, Flour.
+- **Spaghetti Carbonara:** Pasta, Bacon, Egg.
+- **Spaghetti Bolognese:** Pasta, Beef, Tomato.
+- **Tuna Steak with Vegetables:** Tuna, Potato, Carrot.
+- **Tuna Sushi:** el archivo de junio de 2009 registra Tuna ×2 y Rice. Gamezebo posterior y la tabla actual de la wiki registran Tuna, Rice y Wasabi. Es una discrepancia real entre etapas/fuentes; no sustituir una lista por otra.
+- **Vegetarian Fried Rice:** Rice, Tofu, Leek y Mushroom.
+- **Lobster:** Lobster, Butter y Salad; confirma que la lectura anterior de Soda/Bowling Alley era incorrecta para esta receta.
+- **Yakibuta Ramen:** Noodle, Pork y Onion. La wiki posterior escribe Noodles.
+- **Mapo Tofu:** Tofu, Rice y Chili.
+
+El mismo archivo de junio de 2009 presenta 17 starters, 22 mains, 14 desserts y 10 drinks. Gamezebo presenta más recetas en su guía posterior (19 starters, 27 mains, 17 desserts y 14 drinks), por lo que no se deben mezclar cantidades ni asumir que una lista representa todas las versiones.
+
+### Hallazgo adicional sobre cantidades de mejora
+
+La tabla de 2009 indica cantidades por ingrediente en el contexto de niveles del plato, por ejemplo Tomato and Basil Soup: Tomato ×20 y Basil ×10; Pea and Bacon Soup: Peas ×20 y Bacon ×10; Espresso: Coffee Beans ×20 y Water ×10. Estas cifras no son necesariamente la lista mínima de ingredientes para desbloquear la receta. Deben guardarse en una tabla de progresión/mejora separada, vinculada a la versión y al nivel que describe la fuente. No trasladarlas a ingredient_list_source del catálogo maestro.
+
+### Correcciones al estado de pendientes
+
+- Spaghetti Carbonara y Spaghetti Bolognese: existencia e ingredientes corroborados por fuente comunitaria fechada de 2009; la wiki actual no las muestra en el índice consultado. Registrar como **históricas 2009, no presentes en el índice actual consultado**.
+- Three Cup Chicken: continúa pendiente de fuente secundaria independiente.
+- Dim sum: existencia corroborada, ingredientes completos pendientes.
+- Garden Soup/Garden Salad: composición coincide, equivalencia exacta de nombre/versiones pendiente.
+- Tuna Sushi: discrepancia de composición por fecha/fuente abierta.

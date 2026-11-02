@@ -1,35 +1,32 @@
-# Catálogo de recetas e ingredientes
+# Transcripción histórica ampliada de recetas
 
-## Alcance de esta entrega
-
-Primer corte estructurado del catálogo. Incluye recetas de muestra de las cuatro categorías, ingredientes normalizados, relaciones receta-ingrediente y progresión de nivel del plato. No representa todavía el catálogo completo de todas las versiones 2009–2012.
+Fuente: https://restaurantcity.fandom.com/wiki/Recipes (consulta 2026-11-02). Wiki comunitaria, no volcado oficial ni tabla de una build concreta.
 
 ## Archivos
+- `starter_recipes_historical.csv`: primera carga, ahora marcada como histórica/no definitiva por errores y omisiones detectados al cotejar la fuente.
+- `main_recipes_historical.csv`: transcripción de filas Main visibles en el extracto.
+- `dessert_recipes_historical.csv`: transcripción de filas Dessert visibles en el extracto.
+- `drink_recipes_historical.csv`: transcripción parcial de filas Drink visibles en el extracto.
+- `smoothie_station.csv`: cadena especial de diez recetas y efectos de dominio.
+- `availability_rules.md`: reglas y cautelas de clasificación.
 
-- `recipes.csv`: una fila por receta; categoría, disponibilidad, cookbook, nivel inicial y condición de desbloqueo cuando está documentada.
-- `ingredients.csv`: catálogo maestro de ingredientes conocidos en las recetas incorporadas. No es todavía el inventario completo de 101 ingredientes.
-- `recipe_ingredients.csv`: relación normalizada receta/ingrediente. `recipe_quantity` cuenta apariciones del ingrediente en los slots de la tabla de recetas; no debe interpretarse como cantidades culinarias.
-- `dish_levels.csv`: títulos, puntos Gourmet por cliente y puntos concedidos al subir de nivel.
+## Semántica
+- `free_start`: entregada al iniciar.
+- `free_unlock_level_9`: bebida entregada al desbloquear servicio de bebidas en nivel 9.
+- `permanent`: sin asterisco en la tabla actual de la wiki.
+- `limited`: con asterisco en la tabla actual; no representa fecha exacta ni build.
+- `smoothie_station`: vinculada a la estación especial; no implica disponibilidad actual.
 
-## Interpretación de cantidades
+Los ingredientes se serializan en orden y separados por punto y coma. Se conservan duplicados como slots independientes. No son cantidades para subir de nivel.
 
-Hay dos conceptos diferentes:
+## Limitaciones
+Esta carga **no es todavía un catálogo histórico cerrado**. La extracción HTML de la wiki pierde celdas o presenta ingredientes/cookbooks incompletos. Ejemplos: Tomato and Basil Soup, Carolina Hush Puppies, Waldorf Salad, Lobster y varias recetas limitadas. No completar huecos por intuición.
 
-1. **Composición/lista de receta:** los ingredientes que aparecen en la tabla de recetas. Cuando un ingrediente aparece repetido, se conserva la multiplicidad.
-2. **Mejora del plato:** la wiki de cada plato puede indicar cuántas unidades de cada ingrediente hacen falta para alcanzar nivel 10. En los casos con página individual consultada se registran diez unidades por ingrediente. Para otras recetas, `level_10_upgrade_quantity=10` queda marcado como `rule_inferred`, no como dato confirmado para esa receta.
+El asterisco clasifica la tabla comunitaria actual, no fecha la disponibilidad entre 2009 y 2012. Para fechar eventos se necesitan anuncios archivados, posts oficiales, capturas o datos de cliente/servidor.
 
-No se calcula un consumo por cada nivel intermedio sin evidencia. La tabla de progresión contiene GP, no una tabla de coste de ingredientes por nivel.
-
-## Estados de evidencia
-
-- `corroborated`: dato respaldado por una página de catálogo y/o página individual.
-- `provisional`: dato transcrito de una fuente comunitaria o secundaria, pendiente de contraste por build.
-- `rule_inferred`: valor derivado de una regla general y aún no confirmado en la página individual de la receta.
-- `confirmed_individual_page`: cantidad o ingrediente explícitamente indicado en una página individual de plato.
-
-## Advertencias de calidad
-
-- La tabla de Tomato and Basil Soup se representa de forma incompleta en el extracto consultado: aparece Tomato, aunque el nombre del plato menciona Basil. No inventar el slot faltante; queda señalado para verificación.
-- Las recetas marcadas como free comienzan en nivel 1 según la wiki; muchas otras empiezan en nivel 0 y deben llegar al nivel 1 antes de servirse.
-- Las recetas de tiempo limitado deben registrarse con su ventana temporal real cuando se consiga evidencia fechada.
-- Los nombres y cantidades pueden cambiar entre revisiones de la wiki o builds del juego. Añadir versión, fecha y fuente por registro antes de convertirlos en datos definitivos.
+## Validación pendiente
+1. Corregir filas incompletas mediante páginas individuales/capturas originales.
+2. Recuperar filas restantes de Drink y recetas de eventos/promociones no visibles en el extracto.
+3. Consultar páginas individuales para desbloqueos y requisitos de mejora a nivel 10.
+4. Contrastar con SWF/BIN originales si se recuperan, registrando hash, versión y procedencia.
+5. Asignar fechas/builds solo con evidencia primaria o secundaria fechada.

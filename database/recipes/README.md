@@ -4,7 +4,7 @@ Fuente: https://restaurantcity.fandom.com/wiki/Recipes (consulta 2026-11-02). Wi
 
 ## Archivos
 - `starter_recipes_historical.csv`: transcripción Starter auditada y corregida el 2026-11-02; mantiene marcadas las filas incompletas/ambiguas.
-- `main_recipes_historical.csv`: transcripción de filas Main visibles en el extracto.
+- `main_recipes_historical.csv`: transcripción Main auditada y normalizada el 2026-11-02; 125 filas visibles, con celdas incompletas/ambiguas marcadas y filas fuera del extracto previo apartadas.
 - `dessert_recipes_historical.csv`: transcripción de filas Dessert visibles en el extracto.
 - `drink_recipes_historical.csv`: transcripción parcial de filas Drink visibles en el extracto.
 - `smoothie_station.csv`: cadena especial de diez recetas y efectos de dominio.

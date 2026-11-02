@@ -1,0 +1,16 @@
+asset_key,filename,asset_type,expected_content,recovery_status,version_scope,rights_status,notes
+main_client,game.swf,swf,Main Flash client,identified_not_recovered,version_unknown,unknown,Do not treat as recovered without verified file and SHA-256
+game_assets,game_asset.swf,swf,Shared game assets,identified_not_recovered,version_unknown,unknown,Record provenance and version
+indoor_assets,indoor_asset.swf,swf,Interior objects and scene assets,identified_not_recovered,version_unknown,unknown,Record provenance and version
+outdoor_assets,outdoor_asset.swf,swf,Exterior objects and scene assets,identified_not_recovered,version_unknown,unknown,Record provenance and version
+avatar_assets,avatar_asset.swf,swf,Avatar and clothing assets,identified_not_recovered,version_unknown,unknown,Record provenance and version
+ingredient_assets,ingredient_asset.swf,swf,Ingredient graphics,identified_not_recovered,version_unknown,unknown,Record provenance and version
+perk_assets,perk_asset.swf,swf,Perk graphics or data,identified_not_recovered,version_unknown,unknown,Confirm exact role from source
+sound_assets,sound_asset.swf,swf,Audio assets,identified_not_recovered,version_unknown,unknown,Do not redistribute without permission
+preloader,preloader.swf,swf,Preloader client,identified_not_recovered,version_unknown,unknown,Record provenance and version
+preloader_assets,preloader_asset.swf,swf,Preloader assets,identified_not_recovered,version_unknown,unknown,Record provenance and version
+interior_data,restaurant.bin,bin,Interior object data,reported_target_pending_copy,unknown,unknown,Filename reported by preservation community; content not verified
+exterior_data,front.bin,bin,Exterior object data,reported_target_pending_copy,unknown,unknown,Filename reported by preservation community; content not verified
+recipe_data,recipe.bin,bin,Recipe data,reported_target_pending_copy,unknown,unknown,Filename reported by preservation community; content not verified
+avatar_data,avatar.bin,bin,Avatar and clothing data,reported_target_pending_copy,unknown,unknown,Filename reported by preservation community; content not verified
+quiz_data,quiz.bin,bin,Food Quiz question data,reported_target_pending_copy,unknown,unknown,Filename reported by preservation community; content not verified

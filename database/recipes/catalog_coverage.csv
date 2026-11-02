@@ -1,0 +1,5 @@
+course,free_start_rows,permanent_rows,limited_rows,transcribed_status,known_gaps
+Starter,1,20,20,partial_rendered_table,"Waldorf Salad row truncated; Tomato and Basil Soup ingredient list incomplete; Carolina Hush Puppies ingredient list appears incomplete; exact build/date mapping missing"
+Main,1,24,50,pending_transcription,"Several table rows show missing slots or cookbook labels in search rendering; verify against source page"
+Dessert,1,30,40,pending_transcription,"Potential duplicate/ambiguous rows in rendered table; preserve source spelling and repeated ingredients"
+Drink,1,20,25,pending_transcription,"Drink unlock at level 9; event and Smoothie Station recipes need separate classification"

@@ -1,41 +1,73 @@
 recipe_key,display_name,course,availability,limited_marker,ingredients_ordered,cookbook,evidence_status,source_ref,notes
-glass_of_water,Glass of Water,drink,free_unlock_level_9,0,"Water;Ice;Lime",Home Essentials,transcribed,Recipes wiki,
-almond_cappuccino,Almond Cappuccino,drink,permanent,0,"Coffee Beans;Milk;Almond",Coffee Bar,transcribed,Recipes wiki,
-banana_drama,Banana Drama,drink,smoothie_station,0,"Banana;Banana;Yoghurt;Ice",Smoothie Station,transcribed,Recipes wiki,
-berry_booster,Berry Booster,drink,permanent,0,"Strawberry;Kiwi;Lime;Ice",Gourmet Cafe,transcribed,Recipes wiki,
-berry_burst,Berry Burst,drink,permanent,0,"Raspberry;Strawberry;Soda;Lemon",Patisserie,transcribed,Recipes wiki,
-boston_cooler,Boston Cooler,drink,permanent,0,"Ginger;Water;Icecream;Vanilla",Lounge Bar,transcribed,Recipes wiki,
-bubble_tea,Bubble Tea,drink,permanent,0,"Tea Leaves;Milk;Sugar",Chinese,transcribed,Recipes wiki,
-butternut_squash,Butternut Squash,drink,permanent,0,"Soda;Icecream;Butter",Best of British,transcribed,Recipes wiki,
-cafe_viennois,Cafe Viennois,drink,permanent,0,"Coffee Beans;Coffee Beans;Sugar;Cream",Coffee Bar,transcribed,Recipes wiki,
-cherry_crazy,Cherry Crazy,drink,smoothie_station,0,"Cherry;Cherry;Honey;Wheatgrass",Smoothie Station,transcribed,Recipes wiki,
-chocolate_milkshake,Chocolate Milkshake,drink,permanent,0,"Chocolate;Icecream;Milk",Patisserie,transcribed,Recipes wiki,
-chocolate_thickshake,Chocolate Thickshake,drink,permanent,0,"Milk;Icecream;Chocolate;Candy",American,transcribed,Recipes wiki,
-coco_colada,Coco Colada,drink,permanent,0,"Pineapple;Coconut;Cherry",Lounge Bar,transcribed,Recipes wiki,
-coffee,Coffee,drink,permanent,0,"Coffee Beans;Sugar;Milk",Fast Food,transcribed,Recipes wiki,
-detox_delight,Detox Delight,drink,smoothie_station,0,"Carrot;Carrot;Yoghurt;Ice",Smoothie Station,transcribed,Recipes wiki,
-drink_me,Drink Me,drink,permanent,0,"Sugar;Water;Pineapple;Chili",Special Collectibles,transcribed,Recipes wiki,
-dr_pepper_float,Dr Pepper Float,drink,permanent,0,"Dr Pepper;Icecream",Special Collectibles,transcribed,Recipes wiki,
-espresso,Espresso,drink,permanent,0,"Coffee Beans;Coffee Beans;Water",Italian,transcribed,Recipes wiki,
-exotic_dark_hot_chocolate,Exotic Dark Hot Chocolate,drink,permanent,0,"Milk;Sugar;Chocolate;Chocolate",Mexican,transcribed,Recipes wiki,
-floridas_orange_juice,Florida's Natural Brand Orange Juice,drink,limited,1,"Florida's Natural Brand Orange Juice",Hot Brands,transcribed,Recipes wiki,
-frappe_mocha,Frappe Mocha,drink,permanent,0,"Coffee Beans;Ice;Chocolate;Cream",Coffee Bar,transcribed,Recipes wiki,
-fruit_fighters,Fruit Fighters,drink,smoothie_station,0,"Strawberry;Dragon Fruit;Pomegranate;Kiwi",Smoothie Station,transcribed,Recipes wiki,
-fruit_smoothie,Fruit Smoothie,drink,permanent,0,"Ice;Strawberry;Banana",Healthy Food,transcribed,Recipes wiki,
-ginger_beer_float,Ginger Beer Float,drink,permanent,0,"Ginger;Sugar;Icecream",American,transcribed,Recipes wiki,
-green_tea,Green Tea,drink,permanent,0,"Tea Leaves;Tea Leaves;Water",Chinese,transcribed,Recipes wiki,
-hazelnut_latte,Hazelnut Latte,drink,permanent,0,"Coffee Beans;Milk;Hazelnut",Coffee Bar,transcribed,Recipes wiki,
-just_peachy,Just Peachy,drink,smoothie_station,0,"Peach;Peach;Dragon Fruit;Carrot",Smoothie Station,transcribed,Recipes wiki,
-kiwi_sweetie,Kiwi Sweetie,drink,smoothie_station,0,"Kiwi;Honey;Wheatgrass;Yoghurt",Smoothie Station,transcribed,Recipes wiki,
-kiwi_twist,Kiwi Twist,drink,permanent,0,"Kiwi;Sugar;Lime;Mint",Lounge Bar,transcribed,Recipes wiki,
-lemonade,Lemonade,drink,permanent,0,"Lemon;Ice;Water",Home Classics,transcribed,Recipes wiki,
-lemon_ginger_tea,Lemon and Ginger Tea,drink,permanent,0,"Lemon;Ginger;Tea Leaves",Coffee Bar,transcribed,Recipes wiki,
-mango_lassi,Mango Lassi,drink,permanent,0,"Milk;Cream;Mango",Asian Fusion,transcribed,Recipes wiki,
-mango_tango,Mango Tango,drink,permanent,0,"Mango;Mango;Cherry;Strawberry;Sugar;Lime;Ice",Lounge Bar,transcribed,Recipes wiki,
-strawberry_milkshake,Strawberry Milkshake,drink,permanent,0,"Strawberry;Icecream;Milk",Cafe,transcribed,Recipes wiki,
-tea,Tea,drink,permanent,0,"Tea Leaves;Sugar;Water",Asian Fusion,transcribed,Recipes wiki,
-tropical_sunrise,Tropical Sunrise,drink,permanent,0,"Pomegranate;Peach;Orange;Cherry",Lounge Bar,transcribed,Recipes wiki,
-tropical_thunder,Tropical Thunder,drink,smoothie_station,0,"Banana;Mango;Wheatgrass;Pineapple",Smoothie Station,transcribed,Recipes wiki,
-vanilla_hot_chocolate,Vanilla Hot Chocolate,drink,permanent,0,"Vanilla;Chocolate;Cream",Gourmet Cafe,transcribed,Recipes wiki,
-very_berry_crush,Very Berry Crush,drink,smoothie_station,0,"Strawberry;Strawberry;Ice;Apple",Smoothie Station,transcribed,Recipes wiki,
-witchs_brew,Witch's Brew,drink,limited,1,"Lime;Sugar;Kiwi;Water",Sunday Special,transcribed,Recipes wiki,
+glass_of_water,Glass of Water,drink,free_unlock_level_9,0,Water;Ice;Lime,Home Essentials,table_transcribed,Recipes wiki,La introducción indica desbloqueo automático al nivel 9.
+almond_cappuccino,Almond Cappuccino,drink,permanent,0,Coffee Beans;Milk;Almond,Coffee Bar,table_transcribed,Recipes wiki,
+banana_drama,Banana Drama,drink,smoothie_station,0,Banana;Banana;Yoghurt;Ice,Smoothie Station,table_transcribed,Recipes wiki,También integra la cadena de mejoras de Smoothie Station.
+berry_booster,Berry Booster,drink,permanent,0,Strawberry;Kiwi;Lime;Ice,Gourmet Cafe,table_transcribed,Recipes wiki,
+berry_burst,Berry Burst,drink,permanent,0,Raspberry;Strawberry;Soda;Lemon,Patisserie,table_transcribed,Recipes wiki,
+boston_cooler,Boston Cooler,drink,permanent,0,Ginger;Water;Icecream;Vanilla,Lounge Bar,table_transcribed,Recipes wiki,
+bubble_tea,Bubble Tea,drink,permanent,0,Tea Leaves;Milk;Sugar,Chinese,table_transcribed,Recipes wiki,
+butternut_squash,Butternut Squash,drink,permanent,0,Soda;Sugar;Water;Pineapple;Chili,Special Collectibles,conflicting_extractions,Recipes wiki,Una extracción previa registraba Soda;Icecream;Butter / Best of British. Se conserva la tabla visible más reciente y se deja conflicto abierto.
+cafe_viennois,Cafe Viennois,drink,permanent,0,Coffee Beans;Coffee Beans;Sugar;Cream,Coffee Bar,category_or_individual_page,Drink category / Cafe Viennois page,No aparece en la tabla Drink visible de la extracción actual; la página individual confirma receta y desbloqueo tras Almond Cappuccino.
+cherry_crazy,Cherry Crazy,drink,smoothie_station,0,Cherry;Cherry;Honey;Wheatgrass,Smoothie Station,category_or_individual_page,Drink category / Smoothie Station,
+chocolate_milkshake,Chocolate Milkshake,drink,permanent,0,Chocolate;Icecream;Milk,Patisserie,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+chocolate_thickshake,Chocolate Thickshake,drink,permanent,0,Milk;Icecream;Chocolate;Candy,American,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+coco_colada,Coco Colada,drink,permanent,0,Pineapple;Coconut;Cherry,Lounge Bar,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+coffee,Coffee,drink,permanent,0,Coffee Beans;Sugar;Milk,Fast Food,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+detox_delight,Detox Delight,drink,smoothie_station,0,Carrot;Carrot;Yoghurt;Ice,Smoothie Station,category_or_individual_page,Drink category / Smoothie Station,
+drink_me,Drink Me,drink,permanent,0,Sugar;Water;Pineapple;Chili,Special Collectibles,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+dr_pepper_float,Dr Pepper Float,drink,permanent,0,Dr Pepper;Icecream,Special Collectibles,table_transcribed,Recipes wiki,
+espresso,Espresso,drink,permanent,0,Coffee Beans;Coffee Beans;Water,Italian,table_transcribed,Recipes wiki,
+exotic_dark_hot_chocolate,Exotic Dark Hot Chocolate,drink,permanent,0,Milk;Sugar;Chocolate;Chocolate,Mexican,table_transcribed,Recipes wiki,
+floridas_orange_juice,Florida's Natural® Brand Orange Juice,drink,limited,1,Florida's Natural® Brand Orange Juice,Hot Brands,table_transcribed,Recipes wiki,Nombre y único ingrediente incluyen marca registrada.
+frappe_mocha,Frappe Mocha,drink,permanent,0,Coffee Beans;Ice;Chocolate;Cream,Coffee Bar,table_transcribed,Recipes wiki,
+fruit_fighters,Fruit Fighters,drink,smoothie_station,0,Strawberry;Dragon Fruit;Pomegranate;Kiwi,Smoothie Station,table_transcribed,Recipes wiki,
+fruit_smoothie,Fruit Smoothie,drink,permanent,0,Ice;Strawberry;Banana,Healthy Food,table_transcribed,Recipes wiki,
+ginger_beer_float,Ginger Beer Float,drink,permanent,0,Ginger;Sugar;Icecream,American,table_transcribed,Recipes wiki,
+green_tea,Green Tea,drink,permanent,0,Tea Leaves;Tea Leaves;Water,Chinese,table_transcribed,Recipes wiki,
+hazelnut_latte,Hazelnut Latte,drink,permanent,0,Coffee Beans;Milk;Hazelnut,Coffee Bar,table_transcribed,Recipes wiki,
+just_peachy,Just Peachy,drink,smoothie_station,0,Peach;Peach;Dragon Fruit;Carrot,Smoothie Station,table_transcribed,Recipes wiki,
+kiwi_sweetie,Kiwi Sweetie,drink,smoothie_station,0,Kiwi;Honey;Wheatgrass;Yoghurt,Smoothie Station,table_transcribed,Recipes wiki,
+kiwi_twist,Kiwi Twist,drink,permanent,0,Kiwi;Sugar;Lime;Mint,Lounge Bar,table_transcribed,Recipes wiki,
+lemonade,Lemonade,drink,permanent,0,Lemon;Ice;Water,Home Classics,table_transcribed,Recipes wiki,
+lemon_ginger_tea,Lemon and Ginger Tea,drink,permanent,0,Lemon;Ginger;Tea Leaves,Coffee Bar,table_transcribed,Recipes wiki,
+mango_lassi,Mango Lassi,drink,permanent,0,Milk;Cream;Mango,Asian Fusion,table_transcribed,Recipes wiki,
+mango_tango,Mango Tango,drink,permanent,0,Mango;Mango;Cherry;Mint,Lounge Bar,conflicting_extractions,Recipes wiki,La extracción anterior contenía siete slots distintos; la tabla visible actual muestra cuatro. Verificar página individual.
+strawberry_milkshake,Strawberry Milkshake,drink,permanent,0,Strawberry;Icecream;Milk,Cafe,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+tea,Tea,drink,permanent,0,Tea Leaves;Sugar;Water,Asian Fusion,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+tropical_sunrise,Tropical Sunrise,drink,permanent,0,Pomegranate;Peach;Orange;Cherry,Lounge Bar,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+tropical_thunder,Tropical Thunder,drink,smoothie_station,0,Banana;Mango;Wheatgrass;Pineapple,Smoothie Station,table_transcribed,Recipes wiki,
+vanilla_hot_chocolate,Vanilla Hot Chocolate,drink,permanent,0,Vanilla;Chocolate;Cream,Gourmet Cafe,category_or_previous_capture,Drink category / prior Recipes extraction,No figura en la tabla Drink visible de la extracción actual.
+very_berry_crush,Very Berry Crush,drink,smoothie_station,0,Strawberry;Strawberry;Ice;Apple,Smoothie Station,table_transcribed,Recipes wiki,
+witchs_brew,Witch's Brew,drink,limited,1,Lime;Sugar;Kiwi;Water,Sunday Special,category_only,Drink category,Aparece en índice; no en la tabla Drink visible actual.
+mint_breeze,Mint Breeze,drink,permanent,0,Mint;Mint;Lime;Sugar,Lounge Bar,table_transcribed,Recipes wiki,
+mint_tea,Mint Tea,drink,permanent,0,Tea Leaves;Mint;Water,Delicious East,table_transcribed,Recipes wiki,
+orange_juice,Orange Juice,drink,permanent,0,Orange,Vegetarian,table_transcribed,Recipes wiki,
+peach_iced_tea,Peach Iced Tea,drink,permanent,0,Peach;Tea Leaves;Water,Healthy Food,table_transcribed,Recipes wiki,
+pineapple_smoothie,Pineapple Smoothie,drink,permanent,0,Pineapple;Coconut;Banana;Mango,Vegetarian,table_transcribed,Recipes wiki,
+pink_lemonade,Pink Lemonade,drink,permanent,0,Strawberry;Lemon;Lime,,table_transcribed,Recipes wiki,Cookbook cell no visible value.
+russian_cappuccino,Russian Cappuccino,drink,permanent,0,Coffee Beans;Cream;Ice,Lounge Bar,table_transcribed,Recipes wiki,
+saffron_tea,Saffron Tea,drink,permanent,0,Saffron;Tea Leaves;Water,Delicious East,table_transcribed,Recipes wiki,
+strawberry_heaven,Strawberry Heaven,drink,permanent,0,,,source_table_ambiguous,Recipes wiki,La extracción muestra el nombre seguido por una fila/celda Pomegranate Juice*; ingredientes y cookbook no asignables con seguridad.
+pomegranate_juice,Pomegranate Juice,drink,limited,1,Pomegranate;Pomegranate;Ice;Mint,Sunday Special,table_transcribed,Recipes wiki,
+apple_crush,Apple Crush,drink,limited,1,Apple;Apple;Ice;Mint,Sunday Special,table_transcribed,Recipes wiki,
+wheatgrass_shot,Wheatgrass Shot,drink,limited,1,Wheatgrass;Wheatgrass;Wheatgrass,,table_transcribed,Recipes wiki,Cookbook cell no visible value.
+carrot_milkshake,Carrot Milkshake,drink,limited,1,Carrot;Carrot;Milk;Ice,Gourmet Cafe,table_transcribed,Recipes wiki,
+super_veggie_booster,Super Veggie Booster,drink,limited,1,Carrot;Tomato;Honey;Salt,Special Collectibles,table_transcribed,Recipes wiki,
+lemon_limeade,Lemon-Limeade,drink,limited,1,Lemon;Lime;Soda;Sugar,Sunday Special,table_transcribed,Recipes wiki,
+mango_mamba,Mango Mamba,drink,limited,1,Honey;Mango;Orange;Raspberry,Smoothie Station,table_transcribed,Recipes wiki,También figura como receta 10 en la cadena especial; la wiki indica que ya no está disponible.
+raspberry_rumble,Raspberry Rumble,drink,limited,1,Raspberry;Raspberry;Yoghurt;Honey,Smoothie Station,table_transcribed,Recipes wiki,También figura como receta 9 en la cadena especial; la wiki indica que ya no está disponible.
+study_shot,Study Shot,drink,limited,1,Coffee Beans;Coffee Beans;Coffee Beans;Coffee Beans,Fast Food,table_transcribed,Recipes wiki,
+greek_frappe,Greek Frappe,drink,limited,1,Coffee Beans;Water;Milk;Ice,Mediterranean,table_transcribed,Recipes wiki,
+virgin_margarita,Virgin Margarita,drink,limited,1,Salt;Lime;Orange;Ice,American,table_transcribed,Recipes wiki,
+cup_of_milk,Cup of Milk,drink,limited,1,Milk;Milk,,table_transcribed,Recipes wiki,Cookbook cell no visible value.
+berrytaste_serum,Berrytaste Serum,drink,limited,1,Strawberry;Strawberry;Raspberry;Ice,Fantastic,table_transcribed,Recipes wiki,
+fresh_coconut_juice,Fresh Coconut Juice,drink,limited,1,Coconut;Coconut;Coconut,,table_transcribed,Recipes wiki,Cookbook cell no visible value.
+applegrass_juice,Applegrass Juice,drink,limited,1,Apple;Apple;Wheatgrass;Ice,Sunday Special,table_transcribed,Recipes wiki,
+mint_julep,Mint Julep,drink,limited,1,Lime;Orange;Mint;Sugar,American,table_transcribed,Recipes wiki,
+tropical_fruit_juice,Tropical Fruit Juice,drink,limited,1,Pineapple;Orange;Coconut;Ice,Special Collectibles,table_transcribed,Recipes wiki,
+rocket_fuel,Rocket Fuel,drink,limited,1,Sugar;Soda;Ginger;Lemon,Fantastic,table_transcribed,Recipes wiki,
+berry_scary_juice,Berry Scary Juice,drink,limited,1,Cherry;Raspberry;Sugar;Dragon Fruit,Healthy Food,table_transcribed,Recipes wiki,
+golden_ambrosia_ice_cream,Golden Ambrosia Ice Cream,drink,limited,1,Gold Dust;Vanilla;Icecream,,table_transcribed,Recipes wiki,Cookbook cell no visible value.
+rainbow_juice,Rainbow Juice,drink,limited,1,Kiwi;Lemon;Dragon Fruit;Strawberry,Sunday Special,table_transcribed,Recipes wiki,
+dark_supernatural_potion,Dark Supernatural Potion,drink,limited,1,Kiwi;Lemon;Dragon Fruit;Strawberry,Special Collectibles,table_transcribed,Recipes wiki,Coincide ingredientes con Rainbow Juice en la tabla.
+unicorn_tears,Unicorn Tears,drink,limited,1,Strawberry;Ice;Cherry;Lemon,Fantastic,table_transcribed,Recipes wiki,

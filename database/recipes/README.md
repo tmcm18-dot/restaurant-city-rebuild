@@ -3,7 +3,7 @@
 Fuente: https://restaurantcity.fandom.com/wiki/Recipes (consulta 2026-11-02). Wiki comunitaria, no volcado oficial ni tabla de una build concreta.
 
 ## Archivos
-- `starter_recipes_historical.csv`: primera carga, ahora marcada como histórica/no definitiva por errores y omisiones detectados al cotejar la fuente.
+- `starter_recipes_historical.csv`: transcripción Starter auditada y corregida el 2026-11-02; mantiene marcadas las filas incompletas/ambiguas.
 - `main_recipes_historical.csv`: transcripción de filas Main visibles en el extracto.
 - `dessert_recipes_historical.csv`: transcripción de filas Dessert visibles en el extracto.
 - `drink_recipes_historical.csv`: transcripción parcial de filas Drink visibles en el extracto.

@@ -1,116 +1,126 @@
-recipe_key,display_name,course,availability,limited_marker,ingredients_ordered,cookbook,evidence_status,source
-steak_72oz,72oz Steak,main,permanent,0,"Beef;Beef;Beef;Beef",Steak House,transcribed,Recipes wiki
-burger_fries,Burger and Fries,main,free_start,0,"Beef;Potato",Home Essentials,transcribed,Recipes wiki
-bak_kut_teh,Bak Kut Teh,main,permanent,0,"Coriander;Pork;Garlic",Chinese,transcribed,Recipes wiki
-beef_enchilada,Beef Enchilada,main,permanent,0,"Chili;Cheese;Beef",Mexican,transcribed,Recipes wiki
-bleu_vampire_steak,Bleu Vampire Steak,main,permanent,0,"Beef;Beef;Potato;Tomato",Special Collectibles,transcribed,Recipes wiki
-caesar_salad,Caesar Salad,main,permanent,0,"Salad;Bread;Egg",Cafe,transcribed,Recipes wiki
-carolina_pulled_pork,Carolina Pulled Pork,main,permanent,0,"Pepper;Salt;Pork;Cabbage",Gourmet BBQ Grill,transcribed,Recipes wiki
-chicken_korma,Chicken Korma,main,permanent,0,"Chicken;Coconut;Chili;Onion",Asian Fusion,transcribed,Recipes wiki
-chicken_tacos,Chicken Tacos,main,permanent,0,"Sweetcorn;Chicken;Onion;Salad",Mexican,transcribed,Recipes wiki
-chicken_tikka_masala,Chicken Tikka Masala,main,permanent,0,"Chicken;Rice;Bayleaf",Asian Fusion,transcribed,Recipes wiki
-chili_chocolate_chicken,Chili Chocolate Chicken,main,permanent,0,"Chicken;Chocolate;Orange;Chili",Aztec Theme,transcribed,Recipes wiki
-chili_con_carne,Chili con Carne,main,permanent,0,"Chili;Beans;Rice",South American,transcribed,Recipes wiki
-chili_crabs,Chili Crabs,main,permanent,0,"Crab;Crab;Chili",Special Collectibles,transcribed,Recipes wiki
-duck_confit,Duck Confit,main,permanent,0,"Duck;Duck;Potato;Garlic",Special Collectibles,transcribed,Recipes wiki
-fondue_set,Fondue Set,main,permanent,0,"Cheese;Cheese;Apple;Bread",French,transcribed,Recipes wiki
-grilled_rump_steak,Grilled Rump Steak,main,permanent,0,"Beef;Potato;Salad",Gourmet Cafe,transcribed,Recipes wiki
-gyros_kebab,Gyros Kebab,main,permanent,0,"Lamb;Yoghurt;Potato;Bread",Mediterranean,transcribed,Recipes wiki
-honey_ribeye,Honey Marinated Rib Eye Steak,main,permanent,0,"Pepper;Beef;Salt;Honey",Gourmet BBQ Grill,transcribed,Recipes wiki
-hotdog_fries,Hotdog and Fries,main,permanent,0,"Sausage;Bread;Potato",Fast Food,transcribed,Recipes wiki
-kansas_ribs,Kansas City Sweet n' Smoky Ribs,main,permanent,0,"BBQ Sauce;Chili Paste;Pork;Lemon",Gourmet BBQ Grill,transcribed,Recipes wiki
-lamb_biryani,Lamb Biryani,main,permanent,0,"Rice;Raisins;Saffron;Lamb",Delicious East,transcribed,Recipes wiki
-lamb_casserole,Lamb Casserole,main,permanent,0,"Lamb;Mushroom",Home Essentials,transcribed,Recipes wiki
-lamb_pomegranate,Lamb with Pomegranate Sauce,main,permanent,0,"Lamb;Pomegranate;Garlic",Gourmet Cafe,transcribed,Recipes wiki
-lasagna,Lasagna,main,permanent,0,"Beef;Cheese;Pasta",Italian,transcribed,Recipes wiki
-lobster,Lobster,main,permanent,0,"Soda",Bowling Alley,provisional,Recipes wiki
-pepperoni_pizza,Pepperoni Pizza,main,permanent,0,"Pepperoni;Cheese;Tomato",Italian,transcribed,Recipes wiki
-pfc_bucket,P.F.C. Family Bucket,main,permanent,0,"Chicken;Chicken;Salt",Bowling Alley,transcribed,Recipes wiki
-pizza_calzone,Pizza Calzone,main,permanent,0,"Mushroom;Pepperoni;Leek;Olive Oil",Pizzeria,transcribed,Recipes wiki
-pizza_florentine,Pizza Florentine,main,permanent,0,"Flour;Cheese;Salad;Egg",Italian,transcribed,Recipes wiki
-pizza_marinara,Pizza Marinara,main,permanent,0,"Garlic;Tomato;Flour;Salt",Pizzeria,transcribed,Recipes wiki
-pizza_vegetariana,Pizza Vegetariana,main,permanent,0,"Mushroom;Oregano;Sweetcorn;Olive Oil",Pizzeria,transcribed,Recipes wiki
-playfish_fillet,Playfish Fillet Meal Deal,main,permanent,0,"Tuna;Cheese;Bread;Soda",Bowling Alley,transcribed,Recipes wiki
-pork_apple_chops,Pork and Apple Chops,main,permanent,0,"Pork;Apple;Onion",Asian Fusion,transcribed,Recipes wiki
-roast_beef,Roast Beef,main,permanent,0,"Beef;Carrot;Salad",Home Classics,transcribed,Recipes wiki
-roast_chicken,Roast Chicken,main,permanent,0,"Chicken;Potato;Salad",South American,transcribed,Recipes wiki
-salmon_handrolls,Salmon Handrolls,main,permanent,0,"Salmon;Rice;Seaweed",Sushi Bar,transcribed,Recipes wiki
-salmon_sashimi,Salmon Sashimi,main,permanent,0,"Salmon;Salmon;Wasabi",Sushi Bar,transcribed,Recipes wiki
-sausages_mash,Sausages and Mash,main,permanent,0,"Sausage;Potato;Butter",Cafe,transcribed,Recipes wiki
-schnitzel,Schnitzel,main,permanent,0,"Pork;Bread;Salt;Tomato",Steak House,transcribed,Recipes wiki
-seafood_paella,Seafood Paella,main,permanent,0,"Rice;Saffron;Prawn",Seafood,transcribed,Recipes wiki
-seafood_pasta_bake,Seafood Pasta Bake,main,permanent,0,"Pasta;Prawn;Tuna;Peas",Seafood,transcribed,Recipes wiki
-soy_roast_chicken,Soy Roast Chicken,main,permanent,0,"Chicken;Rice;Cucumber;Seaweed",Japanese,transcribed,Recipes wiki
-spaghetti_bolognese,Spaghetti Bolognese,main,permanent,0,"Pasta;Beef;Tomato",Italian,transcribed,Recipes wiki
-spaghetti_carbonara,Spaghetti Carbonara,main,permanent,0,"Pasta;Bacon;Egg",Cafe,transcribed,Recipes wiki
-sushi_selection,Sushi Selection,main,permanent,0,"Salmon;Seaweed;Prawn;Tuna",Sushi Bar,transcribed,Recipes wiki
-texas_brisket,Texas Barbecued Brisket,main,permanent,0,"Beef;Beef;Sugar;BBQ Sauce",Gourmet BBQ Grill,transcribed,Recipes wiki
-chickenator,The Chickenator,main,permanent,0,"Chicken;Chicken;Egg;Bacon",American,transcribed,Recipes wiki
-strike_meal,The Strike Meal Deal,main,permanent,0,"Beef;Salad;Bread;Soda",Bowling Alley,transcribed,Recipes wiki
-three_cup_chicken,Three-Cup Chicken,main,permanent,0,"Ginger;Basil;Chicken",Asian Fusion,transcribed,Recipes wiki
-tuna_steak,Tuna Steak with Vegetables,main,permanent,0,"Tuna;Potato;Carrot",Seafood,transcribed,Recipes wiki
-tuna_sushi,Tuna Sushi,main,permanent,0,"Tuna;Rice;Wasabi",Japanese,transcribed,Recipes wiki
-turkey_sandwich,Turkey Sandwich,main,permanent,0,"Turkey;Onion;Bread",Home Classics,transcribed,Recipes wiki
-vegetarian_fried_rice,Vegetarian Fried Rice,main,permanent,0,"Rice;Tofu;Leek;Mushroom",Vegetarian,transcribed,Recipes wiki
-vegetarian_soup_noodles,Vegetarian Soup Noodles,main,permanent,0,"Noodles;Mushroom;Tofu;Coriander",Vegetarian,transcribed,Recipes wiki
-yaki_udon,Yaki Udon,main,permanent,0,"Noodles;Chicken;Salt",Japanese,transcribed,Recipes wiki
-yakibuta_ramen,Yakibuta Ramen,main,permanent,0,"Noodles;Pork;Onion",Sushi Bar,transcribed,Recipes wiki
-spooky_pumpkin_risotto,Spooky Pumpkin Risotto,main,limited,1,"Pumpkin;Rice;Cheese;Basil",Festive,transcribed,Recipes wiki
-roast_turkey,Roast Turkey,main,limited,1,"Turkey;Bread;Onion;Oregano",American,transcribed,Recipes wiki
-festive_glazed_ham,Festive Glazed Ham,main,limited,1,"Pork;Bayleaf;Butter;Orange",American,transcribed,Recipes wiki
-gingerbread_house,Gingerbread House,main,limited,1,"Ginger;Flour;Sugar;Egg",Festive,transcribed,Recipes wiki
-gnocchi,Gnocchi,main,limited,1,"Pasta;Pasta;Tomato;Basil",French,transcribed,Recipes wiki
-festive_turkey,Festive Turkey,main,limited,1,"Turkey;Orange;Butter;Bacon",Festive,transcribed,Recipes wiki
-dolsot_bibimbap,Dolsot Bibimbap,main,limited,1,"Rice;Egg;Beef;Carrot",Asian Fusion,transcribed,Recipes wiki
-pad_thai,Pad Thai,main,limited,1,"Noodles;Prawn;Lime;Coriander",Asian Fusion,transcribed,Recipes wiki
-pho_soup,Pho Soup,main,limited,1,"Beef;Noodles;Water;Chili",Asian Fusion,transcribed,Recipes wiki
-vegan_tofu_delight,Vegan Tofu Delight,main,limited,1,"Tofu;Beans;Salad",Vegetarian,transcribed,Recipes wiki
-full_english,Full English,main,limited,1,"Bacon;Sausage;Egg;Mushroom",Best of British,transcribed,Recipes wiki
-chili_dog,Chili Dog,main,limited,1,"Pork;Flour;Chili",Fast Food,transcribed,Recipes wiki
-rib_wings,Rib 'n' Wings,main,limited,1,"Pork;Chicken;Sweetcorn",American,transcribed,Recipes wiki
-breakfast_meal_deal,Breakfast Meal Deal,main,limited,1,"Sausage;Potato;Egg;Salt",Bowling Alley,transcribed,Recipes wiki
-split_pin_taco,Split Pin Taco Meal,main,limited,1,"Sweetcorn;Beef;Cheese;Soda",Bowling Alley,transcribed,Recipes wiki
-moroccan_lamb_shank,Moroccan Lamb Shank,main,limited,1,"Lamb;Lamb;Mint;Coriander",Delicious East,transcribed,Recipes wiki
-doner_kebab,Doner Kebab,main,limited,1,"Flour;Lamb;Onion;Salad",Delicious East,transcribed,Recipes wiki
-gasping_ghoulash,Gasping Ghoulash,main,limited,1,"Beef;Onion;Pasta;Tomato",Festive,transcribed,Recipes wiki
-turducken,Turducken,main,limited,1,"Chicken;Turkey;Duck;Salt",Special Collectibles,transcribed,Recipes wiki
-rainbow_sushi,Rainbow Sushi,main,limited,1,"Tuna;Tuna;Rice",Karaoke Bar,transcribed,Recipes wiki
-vegetarian_platter,Vegetarian Platter,main,limited,1,"Tomato;Salad;Sweetcorn;Sweetcorn",Karaoke Bar,transcribed,Recipes wiki
-stinky_tofu,Stinky Tofu,main,limited,1,"Tofu;Tofu;Garlic;Chili Paste",Special Collectibles,transcribed,Recipes wiki
-pizza_capricciosa,Pizza Capricciosa,main,limited,1,"Ham;Ham;Pepperoni;Flour",Pizzeria,transcribed,Recipes wiki
-economy_class_meal,Economy Class Meal,main,limited,1,"Noodles;Chicken;Salad;Onion",Fast Food,transcribed,Recipes wiki
-first_class_meal,First Class Meal,main,limited,1,"Duck;Duck;Raspberry;Lime",Sunday Special,transcribed,Recipes wiki
-turkey_leek_pie,Turkey and Leek Pie,main,limited,1,"Turkey;Bacon;Leek;Butter",Sunday Special,transcribed,Recipes wiki
-fish_pie,Fish Pie,main,limited,1,"Tuna;Peas;Cream;Potato",Best of British,transcribed,Recipes wiki
-cheeseburger,Cheeseburger,main,limited,1,"Beef;Cheese;Bread;Salad",Fast Food,transcribed,Recipes wiki
-beans_mushroom_noodles,Beans and Mushroom Noodles,main,limited,1,"Beans;Mushroom;Tofu;Noodles",Sunday Special,transcribed,Recipes wiki
-macaroni_cheese,Macaroni and Cheese,main,limited,1,"Pasta;Milk;Cheese",Best of British,transcribed,Recipes wiki
-tuna_sweetcorn_panini,Tuna and Sweetcorn Panini,main,limited,1,"Sweetcorn;Tuna;Bread;Salad",Sunday Special,transcribed,Recipes wiki
-grilled_turkey_breast,Grilled Turkey Breast,main,limited,1,"Turkey;Turkey;Carrot;Salad",Sunday Special,transcribed,Recipes wiki
-jamies_farfalle,Jamie's Farfalle Carbonara,main,limited,1,"Peas;Bacon;Cream",Hot Brands,transcribed,Recipes wiki
-crab_leek_risotto,Crab and Leek Risotto,main,limited,1,"Crab;Leek;Onion;Rice",Sunday Special,transcribed,Recipes wiki
-jamies_asparagus,Jamie's Asparagus Fettuccine,main,limited,1,"Asparagus;Leek;Olive Oil",Hot Brands,transcribed,Recipes wiki
-chicken_jambalaya,Chicken Jambalaya,main,limited,1,"Chicken;Chili;Tomato;Rice",Southern Charms Theme,transcribed,Recipes wiki
-poboy,Po'Boy,main,limited,1,"Bread;Prawn;Tomato;Mayonnaise",American,transcribed,Recipes wiki
-gumbo,Gumbo,main,limited,1,"Chicken;Prawn;Sausage;Crab",Sunday Special,transcribed,Recipes wiki
-big_beef_burrito,Big Beef Burrito,main,limited,1,"Beef;Flour;Tomato;Chili",Sunday Special,transcribed,Recipes wiki
-churrasco,Churrasco,main,limited,1,"Beef;Lamb;Salt;Garlic",South American,transcribed,Recipes wiki
-tropical_salmon,Tropical Salmon,main,limited,1,"Salmon;Mango;Ginger;Garlic",Seafood,transcribed,Recipes wiki
-roast_suckling_pig,Roast Suckling Pig,main,limited,1,"Pork;Onion;Sausage;Pepper",Chinese,transcribed,Recipes wiki
-steak_chips,Steak and Chips,main,limited,1,"Beef;Beef;Potato",Steak House,transcribed,Recipes wiki
-tbone_steak,T-bone Steak,main,limited,1,"Beef;Beef;Beef;BBQ Sauce",Steak House,transcribed,Recipes wiki
-prime_aged_fillet,Prime Aged Fillet,main,limited,1,"Beef;Olive Oil;Salt;Pepper",Steak House,transcribed,Recipes wiki
-sammich,Sammich,main,limited,1,"Ham;Egg;Tomato;Bacon",Fast Food,transcribed,Recipes wiki
-campers_skillet,Camper's Skillet,main,limited,1,"Egg;Beans;Sausage;Potato",Sunday Special,transcribed,Recipes wiki
-crab_stuffed_mushrooms,Crab-Stuffed Mushrooms,main,limited,1,"Crab;Mushroom;Oregano;Onion",Seafood,transcribed,Recipes wiki
-creamy_veg_korma,Creamy Vegetarian Korma,main,limited,1,"Carrot;Potato;Yoghurt;Chili",Vegetarian,transcribed,Recipes wiki
-sausage_beans_casserole,Sausage and Beans Casserole,main,limited,1,"Sausage;Beans;Leek;Bacon",Special Collectibles,transcribed,Recipes wiki
-steak_cheese_pie,Steak and Cheese Pie,main,limited,1,"Beef;Cheese;Flour;Pepper",Fast Food,transcribed,Recipes wiki
-chicken_mole,Chicken Mole,main,limited,1,"Chicken;Chili;Chocolate;Pepper",Mexican,transcribed,Recipes wiki
-sweet_sour_pork,Sweet and Sour Pork,main,limited,1,"Pork;Salt;Sugar;Pineapple",Chinese,transcribed,Recipes wiki
-chicken_cordon_bleu,Chicken Cordon Bleu,main,limited,1,"Chicken;Cheese;Ham;Salt",Steak House,transcribed,Recipes wiki
-currywurst_potato_salad,Currywurst and Potato Salad,main,limited,1,"Sausage;Pepper;Potato;Mayonnaise",Steak House,transcribed,Recipes wiki
-healthy_breakfast,Healthy Breakfast,main,limited,1,"Egg;Bacon;Apple;Orange",Sunday Special,transcribed,Recipes wiki
-roast_beef_dinner_pill,Roast Beef Dinner Pill,main,limited,1,"Beef;Potato;Carrot;Salt",Sunday Special,transcribed,Recipes wiki
-salmon_kebabs,Salmon Kebabs With Chili Lime Glaze,main,limited,1,"Salmon;Lime;Chili",Sunday Special,transcribed,Recipes wiki
-duck_a_lorange,Duck a L'Orange,main,limited,1,"Duck;Orange;Sugar;Salt",French,transcribed,Recipes wiki
+recipe_key,display_name,course,availability,limited_marker,ingredients_ordered,cookbook,evidence_status,source_ref,notes
+"steak_72oz","72oz Steak","main","permanent","0","Beef;Beef;Beef;Beef","Steak House","transcribed","Recipes wiki",""
+"burger_fries","Burger and Fries","main","free_start","0","Beef;Potato","Home Essentials","transcribed","Recipes wiki",""
+"bak_kut_teh","Bak Kut Teh","main","permanent","0","Coriander;Pork;Garlic","Chinese","transcribed","Recipes wiki",""
+"beef_enchilada","Beef Enchilada","main","permanent","0","Chili;Cheese;Beef","Mexican","transcribed","Recipes wiki",""
+"bleu_vampire_steak","Bleu Vampire Steak","main","permanent","0","Beef;Beef;Potato;Tomato","Special Collectibles","transcribed","Recipes wiki",""
+"caesar_salad","Caesar Salad","main","permanent","0","Salad;Bread;Egg","Cafe","transcribed","Recipes wiki",""
+"carolina_pulled_pork","Carolina Pulled Pork","main","permanent","0","Pepper;Salt;Pork;Cabbage","Gourmet BBQ Grill","transcribed","Recipes wiki",""
+"chicken_korma","Chicken Korma","main","permanent","0","Chicken;Coconut;Chili;Onion","Asian Fusion","transcribed","Recipes wiki",""
+"chicken_tacos","Chicken Tacos","main","permanent","0","Sweetcorn;Chicken;Onion;Salad","Mexican","transcribed","Recipes wiki",""
+"chicken_tikka_masala","Chicken Tikka Masala","main","permanent","0","Chicken;Rice;Bayleaf","","source_table_incomplete","Recipes wiki","Cookbook Asian Fusion is visible in the source table; added below"
+"chili_chocolate_chicken","Chili Chocolate Chicken","main","permanent","0","Chicken;Chocolate;Orange;Chili","Aztec Theme","transcribed","Recipes wiki",""
+"chili_con_carne","Chili con Carne","main","permanent","0","Chili;Beans;Rice","South American","transcribed","Recipes wiki",""
+"chili_crabs","Chili Crabs","main","permanent","0","Crab;Crab;Chili","Special Collectibles","transcribed","Recipes wiki",""
+"duck_confit","Duck Confit","main","permanent","0","Duck;Duck;Potato;Garlic","Special Collectibles","transcribed","Recipes wiki",""
+"fondue_set","Fondue Set","main","permanent","0","Cheese;Cheese;Apple;Bread","French","transcribed","Recipes wiki",""
+"grilled_rump_steak","Grilled Rump Steak","main","permanent","0","Beef;Potato;Salad","","source_table_incomplete","Recipes wiki","Cookbook Gourmet Cafe appears in the source extract"
+"gyros_kebab","Gyros Kebab","main","permanent","0","Lamb;Yoghurt;Potato;Bread","Mediterranean","transcribed","Recipes wiki",""
+"honey_ribeye","Honey Marinated Rib Eye Steak","main","permanent","0","Pepper;Beef;Salt;Honey","Gourmet BBQ Grill","transcribed","Recipes wiki",""
+"hotdog_fries","Hotdog and Fries","main","permanent","0","Sausage;Bread;Potato","Fast Food","transcribed","Recipes wiki",""
+"kansas_ribs","Kansas City Sweet n' Smoky Ribs","main","permanent","0","BBQ Sauce;Chili Paste;Pork;Lemon","Gourmet BBQ Grill","transcribed","Recipes wiki",""
+"lamb_biryani","Lamb Biryani","main","permanent","0","Rice;Raisins;Saffron;Lamb","Delicious East","transcribed","Recipes wiki",""
+"lamb_casserole","Lamb Casserole","main","permanent","0","Lamb;Mushroom","","source_table_incomplete","Recipes wiki","Cookbook Home Essentials appears in source"
+"lamb_pomegranate","Lamb with Pomegranate Sauce","main","permanent","0","Lamb;Pomegranate;Garlic","Gourmet Cafe","transcribed","Recipes wiki",""
+"lasagna","Lasagna","main","permanent","0","Beef;Cheese;Pasta","Italian","transcribed","Recipes wiki",""
+"lobster","Lobster","main","permanent","0","","","source_table_incomplete","Recipes wiki","HTML extract yields only a Soda token and Bowling Alley cookbook alignment; ingredient cells are unreliable. Do not treat Soda as confirmed ingredient."
+"pepperoni_pizza","Pepperoni Pizza","main","permanent","0","Pepperoni;Cheese;Tomato","","source_table_incomplete","Recipes wiki","Cookbook Italian appears in source"
+"pfc_bucket","P.F.C. Family Bucket","main","permanent","0","Chicken;Chicken;Salt","Bowling Alley","transcribed","Recipes wiki",""
+"pizza_calzone","Pizza Calzone","main","permanent","0","Mushroom;Pepperoni;Leek;Olive Oil","Pizzeria","transcribed","Recipes wiki",""
+"pizza_florentine","Pizza Florentine","main","permanent","0","Flour;Cheese;Salad;Egg","Italian","transcribed","Recipes wiki",""
+"pizza_marinara","Pizza Marinara","main","permanent","0","Garlic;Tomato;Flour;Salt","Pizzeria","transcribed","Recipes wiki",""
+"pizza_vegetariana","Pizza Vegetariana","main","permanent","0","Mushroom;Oregano;Sweetcorn;Olive Oil","Pizzeria","transcribed","Recipes wiki",""
+"playfish_fillet","Playfish Fillet Meal Deal","main","permanent","0","Tuna;Cheese;Bread;Soda","Bowling Alley","transcribed","Recipes wiki",""
+"pork_apple_chops","Pork and Apple Chops","main","permanent","0","Pork;Apple;Onion","","source_table_incomplete","Recipes wiki","Cookbook Asian Fusion appears in source"
+"roast_beef","Roast Beef","main","permanent","0","Beef;Carrot;Salad","","source_table_incomplete","Recipes wiki","Cookbook Home Classics appears in source"
+"roast_chicken","Roast Chicken","main","permanent","0","Chicken;Potato;Salad","","source_table_incomplete","Recipes wiki","Cookbook South American appears in source"
+"salmon_handrolls","Salmon Handrolls","main","permanent","0","Salmon;Rice;Seaweed","","source_table_incomplete","Recipes wiki","Cookbook Sushi Bar appears in source"
+"salmon_sashimi","Salmon Sashimi","main","permanent","0","Salmon;Salmon;Wasabi","","source_table_incomplete","Recipes wiki","Cookbook Sushi Bar appears in source"
+"sausages_mash","Sausages and Mash","main","permanent","0","Sausage;Potato;Butter","","source_table_incomplete","Recipes wiki","Cookbook Cafe appears in source"
+"schnitzel","Schnitzel","main","permanent","0","Pork;Bread;Salt;Tomato","Steak House","transcribed","Recipes wiki",""
+"seafood_paella","Seafood Paella","main","permanent","0","Rice;Saffron;Prawn","","source_table_incomplete","Recipes wiki","Cookbook Seafood appears in source"
+"seafood_pasta_bake","Seafood Pasta Bake","main","permanent","0","Ginger;Basil;Chicken","Asian Fusion","source_table_ambiguous","Recipes wiki","Ingredient sequence is suspicious but retained exactly as rendered; verify against individual recipe/source image."
+"tuna_steak","Tuna Steak with Vegetables","main","permanent","0","Tuna;Potato;Carrot","Seafood","transcribed","Recipes wiki",""
+"tuna_sushi","Tuna Sushi","main","permanent","0","Tuna;Rice;Wasabi","Japanese","transcribed","Recipes wiki",""
+"turkey_sandwich","Turkey Sandwich","main","permanent","0","Turkey;Onion;Bread","Home Classics","transcribed","Recipes wiki",""
+"vegetarian_fried_rice","Vegetarian Fried Rice","main","permanent","0","Rice;Tofu;Leek;Mushroom","Vegetarian","transcribed","Recipes wiki",""
+"vegetarian_soup_noodles","Vegetarian Soup Noodles","main","permanent","0","Noodles;Mushroom;Tofu;Coriander","Vegetarian","transcribed","Recipes wiki",""
+"yaki_udon","Yaki Udon","main","permanent","0","Noodles;Chicken;Salt","Japanese","transcribed","Recipes wiki",""
+"yakibuta_ramen","Yakibuta Ramen","main","permanent","0","Noodles;Pork;Onion","Sushi Bar","transcribed","Recipes wiki",""
+"spooky_pumpkin_risotto","Spooky Pumpkin Risotto","main","limited","1","Pumpkin;Rice;Cheese;Basil","Festive","transcribed","Recipes wiki",""
+"roast_turkey","Roast Turkey","main","limited","1","Turkey;Bread;Onion;Oregano","American","transcribed","Recipes wiki",""
+"festive_glazed_ham","Festive Glazed Ham","main","limited","1","Pork;Bayleaf;Butter;Orange","American","transcribed","Recipes wiki",""
+"gingerbread_house","Gingerbread House","main","limited","1","Ginger;Flour;Sugar;Egg","Festive","transcribed","Recipes wiki",""
+"gnocchi","Gnocchi","main","limited","1","Pasta;Pasta;Tomato;Basil","French","transcribed","Recipes wiki",""
+"festive_turkey","Festive Turkey","main","limited","1","Turkey;Orange;Butter;Bacon","Festive","transcribed","Recipes wiki",""
+"dolsot_bibimbap","Dolsot Bibimbap","main","limited","1","Rice;Egg;Beef;Carrot","Asian Fusion","transcribed","Recipes wiki",""
+"pad_thai","Pad Thai","main","limited","1","Noodles;Prawn;Lime;Coriander","Asian Fusion","transcribed","Recipes wiki",""
+"ham_cheese_sandwich","Ham And Cheese Sandwich","main","limited","1","Bread;Pork;Cheese;Salad","Best of British","transcribed","Recipes wiki",""
+"lovely_steak","Lovely Steak","main","limited","1","Beef;Carrot;Butter;Salad","Romantic","transcribed","Recipes wiki",""
+"cosmic_bacon_orb","Cosmic Bacon Orb","main","limited","1","Bacon;Peach;Dragon Fruit;Tofu","Fantastic","transcribed","Recipes wiki",""
+"hawaiian_pizza","Hawai'ian Pizza","main","limited","1","Cheese;Tomato;Pineapple;Pork","American","transcribed","Recipes wiki",""
+"pastrami_sandwich","Pastrami Sandwich","main","limited","1","Beef;Coriander;Garlic;Bread","Fast Food","transcribed","Recipes wiki",""
+"cute_chocolate_egg","Cute Chocolate Egg","main","limited","1","Easter Spices;Easter Egg;Chocolate Bunny;Chick Figurine","Festive","transcribed","Recipes wiki",""
+"easter_lamb_herbs","Easter Lamb with Herbs","main","limited","1","Lamb;Easter Spices;Easter Egg;Chick Figurine","Festive","transcribed","Recipes wiki",""
+"seafood_platter","Seafood Platter","main","limited","1","Salmon;Prawn;Crab;Lobster","Seafood","transcribed","Recipes wiki",""
+"pho_soup","Pho Soup","main","limited","1","Beef;Noodles;Water;Chili","Asian Fusion","transcribed","Recipes wiki",""
+"vegan_tofu_delight","Vegan Tofu Delight","main","limited","1","Tofu;Beans;Salad","","source_table_incomplete","Recipes wiki","Cookbook Vegetarian is absent/misaligned in extract"
+"full_english","Full English","main","limited","1","Bacon;Sausage;Egg;Mushroom","Best of British","transcribed","Recipes wiki",""
+"chili_dog","Chili Dog","main","limited","1","Pork;Flour;Chili","","source_table_incomplete","Recipes wiki","Cookbook Fast Food appears in source"
+"rib_wings","Rib 'n' Wings","main","limited","1","Pork;Chicken;Sweetcorn","","source_table_incomplete","Recipes wiki","Cookbook American appears in source"
+"breakfast_meal_deal","Breakfast Meal Deal","main","limited","1","Sausage;Potato;Egg;Salt","Bowling Alley","transcribed","Recipes wiki",""
+"split_pin_taco","Split Pin Taco Meal","main","limited","1","Sweetcorn;Beef;Cheese;Soda","Bowling Alley","transcribed","Recipes wiki",""
+"moroccan_lamb_shank","Moroccan Lamb Shank","main","limited","1","Lamb;Lamb;Mint;Coriander","Delicious East","transcribed","Recipes wiki",""
+"doner_kebab","Doner Kebab","main","limited","1","Flour;Lamb;Onion;Salad","Delicious East","transcribed","Recipes wiki",""
+"gasping_ghoulash","Gasping Ghoulash","main","limited","1","Beef;Onion;Pasta;Tomato","Festive","transcribed","Recipes wiki",""
+"turducken","Turducken","main","limited","1","Chicken;Turkey;Duck;Salt","Special Collectibles","transcribed","Recipes wiki",""
+"rainbow_sushi","Rainbow Sushi","main","limited","1","Tuna;Tuna;Rice","","source_table_incomplete","Recipes wiki","Cookbook Karaoke Bar appears in source"
+"vegetarian_platter","Vegetarian Platter","main","limited","1","Tomato;Salad;Sweetcorn;Sweetcorn","Karaoke Bar","transcribed","Recipes wiki",""
+"stinky_tofu","Stinky Tofu","main","limited","1","Tofu;Tofu;Garlic;Chili Paste","Special Collectibles","transcribed","Recipes wiki",""
+"tom_yung_kung","Tom Yung Kung","main","limited","1","Prawn;Mushroom;Lime;Chili Paste","Special Collectibles","transcribed","Recipes wiki",""
+"nasi_lemak","Nasi Lemak","main","limited","1","Rice;Coconut;Egg;Chili Paste","Special Collectibles","transcribed","Recipes wiki",""
+"chicken_adobo","Chicken Adobo","main","limited","1","Chicken;Bayleaf;Garlic;Lemon","Special Collectibles","transcribed","Recipes wiki",""
+"duck_ragout","Duck Ragout","main","limited","1","Duck;Leek;Carrot;Onion","Italian","transcribed","Recipes wiki",""
+"steak_dianne","Steak Dianne","main","limited","1","Carrot;Cream;Beef;Coriander","Romantic","transcribed","Recipes wiki",""
+"irish_stew","Irish Stew","main","limited","1","Lamb;Potato;Onion;Carrot","Sunday Special","transcribed","Recipes wiki",""
+"pizza_quattro_stagioni","Pizza Quattro Stagioni","main","limited","1","Mushroom;Ham;Pepperoni;Sweetcorn","Pizzeria","transcribed","Recipes wiki",""
+"pizza_prosciutto_funghi","Pizza Prosciutto e Funghi","main","limited","1","Mushroom;Ham;Salt;Flour","Pizzeria","transcribed","Recipes wiki",""
+"spaghetti_aglio_olio","Spaghetti Aglio e Olio","main","limited","1","Chili;Garlic;Pasta;Olive Oil","Sunday Special","transcribed","Recipes wiki",""
+"pizza_capricciosa","Pizza Capricciosa","main","limited","1","Ham;Ham;Pepperoni;Flour","Pizzeria","transcribed","Recipes wiki",""
+"economy_class_meal","Economy Class Meal","main","limited","1","Noodles;Chicken;Salad;Onion","Fast Food","transcribed","Recipes wiki",""
+"first_class_meal","First Class Meal","main","limited","1","Duck;Duck;Raspberry;Lime","Sunday Special","transcribed","Recipes wiki",""
+"turkey_leek_pie","Turkey and Leek Pie","main","limited","1","Turkey;Bacon;Leek;Butter","Sunday Special","transcribed","Recipes wiki",""
+"fish_pie","Fish Pie","main","limited","1","Tuna;Peas;Cream;Potato","Best of British","transcribed","Recipes wiki",""
+"cheeseburger","Cheeseburger","main","limited","1","Beef;Cheese;Bread;Salad","Fast Food","transcribed","Recipes wiki",""
+"beans_mushroom_noodles","Beans and Mushroom Noodles","main","limited","1","Beans;Mushroom;Tofu;Noodles","Sunday Special","transcribed","Recipes wiki",""
+"macaroni_cheese","Macaroni and Cheese","main","limited","1","Pasta;Milk;Cheese","","source_table_incomplete","Recipes wiki","Cookbook Best of British appears in source"
+"tuna_sweetcorn_panini","Tuna and Sweetcorn Panini","main","limited","1","Sweetcorn;Tuna;Bread;Salad","Sunday Special","transcribed","Recipes wiki",""
+"grilled_turkey_breast","Grilled Turkey Breast","main","limited","1","Turkey;Turkey;Carrot;Salad","Sunday Special","transcribed","Recipes wiki",""
+"jamies_farfalle","Jamie's Farfalle Carbonara","main","limited","1","Peas;Bacon;Cream;Jamie Oliver Pasta","Hot Brands","transcribed","Recipes wiki",""
+"crab_leek_risotto","Crab and Leek Risotto","main","limited","1","Crab;Leek;Onion;Rice","Sunday Special","transcribed","Recipes wiki",""
+"jamies_asparagus","Jamie's Asparagus Fettuccine","main","limited","1","Asparagus;Leek;Olive Oil;Jamie Oliver Pasta","Hot Brands","transcribed","Recipes wiki",""
+"roast_salmon_asparagus","Roast Salmon and Asparagus","main","limited","1","","","source_table_incomplete","Recipes wiki","The source extract shows the recipe name but no ingredient/cookbook cells."
+"chicken_jambalaya","Chicken Jambalaya","main","limited","1","Chicken;Chili;Tomato;Rice","Southern Charms Theme","transcribed","Recipes wiki",""
+"poboy","Po'Boy","main","limited","1","Bread;Prawn;Tomato;Mayonnaise","American","transcribed","Recipes wiki",""
+"gumbo","Gumbo","main","limited","1","Chicken;Prawn;Sausage;Crab","Sunday Special","transcribed","Recipes wiki",""
+"big_beef_burrito","Big Beef Burrito","main","limited","1","Beef;Flour;Tomato;Chili","Sunday Special","transcribed","Recipes wiki",""
+"churrasco","Churrasco","main","limited","1","Beef;Lamb;Salt;Garlic","South American","transcribed","Recipes wiki",""
+"tropical_salmon","Tropical Salmon","main","limited","1","Salmon;Mango;Ginger;Garlic","Seafood","transcribed","Recipes wiki",""
+"roast_suckling_pig","Roast Suckling Pig","main","limited","1","Pork;Onion;Sausage;Pepper","Chinese","transcribed","Recipes wiki",""
+"steak_chips","Steak and Chips","main","limited","1","Beef;Beef;Potato","","source_table_incomplete","Recipes wiki","Cookbook Steak House appears in source"
+"tbone_steak","T-bone Steak","main","limited","1","Beef;Beef;Beef;BBQ Sauce","Steak House","transcribed","Recipes wiki",""
+"prime_aged_fillet","Prime Aged Fillet","main","limited","1","Beef;Olive Oil;Salt;Pepper","Steak House","transcribed","Recipes wiki",""
+"sammich","Sammich","main","limited","1","Ham;Egg;Tomato;Bacon","Fast Food","transcribed","Recipes wiki",""
+"campers_skillet","Camper's Skillet","main","limited","1","Egg;Beans;Sausage;Potato","Sunday Special","transcribed","Recipes wiki",""
+"crab_stuffed_mushrooms","Crab-Stuffed Mushrooms","main","limited","1","Crab;Mushroom;Oregano;Onion","Seafood","transcribed","Recipes wiki",""
+"creamy_veg_korma","Creamy Vegetarian Korma","main","limited","1","Carrot;Potato;Yoghurt;Chili","Vegetarian","transcribed","Recipes wiki",""
+"sausage_beans_casserole","Sausage and Beans Casserole","main","limited","1","Sausage;Beans;Leek;Bacon","Special Collectibles","transcribed","Recipes wiki",""
+"steak_cheese_pie","Steak and Cheese Pie","main","limited","1","Beef;Cheese;Flour;Pepper","Fast Food","transcribed","Recipes wiki",""
+"chicken_mole","Chicken Mole","main","limited","1","Chicken;Chili;Chocolate;Pepper","Mexican","transcribed","Recipes wiki",""
+"sweet_sour_pork","Sweet and Sour Pork","main","limited","1","Pork;Salt;Sugar;Pineapple","Chinese","transcribed","Recipes wiki",""
+"chicken_cordon_bleu","Chicken Cordon Bleu","main","limited","1","Chicken;Cheese;Ham;Salt","Steak House","transcribed","Recipes wiki",""
+"currywurst_potato_salad","Currywurst and Potato Salad","main","limited","1","Sausage;Pepper;Potato;Mayonnaise","Steak House","transcribed","Recipes wiki",""
+"healthy_breakfast","Healthy Breakfast","main","limited","1","Egg;Bacon;Apple;Orange","Sunday Special","transcribed","Recipes wiki",""
+"roast_beef_dinner_pill","Roast Beef Dinner Pill","main","limited","1","Beef;Potato;Carrot;Salt","Sunday Special","transcribed","Recipes wiki",""
+"salmon_kebabs","Salmon Kebabs With Chili Lime Glaze","main","limited","1","Salmon;Lime;Chili","","source_table_incomplete","Recipes wiki","Cookbook Sunday Special appears in source"
+"duck_a_lorange","Duck a L'Orange","main","limited","1","Duck;Orange;Sugar;Salt","French","transcribed","Recipes wiki",""

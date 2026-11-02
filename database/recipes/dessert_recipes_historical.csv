@@ -1,0 +1,37 @@
+recipe_key,display_name,course,availability,limited_marker,ingredients_ordered,cookbook,evidence_status,source
+fruit_selection,Fruit Selection,dessert,free_start,0,"Strawberry;Apple",Home Classics,transcribed,Recipes wiki
+10_pin_apple_pie,10 Pin Apple Pie,dessert,permanent,0,"Apple;Apple;Flour;Sugar",Bowling Alley,transcribed,Recipes wiki
+after_dinner_mints,After Dinner Mints,dessert,permanent,0,"Chocolate;Mint;Gold Dust",Special Collectibles,transcribed,Recipes wiki
+almond_croissant,Almond Croissant,dessert,permanent,0,"Butter;Flour;Almond",Coffee Bar,transcribed,Recipes wiki
+apple_peach_bonbons,Apple and Peach Bonbons,dessert,permanent,0,"Apple;Apple;Peach;Peach",Candy Shop,transcribed,Recipes wiki
+apple_tartin,Apple Tartin,dessert,permanent,0,"Apple;Flour;Sugar;Icecream",Special Collectibles,transcribed,Recipes wiki
+banana_split,Banana Split,dessert,permanent,0,"Banana;Cream;Icecream",American,transcribed,Recipes wiki
+baklava,Baklava,dessert,permanent,0,"Flour;Almond;Flour;Butter;Icecream;Chocolate",French,transcribed,Recipes wiki
+chocolate_dream,Chocolate Dream,dessert,permanent,0,"Chocolate;Vanilla;Cream;Kiwi",Patisserie,transcribed,Recipes wiki
+chocolate_fondant,Chocolate Fondant,dessert,permanent,0,"Chocolate;Raspberry;Icecream;Butter",Romantic,transcribed,Recipes wiki
+chocolate_toads,Chocolate Toads,dessert,permanent,0,"Chocolate;Milk;Mint",Fantastic,transcribed,Recipes wiki
+creme_brulee,Creme Brulee,dessert,permanent,0,"Egg;Cream;Sugar",Gourmet Cafe,transcribed,Recipes wiki
+donuts,Donuts,dessert,permanent,0,"Butter;Flour;Sugar",American,transcribed,Recipes wiki
+eat_me,Eat Me,dessert,permanent,0,"Saffron;Apple;Vanilla;Sugar",Special Collectibles,transcribed,Recipes wiki
+exotic_fruit_skewers,Exotic Fruit Skewers,dessert,permanent,0,"Dragon Fruit;Mango;Kiwi",Healthy Food,transcribed,Recipes wiki
+football_cake,Football Cake,dessert,permanent,0,"Chocolate;Cream;Vanilla",Fantastic,transcribed,Recipes wiki
+gargantuan_gobstoppers,Gargantuan Gobstoppers,dessert,permanent,0,"Blackberry;Honey;Orange;Raspberry;Flour;Chocolate;Egg",Sunday Special,transcribed,Recipes wiki
+sweet_heart_mousse,Sweet Heart Mousse,dessert,limited,1,"Chocolate;Strawberry;Egg",Romantic,transcribed,Recipes wiki
+valentine_cake,Valentine Cake,dessert,limited,1,"Strawberry;Chocolate;Vanilla",Romantic,transcribed,Recipes wiki
+moon_cheese_cake,Moon Cheese Cake,dessert,limited,1,"Cheese;Sugar;Cream",Fantastic,transcribed,Recipes wiki
+chocolate_meteor,Chocolate Meteor,dessert,limited,1,"Chocolate;Coconut;Vanilla",Fantastic,transcribed,Recipes wiki
+hot_cross_buns,Hot Cross Buns,dessert,limited,1,"Easter Spices;Raisins;Chick Figurine;Bread",Festive,transcribed,Recipes wiki
+mexican_flan,Mexican Flan,dessert,limited,1,"Egg;Sugar;Vanilla",Mexican,transcribed,Recipes wiki
+slice_happiness,Slice of Happiness,dessert,limited,1,"Chocolate;Cream;Sugar",Patisserie,transcribed,Recipes wiki
+bundt_cake,Bundt Cake,dessert,limited,1,"Chocolate;Flour;Sugar;Cherry;Banana;Flour;Icecream",Sunday Special,transcribed,Recipes wiki
+lamingtons,Lamingtons,dessert,limited,1,"Flour;Egg;Chocolate;Coconut",Patisserie,transcribed,Recipes wiki
+toasted_marshmallows,Toasted Marshmallows,dessert,limited,1,"Sugar;Sugar;Sugar;Vanilla",American,transcribed,Recipes wiki
+goddess_chocolates,Goddess Assorted Chocolates,dessert,limited,1,"Chocolate;Cream;Hazelnut;Gold Dust",Patisserie,transcribed,Recipes wiki
+red_velvet_cake,Red Velvet Cake,dessert,limited,1,"Flour;Vanilla;Cheese;Egg",Patisserie,transcribed,Recipes wiki
+mango_yoghurt_icecream,Mango Yoghurt Ice Cream,dessert,limited,1,"Mango;Yoghurt;Peach;Honey",Asian Fusion,transcribed,Recipes wiki
+apple_crumble,Apple Crumble,dessert,limited,1,"Apple;Flour;Butter;Sugar",Sunday Special,transcribed,Recipes wiki
+tomato_onion_tart,Tomato and Onion Tart,dessert,limited,1,"Tomato;Onion;Flour;Olive Oil",European,transcribed,Recipes wiki
+bakewell_tart,Bakewell Tart,dessert,limited,1,"Almond;Almond;Strawberry;Sugar",Best of British,transcribed,Recipes wiki
+space_age_jelly,Space Age Jelly,dessert,limited,1,"Orange;Cherry;Coconut;Sugar",Fantastic,transcribed,Recipes wiki
+pumpkin_gingerbread_trifle,Pumpkin Gingerbread Trifle,dessert,limited,1,"Pumpkin;Vanilla;Milk;Ginger",Festive,transcribed,Recipes wiki
+black_forest_cake,Black Forest Cake,dessert,limited,1,"Sugar;Egg;Chocolate;Cherry",Sunday Special,transcribed,Recipes wiki

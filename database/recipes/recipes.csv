@@ -1,0 +1,23 @@
+recipe_key,display_name,course,availability,cookbook,initial_level,unlock_condition,evidence_status,version_scope,source_ref,notes
+tomato_basil_soup,Tomato and Basil Soup,starter,free,Best of British,1,Starting restaurant,corroborated,early game; exact build unknown,Restaurant City Wiki Recipes,Wiki lists as free starter; ingredient table appears incomplete
+arancini,Arancini,starter,regular,Pizzeria,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+asparagus_teepee,Asparagus Teepee,starter,regular,Fantastic,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+bavarian_platter,Bavarian Platter,starter,regular,Steak House,0,,provisional,version unknown,Restaurant City Wiki Recipes,Duplicate sausage ingredient retained as quantity two
+bruschetta_tomato_basil,Bruschetta with Tomato and Basil,starter,regular,Gourmet Cafe,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+garlic_butter_prawns,Garlic and Butter Prawns,starter,regular,Seafood,0,,corroborated,version unknown,Restaurant City Wiki; individual dish page,Individual page states ten of each ingredient to reach level 10
+greek_salad,Greek Salad,starter,regular,Mediterranean,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+miso_soup,Miso Soup,starter,regular,Sushi Bar,0,,corroborated,version unknown,Restaurant City Wiki; individual dish page,Individual page states ten of each ingredient to reach level 10
+burger_fries,Burger and Fries,main,free,Home Essentials,1,Starting restaurant,corroborated,early game; exact build unknown,Restaurant City Wiki Recipes; Level Dish,Starter main dish
+chicken_korma,Chicken Korma,main,regular,Asian Fusion,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+chili_con_carne,Chili con Carne,main,regular,South American,0,,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+lasagna,Lasagna,main,regular,Italian,0,,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+pepperoni_pizza,Pepperoni Pizza,main,regular,Italian,0,,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+pizza_vegetariana,Pizza Vegetariana,main,regular,Pizzeria,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed
+yakibuta_ramen,Yakibuta Ramen,main,regular,Sushi Bar,0,Unlock Sushi Bar,corroborated,version unknown,Restaurant City Wiki; individual dish page,Individual page states ten of each ingredient to reach level 10
+fruit_selection,Fruit Selection,dessert,free,Home Classics,1,Starting restaurant,corroborated,early game; exact build unknown,Restaurant City Wiki Recipes; Gamezebo,Starter dessert
+banana_split,Banana Split,dessert,regular,American,0,,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+baklava,Baklava,dessert,regular,Patisserie,0,,provisional,version unknown,Restaurant City Wiki Recipes,Five ingredient slots shown; verify exact table structure
+tiramisu,Tiramisu,dessert,regular,Italian,0,,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+glass_of_water,Glass of Water,drink,free,Home Essentials,1,Restaurant level 9 unlocks drinks,corroborated,early game; exact build unknown,Restaurant City Wiki Recipes; Level Dish,Automatically learned at level 9
+almond_cappuccino,Almond Cappuccino,drink,regular,Coffee Bar,0,Unlock Coffee Bar,provisional,version unknown,Restaurant City Wiki Recipes,Three ingredients listed
+berry_booster,Berry Booster,drink,regular,Gourmet Cafe,0,,provisional,version unknown,Restaurant City Wiki Recipes,Four ingredients listed

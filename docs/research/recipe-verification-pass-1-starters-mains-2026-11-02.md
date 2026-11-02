@@ -104,3 +104,38 @@ La wiki indica que las recetas iniciales son Tomato and Basil Soup, Burger and F
 2. Localizar páginas individuales para las recetas marcadas como no localizadas.
 3. Revisar los casos Garden Soup/Garden Salad, Lobster y Vegetarian Fried Rice/Vegetable Fried Rice.
 4. Después de esa revisión, incorporar campos de estado de verificación y fuente secundaria al catálogo maestro.
+
+
+## Adenda de verificación individual — correcciones posteriores
+
+Fecha de adenda: 2026-11-02
+
+Una búsqueda individual posterior permitió resolver varios estados preliminares. Esta adenda prevalece sobre las etiquetas preliminares de las tablas anteriores, sin borrar el historial del primer pase.
+
+### Starter: correcciones
+- **Garden Soup / Garden Salad:** Gamezebo transcribe Garden Soup con Salad, Tomato y Egg. Un archivo comunitario fechado el 29 de junio de 2009 ya lista Garden Salad con Salad, Tomato y Egg. La wiki actual también registra Garden Salad con esos ingredientes. Es probable que Garden Soup sea una denominación errónea o variante temprana de Garden Salad, pero no se cambia el nombre original de Gamezebo sin prueba de equivalencia por versión.
+- **Chicken and Leek Soup:** confirmada en Gamezebo y en una lista archivada fechada el 29 de junio de 2009. Composición: Chicken, Leek ×2. El resultado anterior “no localizada” queda corregido a **confirmada por fuente histórica secundaria**.
+- **Dim sum / Dimsum:** confirmada su existencia como Starter. La ficha de Flour de la wiki incluye Dimsum entre las recetas que usan Flour; una publicación de Playfish de septiembre de 2009 también menciona Dim sum en el contexto de la competencia de menú. No se ha recuperado una lista de ingredientes fiable y completa. Estado: **existencia confirmada; composición pendiente**.
+
+### Main: correcciones
+- **Margarita Pizza:** la tabla actual de la wiki confirma Cheese, Tomato y Flour. Estado: **coincide**.
+- **Tuna Steak with Vegetables:** la tabla de la wiki confirma Tuna, Potato y Carrot. Estado: **coincide**.
+- **Tuna Sushi:** la tabla de la wiki confirma Tuna, Rice y Wasabi. Estado: **coincide**.
+- **Mapo Tofu:** la tabla de la wiki confirma Tofu, Rice y Chili. Estado: **coincide**.
+- **Yakibuta Ramen:** la ficha individual confirma Noodles, Pork y Onion; además indica que requiere desbloquear Sushi Bar. Estado: **coincide**.
+- **Vegetarian Fried Rice:** la tabla de recetas de la wiki confirma Rice, Tofu, Leek y Mushroom. Estado: **coincide**. No se debe confundir con la variante textual “Vegetable Fried Rice” que aparece en otras referencias.
+- **Lobster:** la tabla actual de la wiki confirma Lobster, Butter y Salad, igual que Gamezebo. La interpretación previa de que la receta de la wiki estaba asociada a Soda/Bowling Alley fue una lectura incorrecta de un fragmento de búsqueda. Estado: **coincide**.
+- **Spaghetti Carbonara y Spaghetti Bolognese:** siguen presentes en Gamezebo, pero no se localizaron en la tabla acumulativa de recetas de la wiki consultada. Un calculador comunitario de julio de 2009 enumera Spaghetti Carbonara y Spaghetti Bolognese como platos principales, lo que respalda su existencia histórica en esa etapa. Sus ingredientes de Gamezebo se conservan, pendientes de una ficha primaria o una segunda fuente que los confirme.
+- **Three Cup Chicken:** sigue pendiente de corroboración independiente; se conserva la entrada de Gamezebo sin marcarla como inexistente.
+
+### Fuentes adicionales
+- Restaurant City Wiki — Recipes: https://restaurantcity.fandom.com/wiki/Recipes
+- Restaurant City Wiki — Yakibuta Ramen: https://restaurantcity.fandom.com/wiki/Yakibuta_Ramen
+- Restaurant City Wiki — Flour: https://restaurantcity.fandom.com/wiki/Flour
+- Restaurant City Wiki — Rice: https://restaurantcity.fandom.com/wiki/Rice
+- Play Hard, Work Harder, archivo de platos Restaurant City fechado 29-06-2009: https://lhyw.wordpress.com/2009/06/29/
+- Playfish, competencia de menú Restaurant City, 18-09-2009: https://playfish.wordpress.com/2009/09/18/announcing-the-winners-of-our-restaurant-city-dream-menu-competition/
+- Scribd, Poohbear Restaurant City Calculator v1.10, fechado 29-07-2009: https://www.scribd.com/doc/39167727/Rc-Calculator-v110
+
+### Estado corregido
+La mayor parte de las recetas marcadas inicialmente como no localizadas ya tiene correspondencia. Permanecen abiertos: la equivalencia Garden Soup/Garden Salad por versión; ingredientes completos de Dim sum; confirmación independiente de Three Cup Chicken; y las listas de ingredientes de Spaghetti Carbonara y Spaghetti Bolognese. Las recetas de Gamezebo siguen siendo una fuente válida para conservar los datos de partida, pero no todas han sido verificadas con una fuente primaria.

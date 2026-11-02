@@ -1,0 +1,11 @@
+dish_level,title,gourmet_points_per_customer,gourmet_points_on_level_up,plate_appearance,evidence_status,source_ref,notes
+1,Simple,2.5,250,Cracked gray plate,corroborated,Restaurant City Wiki Level Dish,Free beginner dishes begin at level 1
+2,Standard,2.8,500,Off-white plate,provisional,Restaurant City Wiki Level Dish,
+3,Classic,3.1,1000,Off-white plate with blue and pink dots,provisional,Restaurant City Wiki Level Dish,
+4,Tasty,3.4,2000,Off-white plate with green rim,provisional,Restaurant City Wiki Level Dish,
+5,Delicious,3.7,3000,White plate with blue rim,provisional,Restaurant City Wiki Level Dish,
+6,Luxurious,4.0,4000,White plate with black rim,provisional,Restaurant City Wiki Level Dish,
+7,Gourmet,4.3,5000,White plate with gray ring near rim,provisional,Restaurant City Wiki Level Dish,
+8,Sensational,4.6,6000,White plate with gold ring near rim,provisional,Restaurant City Wiki Level Dish,
+9,Ultimate,4.9,7000,Silver rimmed plate,provisional,Restaurant City Wiki Level Dish,
+10,Royal,5.5,8000,Gold rimmed plate,provisional,Restaurant City Wiki Level Dish,Maximum dish level reported

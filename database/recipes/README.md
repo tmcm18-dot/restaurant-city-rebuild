@@ -6,7 +6,7 @@ Fuente: https://restaurantcity.fandom.com/wiki/Recipes (consulta 2026-11-02). Wi
 - `starter_recipes_historical.csv`: transcripción Starter auditada y corregida el 2026-11-02; mantiene marcadas las filas incompletas/ambiguas.
 - `main_recipes_historical.csv`: transcripción Main auditada y normalizada el 2026-11-02; 125 filas visibles, con celdas incompletas/ambiguas marcadas y filas fuera del extracto previo apartadas.
 - `dessert_recipes_historical.csv`: transcripción Dessert auditada y normalizada el 2026-11-02; 108 filas visibles, con celdas incompletas y una fila duplicada de la fuente señaladas.
-- `drink_recipes_historical.csv`: transcripción parcial de filas Drink visibles en el extracto.
+- `drink_recipes_historical.csv`: inventario parcial normalizado a 10 columnas el 2026-11-02; 40 filas heredadas, pendiente de transcripción completa.
 - `smoothie_station.csv`: cadena especial de diez recetas y efectos de dominio.
 - `availability_rules.md`: reglas y cautelas de clasificación.
 
@@ -23,6 +23,8 @@ Los ingredientes se serializan en orden y separados por punto y coma. Se conserv
 Esta carga **no es todavía un catálogo histórico cerrado**. La extracción HTML de la wiki pierde celdas o presenta ingredientes/cookbooks incompletos. Ejemplos: Tomato and Basil Soup, Carolina Hush Puppies, Waldorf Salad, Lobster y varias recetas limitadas. No completar huecos por intuición.
 
 El asterisco clasifica la tabla comunitaria actual, no fecha la disponibilidad entre 2009 y 2012. Para fechar eventos se necesitan anuncios archivados, posts oficiales, capturas o datos de cliente/servidor.
+
+- `../docs/research/recipe-audit-drink-2026-11-02.md`: auditoría inicial Drink; identifica cobertura insuficiente, discrepancias entre extracciones y filas ausentes del inventario actual.
 
 ## Validación pendiente
 1. Corregir filas incompletas mediante páginas individuales/capturas originales.

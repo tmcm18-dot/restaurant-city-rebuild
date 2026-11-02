@@ -8,6 +8,7 @@ Fuente: https://restaurantcity.fandom.com/wiki/Recipes (consulta 2026-11-02). Wi
 - `dessert_recipes_historical.csv`: transcripción Dessert auditada y normalizada el 2026-11-02; 108 filas visibles, con celdas incompletas y una fila duplicada de la fuente señaladas.
 - `drink_recipes_historical.csv`: transcripción ampliada y auditoría inicial Drink del 2026-11-02; 72 filas, 10 columnas. Mantiene estados diferenciados para conflictos, índice-only y celdas ambiguas; no es catálogo cerrado.
 - `smoothie_station.csv`: cadena especial de diez recetas y efectos de dominio.
+- `special_access_events.csv`: registro de Gourmet King, Fan Freebies y promociones con fechas y evidencia; distingue recetas de ingredientes/objetos gratuitos.
 - `availability_rules.md`: reglas y cautelas de clasificación.
 
 ## Semántica
@@ -25,6 +26,7 @@ Esta carga **no es todavía un catálogo histórico cerrado**. La extracción HT
 El asterisco clasifica la tabla comunitaria actual, no fecha la disponibilidad entre 2009 y 2012. Para fechar eventos se necesitan anuncios archivados, posts oficiales, capturas o datos de cliente/servidor.
 
 - `../docs/research/recipe-audit-drink-2026-11-02.md`: auditoría Drink del 2026-11-02; documenta cobertura, conflictos de extracción, celdas ambiguas y próximos cotejos individuales.
+- `../docs/research/recipe-audit-special-access-2026-11-02.md`: evidencia de acceso por Gourmet King, Fan Freebies y eventos/promociones; separa fuentes oficiales y comunitarias.
 
 ## Validación pendiente
 1. Corregir filas incompletas mediante páginas individuales/capturas originales.

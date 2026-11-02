@@ -28,6 +28,25 @@ Las fuentes se usan con distinto peso probatorio. Las wikis y guías son referen
    https://www.latimes.com/  
    Prensa contemporánea útil para contextualizar la popularidad y el ecosistema de juegos sociales. Localizar y registrar el artículo concreto antes de usar cifras.
 
+7. **Restaurant City Wiki – Recipes**  
+   https://restaurantcity.fandom.com/wiki/Recipes  
+   Catálogo comunitario de recetas por categoría, ingredientes, cookbook y disponibilidad. La tabla es una referencia secundaria y puede tener errores o campos incompletos.
+
+8. **Restaurant City Wiki – Ingredients**  
+   https://restaurantcity.fandom.com/wiki/Ingredients  
+   Describe ingredientes, calidad/rareza y métodos de obtención. Indica 49 ingredientes originalmente y 101 al 8 de abril de 2012; verificar con revisiones archivadas.
+
+9. **Restaurant City Wiki – Level (Dish)**  
+   https://restaurantcity.fandom.com/wiki/Level_%28Dish%29  
+   Referencia para niveles 1–10, títulos, Gourmet Points por cliente y puntos otorgados al subir de nivel.
+
+10. **Restaurant City Wiki – páginas individuales de platos**  
+    Ejemplos consultados:  
+    https://restaurantcity.fandom.com/wiki/Garlic_and_Butter_Prawns  
+    https://restaurantcity.fandom.com/wiki/Miso_Soup  
+    https://restaurantcity.fandom.com/wiki/Yakibuta_Ramen  
+    Estas páginas pueden especificar cantidades de ingredientes necesarias para alcanzar nivel 10 y condiciones de desbloqueo.
+
 ## Registro mínimo obligatorio
 
 Para cada dato incorporado al catálogo registrar:

@@ -1,42 +1,87 @@
-recipe_key,display_name,course,availability_group,limited_marker,ingredient_1,ingredient_2,ingredient_3,ingredient_4,cookbook,evidence_status,version_scope,source_ref,notes
-tomato_basil_soup,Tomato and Basil Soup,starter,free_start,0,Tomato,,,,Best of British,corroborated,starter game,Recipes wiki,Source table shows Tomato only although title names Basil; incomplete source row
-arancini,Arancini,starter,permanent,0,Rice,Tomato,Cheese,Olive Oil,Pizzeria,provisional,wiki current table,Recipes wiki,
-asparagus_teepee,Asparagus Teepee,starter,permanent,0,Asparagus,Ham,Olive Oil,Pepper,Fantastic,provisional,wiki current table,Recipes wiki,
-bavarian_platter,Bavarian Platter,starter,permanent,0,Sausage,Sausage,Flour,Salt,Steak House,provisional,wiki current table,Recipes wiki,Duplicate sausage retained
-bbq_buffalo_bites,BBQ Buffalo Bites,starter,permanent,0,Salt,Chicken,BBQ Sauce,Chili Paste,Gourmet BBQ Grill,provisional,wiki current table,Recipes wiki,
-biscotti,Biscotti,starter,permanent,0,Egg,Flour,Sugar,,Italian,provisional,wiki current table,Recipes wiki,
-bruschetta_tomato_basil,Bruschetta with Tomato and Basil,starter,permanent,0,Bread,Tomato,Basil,,Gourmet Cafe,provisional,wiki current table,Recipes wiki,
-cabbage_pie,Cabbage Pie,starter,permanent,0,Cabbage,Flour,Water,Egg,,provisional,wiki current table,Recipes wiki,Cookbook blank in rendered source
-camembert_baked_box,Camembert Baked in a Box,starter,permanent,0,Cheese,Cheese,Bread,,French,provisional,wiki current table,Recipes wiki,Duplicate cheese retained
-caribbean_chicken_salad,Caribbean Chicken Salad,starter,permanent,0,Chicken,Beans,Salad,,,provisional,wiki current table,Recipes wiki,
-carolina_hush_puppies,Carolina Hush Puppies,starter,permanent,0,Egg,,,,Best of British,provisional,wiki current table,Recipes wiki,Rendered source shows one ingredient only
-tiger_prawn_platter,Tiger Prawn Platter,starter,permanent,0,Prawn,Garlic,Lime,,Gourmet Cafe,provisional,wiki current table,Recipes wiki,
-tirokafteri,Tirokafteri,starter,permanent,0,Cheese,Cheese,Tomato,Olive Oil,Mediterranean,provisional,wiki current table,Recipes wiki,Duplicate cheese retained
-tiropita,Tiropita,starter,permanent,0,Flour,Butter,Egg,Cheese,Mediterranean,provisional,wiki current table,Recipes wiki,
-tomato_onion_tart,Tomato and Onion Tart,starter,permanent,0,Tomato,Onion,Flour,Olive Oil,Steak House,provisional,wiki current table,Recipes wiki,
-tuna_fishcakes,Tuna Fishcakes,starter,permanent,0,Tuna,Flour,Potato,,Best of British,provisional,wiki current table,Recipes wiki,
-tuna_salad,Tuna Salad,starter,permanent,0,Tuna,Pasta,,,Home Essentials,provisional,wiki current table,Recipes wiki,
-ultimate_potato_salad,Ultimate Potato Salad,starter,permanent,0,Pepper,Potato,Mayonnaise,Cucumber,Gourmet BBQ Grill,provisional,wiki current table,Recipes wiki,
-vegetable_chowder,Vegetable Chowder,starter,permanent,0,Milk,Potato,Peas,,Vegetarian,provisional,wiki current table,Recipes wiki,
-vegetable_samosas,Vegetable Samosas,starter,permanent,0,Carrot,Potato,Chili,Sweetcorn,Vegetarian,provisional,wiki current table,Recipes wiki,
-yaki_gyoza,Yaki Gyoza,starter,permanent,0,Pork,Ginger,Garlic,,Sushi Bar,provisional,wiki current table,Recipes wiki,
-scary_pumpkin_soup,Scary Pumpkin Soup,starter,event_limited,1,Pumpkin,Onion,Cream,Bayleaf,Festive,provisional,wiki current table,Recipes wiki,Limited-time marker in source
-corn_on_the_cob,Corn on the Cob,starter,event_limited,1,Sweetcorn,Sweetcorn,Butter,Oregano,Home Classics,provisional,wiki current table,Recipes wiki,Limited-time marker; duplicate sweetcorn retained
-latkas,Latkas,starter,event_limited,1,Potato,Potato,Egg,Onion,Festive,provisional,wiki current table,Recipes wiki,Limited-time marker; duplicate potato retained
-reindeers_favorite,Reindeer's Favorite,starter,event_limited,1,Carrot,Carrot,Carrot,Carrot,Festive,provisional,wiki current table,Recipes wiki,Limited-time marker; four carrots retained
-santas_hat_treats,Santa's Hat of Treats,starter,event_limited,1,Orange,Sugar,Chocolate,Ginger,Festive,provisional,wiki current table,Recipes wiki,
-spicy_buffalo_wings,Spicy Buffalo Wings,starter,event_limited,1,Chicken,Butter,Chili,,,provisional,wiki current table,Recipes wiki,Limited marker; cookbook blank in rendered source
-crispy_aromatic_duck_pancake,Crispy Aromatic Duck Pancake,starter,event_limited,1,Duck,Flour,Water,Onion,Chinese,provisional,wiki current table,Recipes wiki,
-crochette_di_patate,Crochette di Patate,starter,event_limited,1,Potato,Egg,Cheese,Salt,Pizzeria,provisional,wiki current table,Recipes wiki,
-affettati,Affettati,starter,event_limited,1,Ham,Ham,Pepperoni,Salt,Pizzeria,provisional,wiki current table,Recipes wiki,Duplicate ham retained
-spring_salad,Spring Salad,starter,event_limited,1,Salad,Easter Spices,Lemon,Carrot,Steak House,provisional,wiki current table,Recipes wiki,
-smoked_salmon_platter,Smoked Salmon Platter,starter,event_limited,1,Salmon,Salmon,Lemon,,Best of British,provisional,wiki current table,Recipes wiki,Duplicate salmon retained
-chunky_vegetable_soup,Chunky Vegetable Soup,starter,event_limited,1,Carrot,Leek,Milk,Sweetcorn,Home Classics,provisional,wiki current table,Recipes wiki,
-bread_tzatziki,Bread and Tzatziki,starter,event_limited,1,Bread,Yoghurt,Mint,Cucumber,Special Collectibles,provisional,wiki current table,Recipes wiki,
-thin_cut_cheese_fries,Thin Cut Cheese Fries,starter,event_limited,1,Potato,Potato,Cheese,Tomato,Sunday Special,provisional,wiki current table,Recipes wiki,Duplicate potato retained
-coxinha,Coxinha,starter,event_limited,1,Chicken,Flour,Cheese,Garlic,South American,provisional,wiki current table,Recipes wiki,
-deep_fried_pickles,Deep Fried Pickles,starter,event_limited,1,Flour,Cucumber,Salt,Pepper,Special Collectibles,provisional,wiki current table,Recipes wiki,
-shrimp_on_barbie,Shrimp on the Barbie,starter,event_limited,1,Prawn,Lemon,Garlic,Olive Oil,Sunday Special,provisional,wiki current table,Recipes wiki,
-grilled_corn,Grilled Corn,starter,event_limited,1,Sweetcorn,Sweetcorn,Butter,Salt,Mexican,provisional,wiki current table,Recipes wiki,Duplicate sweetcorn retained
-bacon_wrapped_asparagus,Bacon-wrapped Asparagus,starter,event_limited,1,Bacon,Asparagus,Pepper,BBQ Sauce,Special Collectibles,provisional,wiki current table,Recipes wiki,
-cabbage_rolls,Cabbage Rolls,starter,event_limited,1,Cabbage,Beef,Rice,Onion,Sunday Special,provisional,wiki current table,Recipes wiki,
+recipe_key,display_name,course,availability,limited_marker,ingredients_ordered,cookbook,evidence_status,source_ref,notes
+tomato_basil_soup,Tomato and Basil Soup,starter,free_start,0,"Tomato",Best of British,source_table_incomplete,Recipes wiki,"Source table exposes only Tomato; do not infer Basil slot"
+arancini,Arancini,starter,permanent,0,"Rice;Tomato;Cheese;Olive Oil",Pizzeria,transcribed,Recipes wiki,
+asparagus_teepee,Asparagus Teepee,starter,permanent,0,"Asparagus;Ham;Olive Oil;Pepper",Fantastic,transcribed,Recipes wiki,
+bavarian_platter,Bavarian Platter,starter,permanent,0,"Sausage;Sausage;Flour;Salt",Steak House,transcribed,Recipes wiki,"Repeated Sausage retained"
+bbq_buffalo_bites,BBQ Buffalo Bites,starter,permanent,0,"Salt;Chicken;BBQ Sauce;Chili Paste",Gourmet BBQ Grill,transcribed,Recipes wiki,
+biscotti,Biscotti,starter,permanent,0,"Egg;Flour;Sugar",Italian,transcribed,Recipes wiki,
+bruschetta_tomato_basil,Bruschetta with Tomato and Basil,starter,permanent,0,"Bread;Tomato;Basil",Gourmet Cafe,transcribed,Recipes wiki,
+cabbage_pie,Cabbage Pie,starter,permanent,0,"Cabbage;Flour;Water;Egg",,transcribed,Recipes wiki,"Cookbook absent in source table"
+camembert_baked_box,Camembert Baked in a Box,starter,permanent,0,"Cheese;Cheese;Bread",French,transcribed,Recipes wiki,
+caribbean_chicken_salad,Caribbean Chicken Salad,starter,permanent,0,"Chicken;Beans;Salad",South American,transcribed,Recipes wiki,
+carolina_hush_puppies,Carolina Hush Puppies,starter,permanent,0,"Sugar;Salt;Sweetcorn;Butter",Gourmet BBQ Grill,corrected,Recipes wiki,"Corrects earlier erroneous Egg-only row"
+carpaccio,Carpaccio,starter,permanent,0,"Beef",Home Essentials,source_table_incomplete,Recipes wiki,"Only one ingredient exposed by source table"
+chicken_leek_soup,Chicken and Leek Soup,starter,permanent,0,"Chicken;Leek;Leek",Healthy Food,transcribed,Recipes wiki,"Repeated Leek retained"
+corndogs,Corndogs,starter,permanent,0,"Sweetcorn;Flour;Beef;Butter",American,transcribed,Recipes wiki,
+cowboy_beans,Cowboy Beans,starter,permanent,0,"Beans;Beans;Chili;Bacon",Gourmet BBQ Grill,transcribed,Recipes wiki,
+cream_mushroom_soup,Cream of Mushroom Soup,starter,permanent,0,"Mushroom;Milk;Bayleaf",Healthy Food,transcribed,Recipes wiki,
+dimsum,Dimsum,starter,permanent,0,"Prawn;Pork;Flour",Chinese,transcribed,Recipes wiki,
+falafel,Falafel,starter,permanent,0,"Beans;Onion;Garlic;Flour",Delicious East,transcribed,Recipes wiki,
+farmhouse_coleslaw,Farmhouse Coleslaw,starter,permanent,0,"Cabbage;Cabbage;Mayonnaise;Carrot",Gourmet BBQ Grill,transcribed,Recipes wiki,
+fritto_misto,Fritto Misto,starter,permanent,0,"Lamb;Lobster;Carrot;Mushroom",Pizzeria,transcribed,Recipes wiki,
+garden_salad,Garden Salad,starter,permanent,0,"Salad;Tomato;Egg",Home Essentials,transcribed,Recipes wiki,
+garlic_butter_prawns,Garlic and Butter Prawns,starter,permanent,0,"Prawn;Garlic;Lemon;Butter",Seafood,corroborated_individual,Recipes wiki,"Individual page also documents upgrade requirements"
+greek_salad,Greek Salad,starter,permanent,0,"Cucumber;Tomato;Olive Oil;Cheese",Mediterranean,transcribed,Recipes wiki,
+grilled_chicken_vegetables,Grilled Chicken with Vegetables,starter,permanent,0,"Chicken;Cucumber;Tomato;Marrow;Marrow",,source_table_ambiguous,Recipes wiki,"Source appears to render five slots; verify whether Marrow is duplicated"
+lamb_samosas,Lamb Samosas,starter,permanent,0,"Lamb;Flour;Bayleaf",Asian Fusion,transcribed,Recipes wiki,
+lamb_skewers,Lamb Skewers,starter,permanent,0,"Lamb;Garlic;Lemon",Delicious East,corroborated,Recipes wiki; Gamezebo,
+lobster_salad,Lobster Salad,starter,permanent,0,"Lobster;Tomato;Coriander;Salad",Seafood,transcribed,Recipes wiki,
+lobster_soup,Lobster Soup,starter,permanent,0,"Lobster;Butter;Lemon",Gourmet Cafe,transcribed,Recipes wiki,
+meat_platter,Meat Platter,starter,permanent,0,"Pepperoni;Sausage;Pork;Bread",Steak House,corroborated,Recipes wiki; Gamezebo,
+mega_nachos,Mega Nachos,starter,permanent,0,"Sweetcorn;Chili;Cheese;Cream",Mexican,transcribed,Recipes wiki,
+miso_soup,Miso Soup,starter,permanent,0,"Seaweed;Beans;Tofu;Water",Sushi Bar,corroborated_individual,Recipes wiki,"Individual page documents level-up requirements"
+onion_soup,Onion Soup,starter,permanent,0,"Onion;Garlic;Bayleaf",Steak House,corroborated,Recipes wiki; Gamezebo,
+pastel,Pastel,starter,permanent,0,"Flour;Chicken;Cheese;Salt",South American,transcribed,Recipes wiki,
+pea_bacon_soup,Pea and Bacon Soup,starter,permanent,0,"Peas;Peas;Bacon",Cafe,transcribed,Recipes wiki,
+pumpkin_soup,Pumpkin Soup,starter,permanent,0,"Pumpkin;Cream;Chili",Vegetarian,corroborated,Recipes wiki; Gamezebo,
+rainbow_soup,Rainbow Soup,starter,permanent,0,"Pomegranate;Pepperoni;Wasabi;Dragon Fruit",Healthy Food,transcribed,Recipes wiki,
+refreshing_pasta_salad,Refreshing Pasta Salad,starter,permanent,0,"Basil;Sweetcorn;Pasta;Tomato",Italian,transcribed,Recipes wiki,
+savoury_fruit_salad,Savoury Fruit Salad,starter,permanent,0,"Salad;Olive Oil;Peach;Mango",Healthy Food,transcribed,Recipes wiki,
+scrambled_eggs,Scrambled Eggs,starter,permanent,0,"Egg;Bread;Butter",Cafe,transcribed,Recipes wiki,
+seafood_chowder,Seafood Chowder,starter,permanent,0,"Salmon;Crab;Milk;Cream",Seafood,transcribed,Recipes wiki,
+seaweed_salad,Seaweed Salad,starter,permanent,0,"Seaweed;Ginger;Chili",Sushi Bar,transcribed,Recipes wiki,
+sweetcorn_bacon_chowder,Sweetcorn and Bacon Chowder,starter,permanent,0,"Sweetcorn;Onion;Potato;Bacon",Best of British,transcribed,Recipes wiki,
+sweetcorn_soup,Sweetcorn Soup,starter,permanent,0,"Sweetcorn;Cream;Egg",Best of British,corroborated,Recipes wiki; Gamezebo,
+tiger_prawn_platter,Tiger Prawn Platter,starter,permanent,0,"Prawn;Garlic;Lime",Gourmet Cafe,transcribed,Recipes wiki,
+tirokafteri,Tirokafteri,starter,permanent,0,"Cheese;Cheese;Tomato;Olive Oil",Mediterranean,transcribed,Recipes wiki,
+tiropita,Tiropita,starter,permanent,0,"Flour;Butter;Egg;Cheese",Mediterranean,transcribed,Recipes wiki,
+tomato_onion_tart,Tomato and Onion Tart,starter,permanent,0,"Tomato;Onion;Flour;Olive Oil",Steak House,transcribed,Recipes wiki,
+tuna_fishcakes,Tuna Fishcakes,starter,permanent,0,"Tuna;Flour;Potato",Best of British,transcribed,Recipes wiki,
+tuna_salad,Tuna Salad,starter,permanent,0,"Tuna;Pasta",Home Essentials,source_table_incomplete,Recipes wiki,"Only two slots exposed in source table"
+ultimate_potato_salad,Ultimate Potato Salad,starter,permanent,0,"Pepper;Potato;Mayonnaise;Cucumber",Gourmet BBQ Grill,transcribed,Recipes wiki,
+vegetable_chowder,Vegetable Chowder,starter,permanent,0,"Milk;Potato;Peas",Vegetarian,transcribed,Recipes wiki,
+vegetable_samosas,Vegetable Samosas,starter,permanent,0,"Carrot;Potato;Chili;Sweetcorn",Vegetarian,transcribed,Recipes wiki,
+yaki_gyoza,Yaki Gyoza,starter,permanent,0,"Pork;Ginger;Garlic",Sushi Bar,transcribed,Recipes wiki,
+scary_pumpkin_soup,Scary Pumpkin Soup,starter,limited,1,"Pumpkin;Onion;Cream;Bayleaf",Festive,transcribed,Recipes wiki,
+corn_on_the_cob,Corn on the Cob,starter,limited,1,"Sweetcorn;Sweetcorn;Butter;Oregano",Home Classics,transcribed,Recipes wiki,
+latkas,Latkas,starter,limited,1,"Potato;Potato;Egg;Onion",Festive,transcribed,Recipes wiki,
+reindeers_favorite,Reindeer's Favorite,starter,limited,1,"Carrot;Carrot;Carrot;Carrot",Festive,transcribed,Recipes wiki,
+santas_hat_treats,Santa's Hat of Treats,starter,limited,1,"Orange;Sugar;Chocolate;Ginger",Festive,transcribed,Recipes wiki,
+spicy_buffalo_wings,Spicy Buffalo Wings,starter,limited,1,"Chicken;Butter;Chili;Carrot",American,corrected,Recipes wiki,"Corrected missing fourth ingredient"
+mini_burgers,Mini Burgers,starter,limited,1,"Bread;Beef;Tomato;Salad",Fast Food,transcribed,Recipes wiki,
+giant_pretzel,Giant Pretzel,starter,limited,1,"Flour;Butter;Water",Steak House,transcribed,Recipes wiki,
+zero_gravity_salad,Zero Gravity Salad,starter,limited,1,"Coconut;Pineapple;Mango;Banana",Special Collectibles,transcribed,Recipes wiki,
+tostadas,Tostadas,starter,limited,1,"Beans;Flour;Tomato;Chicken",Mexican,transcribed,Recipes wiki,
+canapes,Canapes,starter,limited,1,"Salmon;Coriander;Pork;Pineapple",French,transcribed,Recipes wiki,
+softshell_crab_roll,Softshell Crab Roll,starter,limited,1,"Seaweed;Salmon;Crab",Japanese,transcribed,Recipes wiki,
+french_onion_soup,French Onion Soup,starter,limited,1,"Onion;Garlic;Bread;Cheese",French,transcribed,Recipes wiki,
+satay_sensation,Satay Sensation,starter,limited,1,"Chicken;Chicken;Salad",Karaoke Bar,transcribed,Recipes wiki,
+crispy_aromatic_duck_pancake,Crispy Aromatic Duck Pancake,starter,limited,1,"Duck;Flour;Water;Onion",Chinese,transcribed,Recipes wiki,
+crochette_di_patate,Crochette di Patate,starter,limited,1,"Potato;Egg;Cheese;Salt",Pizzeria,transcribed,Recipes wiki,
+affettati,Affettati,starter,limited,1,"Ham;Ham;Pepperoni;Salt",Pizzeria,transcribed,Recipes wiki,
+spring_salad,Spring Salad,starter,limited,1,"Salad;Easter Spices;Lemon;Carrot",Steak House,transcribed,Recipes wiki,
+smoked_salmon_platter,Smoked Salmon Platter,starter,limited,1,"Salmon;Salmon;Lemon",Best of British,transcribed,Recipes wiki,
+chunky_vegetable_soup,Chunky Vegetable Soup,starter,limited,1,"Carrot;Leek;Milk;Sweetcorn",Home Classics,transcribed,Recipes wiki,
+bread_tzatziki,Bread and Tzatziki,starter,limited,1,"Bread;Yoghurt;Mint;Cucumber",Special Collectibles,transcribed,Recipes wiki,
+thin_cut_cheese_fries,Thin Cut Cheese Fries,starter,limited,1,"Potato;Potato;Cheese;Tomato",Sunday Special,transcribed,Recipes wiki,
+coxinha,Coxinha,starter,limited,1,"Chicken;Flour;Cheese;Garlic",South American,transcribed,Recipes wiki,
+deep_fried_pickles,Deep Fried Pickles,starter,limited,1,"Flour;Cucumber;Salt;Pepper",Special Collectibles,transcribed,Recipes wiki,
+shrimp_on_barbie,Shrimp on the Barbie,starter,limited,1,"Prawn;Lemon;Garlic;Olive Oil",Sunday Special,transcribed,Recipes wiki,
+grilled_corn,Grilled Corn,starter,limited,1,"Sweetcorn;Sweetcorn;Butter;Salt",Mexican,transcribed,Recipes wiki,
+bacon_wrapped_asparagus,Bacon-wrapped Asparagus,starter,limited,1,"Bacon;Asparagus;Pepper;BBQ Sauce",Special Collectibles,transcribed,Recipes wiki,
+cabbage_rolls,Cabbage Rolls,starter,limited,1,"Cabbage;Beef;Rice;Onion",Sunday Special,transcribed,Recipes wiki,
+waldorf_salad,Waldorf Salad,starter,limited,1,"Salad;Apple;Mayonnaise;Pepper",American,transcribed,Recipes wiki,
+stuffed_jalapenos,Stuffed Jalapenos,starter,limited,1,"Bacon;Cheese;Sausage;Chili",American,transcribed,Recipes wiki,
+wild_mushroom_polenta,Wild Mushroom Polenta,starter,limited,1,"Mushroom;Mushroom;Sweetcorn;Sweetcorn",Italian,transcribed,Recipes wiki,
+poison_apple_salad,Poison Apple Salad,starter,limited,1,"Apple;Apple;Ham;Cucumber",Special Collectibles,transcribed,Recipes wiki,
+rainbow_salad,Rainbow Salad,starter,limited,1,"Lime;Orange;Mango;Apple",Healthy Food,transcribed,Recipes wiki,

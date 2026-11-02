@@ -1,0 +1,106 @@
+# Restaurant City — verificación cruzada del catálogo estándar, pase 1
+
+Fecha: 2026-11-02
+
+## Objetivo y criterio
+
+Este pase compara la transcripción de Gamezebo con el índice comunitario de recetas de Restaurant City Wiki y con páginas individuales de ingredientes disponibles en resultados públicos. Se verifica primero presencia/nombre y, cuando el índice muestra la lista, la composición de ingredientes.
+
+**Importante:** el índice de la wiki es acumulativo y contiene recetas añadidas en distintas etapas, colecciones, eventos y aparatos. Que una receta no aparezca en el fragmento consultado no demuestra que nunca haya existido ni que sea incorrecta en otra versión. Tampoco se deben mezclar las recetas estándar de Gamezebo con las recetas especiales del índice de la wiki.
+
+## Fuentes consultadas
+
+1. Restaurant City Wiki — Recipes: https://restaurantcity.fandom.com/wiki/Recipes
+2. Restaurant City Wiki — Level (Dish): https://restaurantcity.fandom.com/wiki/Level_%28Dish%29
+3. Restaurant City Wiki — Ingredients: https://restaurantcity.fandom.com/wiki/Ingredients
+4. Restaurant City Wiki — Mushroom: https://restaurantcity.fandom.com/wiki/Mushroom
+5. Restaurant City Wiki — Water: https://restaurantcity.fandom.com/wiki/Water
+6. Gamezebo — Restaurant City Walkthrough: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/
+
+La wiki indica que las recetas iniciales son Tomato and Basil Soup, Burger and Fries y Fruit Selection; y que Glass of Water se aprende automáticamente al nivel 9 al habilitar bebidas. Esto contradice el nivel 15 indicado por Gamezebo. La mecánica queda registrada como discrepancia resuelta a favor de la wiki para el dato de nivel, pero requiere validación histórica por versión.
+
+## Starter — revisión de 19 recetas de Gamezebo
+
+| Receta Gamezebo | Resultado del contraste | Observación |
+|---|---|---|
+| Tomato and Basil Soup | Coincide | La wiki muestra Tomato. |
+| Garden Soup | Discrepancia de nombre | No se localizó Garden Soup en el índice consultado. Garden Salad aparece con Salad, Tomato y Egg, igual que los ingredientes transcritos para Garden Soup. No fusionar hasta identificar la versión. |
+| Chicken and Leek Soup | No localizada en el índice consultado | Mantener transcripción Gamezebo como pendiente. |
+| Cream of Mushroom Soup | Coincidencia parcial | La ficha de Mushroom confirma que Cream of Mushroom Soup usa Mushroom; no se verificó la lista completa en ficha individual. |
+| Vegetable Chowder | Coincide | La wiki muestra Milk, Potato y Peas. |
+| Pea and Bacon Soup | Coincide | La wiki muestra Peas ×2 y Bacon. |
+| Camembert Baked in a Box | Coincide | Cheese ×2 y Bread. |
+| Tuna Fishcakes | Coincide | Tuna, Flour y Potato. |
+| Bruschetta with Tomato and Basil | Coincide | Bread, Tomato y Basil. |
+| Lamb Samosas | Coincide con variante ortográfica | La wiki escribe Bayleaf; Gamezebo, Bay leaf. |
+| Caribbean Chicken Salad | Coincide | Chicken, Beans y Salad. |
+| Lobster Soup | Coincide | Lobster, Butter y Lemon. |
+| Pumpkin Soup | Coincide | La lista de recetas muestra Pumpkin, Cream y Chili. |
+| Sweetcorn Soup | Coincide | Sweetcorn, Cream y Egg. |
+| Lamb Skewers | Coincide | Lamb, Garlic y Lemon. |
+| Onion Soup | Coincide con variante ortográfica | La wiki escribe Bayleaf; Gamezebo, Bay leaf. |
+| Tiger Prawn Platter | Coincide | Prawn, Garlic y Lime. |
+| Dim sum | No localizada en el índice consultado | Mantener transcripción Gamezebo como pendiente. |
+| Meat Platter | Coincide | Pepperoni, Sausage, Pork y Bread. |
+
+## Main — revisión de 27 recetas de Gamezebo
+
+| Receta Gamezebo | Resultado del contraste | Observación |
+|---|---|---|
+| Burger and Fries | Coincide | Beef y Potato; también figura como plato inicial. |
+| Margarita Pizza | No localizada en el índice consultado | No implica que sea inexistente; requiere ficha histórica/versión. |
+| Roast Chicken | Coincide | Chicken, Potato y Salad. |
+| Hot dog and Fries | Variante de nombre | La wiki escribe Hotdog and Fries; ingredientes coincidentes. |
+| Pepperoni Pizza | Coincide | Pepperoni, Cheese y Tomato. |
+| Roast Beef | Coincide | Beef, Carrot y Salad. |
+| Tuna Steak with Vegetables | No localizada en el índice consultado | Pendiente de ficha individual. |
+| Spaghetti Carbonara | No localizada en el índice consultado | No confundir con Jamie's Farfalle Carbonara, que es otra receta. |
+| Spaghetti Bolognese | No localizada en el índice consultado | Pendiente de ficha individual. |
+| Chicken Tikka Masala | Coincide | Chicken, Rice y Bayleaf; variante ortográfica de Bay leaf. |
+| Tuna Sushi | No localizada en el índice consultado | La wiki consultada incluye otras recetas de sushi; no sustituir. |
+| Sausages and Mash | Coincide | Sausage, Potato y Butter. |
+| Chili Con Carne | Coincide con variante de capitalización | La wiki escribe Chili con Carne; ingredientes coincidentes. |
+| Lasagna | Coincide | Beef, Cheese y Pasta. |
+| Caesar Salad | Coincide | Salad, Bread y Egg. |
+| Vegetarian Fried Rice | Variante de nombre pendiente | La ficha de Mushroom menciona Vegetable Fried Rice; no se confirmó aún que sea exactamente la misma receta. |
+| Lobster | Discrepancia importante | Gamezebo lista Lobster, Butter y Salad. La wiki consultada lista una receta Lobster asociada a Soda y Bowling Alley. No fusionar: puede tratarse de una receta diferente o de cambios entre versiones. |
+| Grilled Rump Steak | Coincide | Beef, Potato y Salad. |
+| Yakibuta Ramen | No localizada en el índice consultado | Pendiente de ficha individual. |
+| Seafood Paella | Coincide | Rice, Saffron y Prawn. |
+| Mapo Tofu | No localizada en el índice consultado | Pendiente de ficha individual. |
+| Pork and Apple Chops | Coincide | Pork, Apple y Onion. |
+| Bak Kut Teh | Coincide | Coriander, Pork y Garlic. |
+| Three Cup Chicken | No localizada en el índice consultado | Pendiente de ficha individual. |
+| Mushroom Risotto | Coincide | La ficha de Mushroom confirma que el ingrediente se usa en esta receta; falta contraste de la lista completa en ficha individual. |
+| Lamb with Pomegranate Sauce | Coincide | Lamb, Pomegranate y Garlic. |
+| Vegetarian Soup Noodles | Coincidencia parcial | La ficha de Mushroom confirma que Mushroom se usa en esta receta; falta verificar la lista completa en ficha individual. |
+
+## Discrepancia de desbloqueo de bebidas
+
+- Gamezebo indica que Drinks se desbloquea en nivel 15.
+- Restaurant City Wiki — Recipes y Level (Dish) indican nivel 9 y que Glass of Water se aprende automáticamente.
+- Se conserva la diferencia en el registro de fuentes. Para la reconstrucción se tomará nivel 9 como referencia provisional de la wiki, no como hecho probado para todas las versiones.
+
+## Reglas de actualización del maestro
+
+1. No modificar silenciosamente la transcripción original de Gamezebo.
+2. Las variantes Bay leaf/Bayleaf y Hot dog/Hotdog se registran como variantes de grafía, sin cambiar el nombre fuente.
+3. Garden Soup/Garden Salad y Lobster se mantienen como discrepancias abiertas.
+4. Las recetas no localizadas en el índice permanecen como pendientes; ausencia en el índice consultado no equivale a inexistencia.
+5. No marcar una receta como plenamente verificada por coincidencia de nombre únicamente. La verificación completa exige comparar la lista exacta de ingredientes y, para cantidades de mejora, la ficha de nivel del plato.
+6. La lista de ingredientes para aprender una receta no debe confundirse con la progresión de ingredientes requerida para subirla de nivel 1 a 10.
+
+## Resultado de este pase
+
+- Se revisaron 19 entradas Starter y 27 entradas Main de la transcripción Gamezebo.
+- Se detectaron diferencias de nombre, variantes ortográficas y al menos una discrepancia sustantiva (Lobster).
+- Este pase no valida todavía de manera completa las 77 recetas ni sus cantidades de mejora.
+- Postres y bebidas quedan para el siguiente pase de verificación.
+- El CSV maestro no se modifica en esta etapa: primero se conserva el rastro de discrepancias en este informe.
+
+## Próximo trabajo
+
+1. Verificar postres y bebidas contra el índice de recetas y páginas individuales.
+2. Localizar páginas individuales para las recetas marcadas como no localizadas.
+3. Revisar los casos Garden Soup/Garden Salad, Lobster y Vegetarian Fried Rice/Vegetable Fried Rice.
+4. Después de esa revisión, incorporar campos de estado de verificación y fuente secundaria al catálogo maestro.

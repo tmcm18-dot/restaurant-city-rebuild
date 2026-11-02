@@ -145,3 +145,26 @@ CREATE INDEX idx_assets_version ON assets(version_id);
 CREATE INDEX idx_item_version_data_version ON item_version_data(version_id);
 CREATE INDEX idx_recipes_version ON recipes(version_id);
 CREATE INDEX idx_record_sources_record ON record_sources(record_type, record_id);
+
+-- Dish-specific progression reference. This is a reconstruction schema,
+-- not a recovered table from the original Playfish service.
+CREATE TABLE dish_level_progression (
+  dish_level INTEGER PRIMARY KEY CHECK (dish_level BETWEEN 1 AND 10),
+  title TEXT NOT NULL,
+  gourmet_points_per_customer NUMERIC(4,1),
+  gourmet_points_on_level_up INTEGER,
+  plate_appearance TEXT,
+  evidence_status TEXT NOT NULL DEFAULT 'provisional'
+);
+
+-- Ingredient costs required to reach a target dish level.
+-- Keep source/version provenance; do not assume all dishes share one rule.
+CREATE TABLE recipe_upgrade_requirements (
+  recipe_id BIGINT NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
+  ingredient_id BIGINT NOT NULL REFERENCES ingredients(id),
+  target_level INTEGER NOT NULL CHECK (target_level BETWEEN 1 AND 10),
+  quantity NUMERIC(10,2) NOT NULL,
+  quantity_status TEXT NOT NULL DEFAULT 'provisional',
+  version_id BIGINT REFERENCES game_versions(id),
+  PRIMARY KEY (recipe_id, ingredient_id, target_level, version_id)
+);

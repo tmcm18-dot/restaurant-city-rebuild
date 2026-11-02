@@ -1,0 +1,20 @@
+mechanic_key,display_name,category,evidence_status,version_scope,notes
+economy,Coins and economy,economy,provisional,2009-2012,Map income expenses prices and rewards by build
+gourmet_points,Gourmet Points,progression,provisional,2009-2012,Verify earning rules and unlock thresholds
+approval_rating,Approval Rating,restaurant,provisional,2009-2012,Determine formula and effects
+employees,Employee roles,staff,provisional,2009-2012,Chef waiter janitor bartender reported; validate role availability by version
+energy_shifts,Energy and shifts,staff,provisional,2009-2012,Verify employee energy limits recovery and schedules
+menu,Menu selection,restaurant,provisional,2009-2012,Verify capacity and service rules
+cooking,Cooking queues and timers,cooking,provisional,2009-2012,Separate client animation from authoritative timer rules
+recipes,Recipes and upgrades,cooking,provisional,2009-2012,Version recipe ingredients unlocks and upgrade levels
+ingredient_market,Ingredient market,economy,provisional,2009-2012,Verify buying trading and limits
+gifts_neighbors,Neighbors and gifts,social,provisional,2009-2012,Record visit and gift interactions
+garden,Garden and crops,content,provisional,2009-2012,Verify plots crops grow times and harvest
+food_quiz,Food Quiz,minigame,provisional,2009-2012,Recover question bank and reward rules
+gourmet_king,Gourmet King,competition,provisional,2009-2012,Verify scoring ranking and reward cycle
+decoration,Furniture placement,decoration,provisional,2009-2012,Verify grid placement rotation collision and effects
+achievements,Achievements and prizes,progression,provisional,2009-2012,Recover conditions and reward definitions
+events,Limited-time events,live_ops,pending,2009-2012,Requires dated evidence and event-specific content
+arcade,Arcade minigames,minigame,provisional,2009-2012,Identify games and reward loops
+offline_income,Offline earnings,economy,provisional,2009-2012,Verify offline cap and calculation
+photo_album,Restaurant camera and album,social,provisional,2009-2012,Verify capture and Facebook publishing behavior

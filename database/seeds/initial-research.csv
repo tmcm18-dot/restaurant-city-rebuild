@@ -1,0 +1,8 @@
+record_type,record_key,value,version_scope,status,source_ref,notes
+ingredient_count,reported_total,101,April 2012,provisional,Restaurant City Wiki,Reported count; verify page revision and inclusion rules
+progression,reported_levels,65,unspecified,provisional,Gamezebo walkthrough,Secondary guide; verify against dated build
+garden,reported_plots,9,unspecified,provisional,Gamezebo walkthrough,Secondary guide; verify unlock conditions
+recipe,Tomato and Basil Soup,,initial set reported,provisional,community references,Validate exact name and ingredients
+recipe,Burger and Fries,,initial set reported,provisional,community references,Validate exact name and ingredients
+recipe,Fruit Selection,,initial set reported,provisional,community references,Validate exact name and ingredients
+recipe,Glass of Water,,initial set reported,provisional,community references,Validate exact name and ingredients

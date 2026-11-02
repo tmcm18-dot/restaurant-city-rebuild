@@ -11,7 +11,7 @@ Primera extracción documental de recetas estándar e información histórica de
 3. Restaurant City Wiki, Recipes: https://restaurantcity.fandom.com/wiki/Recipes — referencia acumulativa de recetas estándar, gratuitas, limitadas, Fan Freebies y Gourmet King.
 4. Restaurant City Wiki, Ingredients: https://restaurantcity.fandom.com/wiki/Ingredients — declara 101 ingredientes al 8 de abril de 2012.
 
-## Recetas transcritas
+## Recetas transcritas — entrega inicial
 Los nombres e ingredientes se transcriben de Gamezebo. Se conservan los nombres originales. Las repeticiones se indican con ×.
 
 | Categoría | Receta | Ingredientes |
@@ -86,9 +86,9 @@ La wiki declara 101 ingredientes al 8 de abril de 2012. Su tabla de cantidades c
 - Documentar discrepancias entre fuentes en lugar de resolverlas por intuición.
 
 ## Pendientes
-1. Completar la transcripción de Gamezebo: entradas, principales, postres y bebidas.
+1. La transcripción de las cuatro categorías estándar se consolidó en `database/seeds/recipes_master.csv`; ver metodología en `docs/research/recipe-master-catalog-methodology-2026-11-02.md`.
 2. Recuperar y transcribir las imágenes de los grupos de ingredientes de septiembre de 2009.
-3. Crear CSV normalizados de recetas e ingredientes con IDs internos del proyecto.
+3. CSV normalizados creados: `database/seeds/recipes_master.csv`, `database/seeds/ingredients_master.csv` y `database/seeds/recipe_ingredients_master.csv`.
 4. Contrastar nombres y relaciones con fichas individuales de la wiki.
 5. Separar cantidades de desbloqueo de cantidades necesarias para mejorar recetas del nivel 1 al 10.
 6. Comparar cortes de 2009, años intermedios y 2012.

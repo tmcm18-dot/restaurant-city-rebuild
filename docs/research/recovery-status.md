@@ -1,0 +1,47 @@
+# Estado de recuperación
+
+**Corte:** 2026-11-02  
+**Alcance:** versiones de 2009 a 2012.
+
+## Criterio de clasificación
+
+| Estado | Significado |
+|---|---|
+| Confirmado | Evidencia directa o fuente primaria verificable. |
+| Corroborado | Coincide en dos o más fuentes independientes. |
+| Provisional | Dato comunitario o secundario que requiere contraste. |
+| Pendiente | Identificado como objetivo de búsqueda, sin copia íntegra verificada. |
+| No disponible | No se ha localizado una copia verificable. |
+
+## Hallazgos iniciales
+
+- Se identificó una decompilación ActionScript 3 de una beta temprana, versión referida como `0.9.143a`, en el repositorio comunitario `Dippys/Restaurant-City-client`.
+- Esa beta no debe confundirse con el cliente final de 2012.
+- La comunidad de preservación Restaurant City Reborn documenta búsquedas de archivos tardíos.
+- La wiki comunitaria conserva datos de objetos, ingredientes, recetas y mecánicas, pero no equivale a una base de datos oficial completa.
+
+## Archivos prioritarios por localizar
+
+| Archivo | Contenido esperado | Estado |
+|---|---|---|
+| `restaurant.bin` | Objetos interiores | Pendiente de copia íntegra y versión |
+| `front.bin` | Objetos/exteriores | Pendiente de copia íntegra y versión |
+| `recipe.bin` | Recetas | Pendiente de copia íntegra y versión |
+| `avatar.bin` | Avatares/ropa | Pendiente de copia íntegra y versión |
+| `quiz.bin` | Preguntas del quiz | Pendiente de copia íntegra y versión |
+
+Los nombres anteriores son objetivos de recuperación reportados por la comunidad; no implican que los archivos estén disponibles ni que se haya verificado su contenido.
+
+## Recursos SWF mencionados
+
+`game.swf`, `game_asset.swf`, `indoor_asset.swf`, `outdoor_asset.swf`, `avatar_asset.swf`, `ingredient_asset.swf`, `perk_asset.swf`, `sound_asset.swf`, `preloader.swf`, `preloader_asset.swf`.
+
+Cada recurso deberá registrarse con hash SHA-256, tamaño, origen, fecha de adquisición, versión y permiso de redistribución antes de incorporarse.
+
+## Próximas tareas
+
+1. Obtener copias verificables de builds y archivos BIN de 2011–2012.
+2. Registrar hashes y procedencia sin redistribuir material no autorizado.
+3. Comparar datos entre versiones y separar cambios confirmados de diferencias inferidas.
+4. Extraer metadatos y documentar formatos antes de implementar importadores.
+5. Crear fixtures sintéticos cuando falten datos, marcándolos como datos de prueba.

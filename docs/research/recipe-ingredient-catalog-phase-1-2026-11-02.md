@@ -93,9 +93,9 @@ La wiki declara 101 ingredientes al 8 de abril de 2012. Su tabla de cantidades c
 5. Separar cantidades de desbloqueo de cantidades necesarias para mejorar recetas del nivel 1 al 10.
 6. Comparar cortes de 2009, años intermedios y 2012.
 
-## Estado de esta entrega
-- Recetas transcritas: 47.
-- Categorías presentes: Starter, Main y Dessert.
-- Bebidas: pendientes.
-- Ingredientes: conteos históricos declarados; inventario individual completo pendiente.
-- Verificación contra XML/BIN originales: pendiente.
+## Estado actualizado — 2026-11-02
+- Esta entrega inicial contenía una transcripción parcial; su recuento declarado de 47 no debe interpretarse como el total de la lista estándar.
+- La consolidación posterior reúne 77 recetas de Gamezebo: 19 Starter, 27 Main, 17 Dessert y 14 Drink.
+- El catálogo maestro contiene 61 grafías de ingredientes y 222 relaciones receta–ingrediente; los detalles están en los tres CSV relacionados.
+- El inventario histórico completo de ingredientes sigue pendiente: 61 es solo el conjunto derivado de estas 77 recetas.
+- La verificación contra XML/BIN originales y fichas individuales sigue pendiente.

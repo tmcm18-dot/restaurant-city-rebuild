@@ -1,0 +1,72 @@
+recipe_key,ingredient_key,ingredient_name,recipe_quantity,quantity_status,level_10_upgrade_quantity,upgrade_quantity_status,source_ref,notes
+tomato_basil_soup,tomato,Tomato,1,listed_table_slot,10,not_verified_for_this_recipe,Restaurant City Wiki Recipes,Wiki table rendering lists Tomato only; verify Basil before treating name as complete ingredient set
+arancini,rice,Rice,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,Level-up total based on per-dish wiki convention; verify individual page
+arancini,tomato,Tomato,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+arancini,cheese,Cheese,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+arancini,olive_oil,Olive Oil,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+asparagus_teepee,asparagus,Asparagus,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+asparagus_teepee,ham,Ham,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+asparagus_teepee,olive_oil,Olive Oil,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+asparagus_teepee,pepper,Pepper,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+bavarian_platter,sausage,Sausage,2,duplicate_slots_counted,20,rule_inferred,Restaurant City Wiki Recipes,Two sausage slots in source list
+bavarian_platter,flour,Flour,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+bavarian_platter,salt,Salt,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+bruschetta_tomato_basil,bread,Bread,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+bruschetta_tomato_basil,tomato,Tomato,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+bruschetta_tomato_basil,basil,Basil,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+garlic_butter_prawns,prawn,Prawn,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Garlic and Butter Prawns,Individual page says ten prawns for level 10
+garlic_butter_prawns,garlic,Garlic,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Garlic and Butter Prawns,Individual page says ten garlics for level 10
+garlic_butter_prawns,lemon,Lemon,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Garlic and Butter Prawns,Individual page says ten lemons for level 10
+garlic_butter_prawns,butter,Butter,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Garlic and Butter Prawns,Individual page says ten butter for level 10
+greek_salad,cucumber,Cucumber,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+greek_salad,tomato,Tomato,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+greek_salad,olive_oil,Olive Oil,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+greek_salad,cheese,Cheese,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+miso_soup,seaweed,Seaweed,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Miso Soup,Individual page states ten seaweed
+miso_soup,beans,Beans,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Miso Soup,Individual page states ten beans
+miso_soup,tofu,Tofu,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Miso Soup,Individual page states ten tofu
+miso_soup,water,Water,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Miso Soup,Individual page states ten water
+burger_fries,beef,Beef,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+burger_fries,potato,Potato,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chicken_korma,chicken,Chicken,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chicken_korma,coconut,Coconut,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chicken_korma,chili,Chili,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chicken_korma,onion,Onion,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chili_con_carne,chili,Chili,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chili_con_carne,beans,Beans,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+chili_con_carne,rice,Rice,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+lasagna,beef,Beef,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+lasagna,cheese,Cheese,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+lasagna,pasta,Pasta,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pepperoni_pizza,pepperoni,Pepperoni,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pepperoni_pizza,cheese,Cheese,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pepperoni_pizza,tomato,Tomato,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pizza_vegetariana,mushroom,Mushroom,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pizza_vegetariana,oregano,Oregano,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pizza_vegetariana,sweetcorn,Sweetcorn,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+pizza_vegetariana,olive_oil,Olive Oil,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+yakibuta_ramen,noodles,Noodles,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Yakibuta Ramen,Individual page says ten handfuls of noodles
+yakibuta_ramen,pork,Pork,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Yakibuta Ramen,Individual page says ten pork cuts
+yakibuta_ramen,onion,Onion,1,listed_table_slot,10,confirmed_individual_page,Restaurant City Wiki Yakibuta Ramen,Individual page says ten onions
+fruit_selection,strawberry,Strawberry,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes; Gamezebo,
+fruit_selection,apple,Apple,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes; Gamezebo,
+banana_split,banana,Banana,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+banana_split,cream,Cream,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+banana_split,icecream,Icecream,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+baklava,flour,Flour,2,duplicate_slots_counted,20,rule_inferred,Restaurant City Wiki Recipes,Two flour slots shown
+baklava,almond,Almond,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+baklava,butter,Butter,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+baklava,sugar,Sugar,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+tiramisu,egg,Egg,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+tiramisu,cream,Cream,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+tiramisu,coffee_beans,Coffee Beans,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+glass_of_water,water,Water,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+glass_of_water,ice,Ice,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+glass_of_water,lime,Lime,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+almond_cappuccino,coffee_beans,Coffee Beans,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+almond_cappuccino,milk,Milk,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+almond_cappuccino,almond,Almond,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+berry_booster,strawberry,Strawberry,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+berry_booster,kiwi,Kiwi,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+berry_booster,lime,Lime,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,
+berry_booster,ice,Ice,1,listed_table_slot,10,rule_inferred,Restaurant City Wiki Recipes,

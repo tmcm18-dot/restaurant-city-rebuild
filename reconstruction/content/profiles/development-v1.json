@@ -1,0 +1,30 @@
+{
+  "profileKey": "prototype-local-v1",
+  "evidenceStatus": "provisional",
+  "notes": "Fixture exclusivo para probar la reconstrucción. Ningún valor debe atribuirse al Restaurant City histórico.",
+  "restaurant": {
+    "width": 12,
+    "height": 12,
+    "capacity": 8,
+    "currency": "GP",
+    "profileKey": "prototype-local-v1",
+    "evidenceStatus": "provisional"
+  },
+  "stockFixtures": {
+    "tomato": 10
+  },
+  "recipes": [
+    {
+      "key": "prototype-dish",
+      "displayName": "Plato de prueba",
+      "price": 5,
+      "prepTicks": 2,
+      "ingredients": [
+        {
+          "key": "tomato",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,9 @@ export function createRestaurant(config = {}) {
     schemaVersion: 1,
     config: { profileKey: config.profileKey ?? "reconstruction-default-v1",
       evidenceStatus: config.evidenceStatus ?? "provisional", width, height, capacity,
-      currency: config.currency ?? "GP", exitPoint: config.exitPoint ? {x:integer(config.exitPoint.x,"exitPoint.x"),y:integer(config.exitPoint.y,"exitPoint.y")} : null },
+      currency: config.currency ?? "GP", exitPoint: config.exitPoint ? {x:integer(config.exitPoint.x,"exitPoint.x"),y:integer(config.exitPoint.y,"exitPoint.y")} : null,
+      customerPatienceTicks:integer(config.customerPatienceTicks ?? 20,"customerPatienceTicks",1),
+      queueCapacity:integer(config.queueCapacity ?? 10,"queueCapacity",1) },
     tick: 0, status: "closed", wallet: 0, inventory: {}, furniture: [],
     customers: [], employees: [], orders: [], ledger: [], processedCommands: [],
     nextIds: { furniture: 1, customer: 1, employee: 1, order: 1, ledger: 1 },
@@ -115,10 +117,14 @@ export function admitCustomer(state, id, customer = {}) {
     if (n.status !== "open") return "restaurant_not_open";
     const active = n.customers.filter((c) => !["departed","rejected"].includes(c.status)).length;
     if (active >= n.config.capacity) return "restaurant_at_capacity";
+    const waiting = n.customers.filter((c) => c.status==="waiting").length;
+    if (waiting >= n.config.queueCapacity) return "queue_at_capacity";
     const position = findSpawnPosition(n);
     if (!position) return "no_spawn_cell";
     n.customers.push({ id:n.nextIds.customer++, externalKey:customer.externalKey ?? null,
       status:"waiting", arrivedAtTick:n.tick, seatKey:null, satisfaction:null,
+      patienceRemainingTicks:integer(customer.patienceTicks ?? n.config.customerPatienceTicks,"customer.patienceTicks",1),
+      waitTicks:0, queuePosition:waiting+1,
       position, destination:null, route:[], movementState:"idle", movementFailure:null });
     return true;
   });
@@ -130,7 +136,7 @@ export function seatCustomer(state, id, customerId, seatKey) {
     if (c.status!=="waiting") return "customer_not_waiting";
     if (!seatKey) return "seat_key_required";
     if (n.customers.some((x)=>x.seatKey===seatKey && !["departed","rejected"].includes(x.status))) return "seat_occupied";
-    c.status="seated"; c.seatKey=seatKey; c.assignedSeatKey=seatKey; return true;
+    c.status="seated"; c.seatKey=seatKey; c.assignedSeatKey=seatKey; c.queuePosition=null; return true;
   });
 }
 
@@ -163,6 +169,7 @@ export function assignCustomerToAvailableTable(state, id, customerId) {
     if (!path) return "table_access_route_unavailable";
     customer.seatKey = chosen.seatKey;
     customer.assignedSeatKey = chosen.seatKey;
+    customer.queuePosition = null;
     customer.assignedTableId = chosen.tableId;
     customer.destination = {...chosen.access};
     customer.route = path.slice(1);
@@ -450,6 +457,22 @@ function advanceStationQueues(state) {
   }
 }
 
+
+function advanceCustomerBehavior(state) {
+  const waiting=state.customers.filter((customer)=>customer.status==="waiting")
+    .sort((a,b)=>a.arrivedAtTick-b.arrivedAtTick || a.id-b.id);
+  waiting.forEach((customer,index)=>{
+    customer.queuePosition=index+1;
+    customer.waitTicks=(customer.waitTicks??0)+1;
+    customer.patienceRemainingTicks=Math.max(0,(customer.patienceRemainingTicks??state.config.customerPatienceTicks)-1);
+    if (customer.patienceRemainingTicks===0) {
+      customer.status="rejected"; customer.queuePosition=null;
+      customer.movementState="patience_expired";
+      customer.movementFailure="patience_expired";
+    }
+  });
+}
+
 export function advanceSimulation(state, id, ticks=1) {
   return command(state, id, (n) => {
     if (n.status!=="open") return "restaurant_not_open";
@@ -465,6 +488,7 @@ export function advanceSimulation(state, id, ticks=1) {
       }
       advanceStationQueues(n);
       advanceCustomerMovement(n);
+      advanceCustomerBehavior(n);
       advanceEmployeeMovement(n);
       advanceEmployeeTasks(n);
     }
@@ -517,7 +541,7 @@ export function settleCustomer(state, id, customerId, satisfaction=null) {
 export function inspectRestaurant(state) {
   return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
     furnitureCount:state.furniture.length,
-    customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure})=>({id,status,seatKey,position,destination,movementState,movementFailure})),
+    customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure,patienceRemainingTicks,waitTicks,queuePosition})=>({id,status,seatKey,position,destination,movementState,movementFailure,patienceRemainingTicks,waitTicks,queuePosition})),
     employees:(state.employees ?? []).map(({id,role,status,position,destination,movementState,movementFailure})=>({id,role,status,position,destination,movementState,movementFailure})),
     orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
 }

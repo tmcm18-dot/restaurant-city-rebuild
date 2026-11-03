@@ -1,0 +1,12 @@
+{$DOMAIN} {
+  encode zstd gzip
+
+  @api path /auth/* /v1/* /health /ready
+  reverse_proxy @api api:3000 {
+    header_up X-Real-IP {remote_host}
+  }
+
+  root * /srv
+  try_files {path} /beta.html
+  file_server
+}

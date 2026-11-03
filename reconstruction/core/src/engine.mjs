@@ -386,7 +386,7 @@ export function createOrder(state, id, customerId, recipe) {
     if (price===0) return "recipe_price_must_be_positive";
     n.orders.push({ id:n.nextIds.order++, customerId, recipeKey:recipe.key, stationType:String(recipe.stationType ?? "kitchen"),
       ingredients:recipe.ingredients.map((e)=>({key:e.key,quantity:amount(e.quantity,"ingredient.quantity")})),
-      price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",stationFurnitureId:null,
+      price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",stationFurnitureId:null,queuedForStation:false,queueRequestedAtTick:null,
       startedAtTick:null,readyAtTick:null,servedAtTick:null });
     c.status="ordered"; return true;
   });
@@ -410,6 +410,38 @@ export function startPreparation(state, id, orderId) {
     o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks; return true;
   });
 }
+
+export function queuePreparation(state, id, orderId) {
+  return command(state, id, (n) => {
+    const order=n.orders.find((item)=>item.id===orderId);
+    if (!order) return "order_not_found";
+    if (order.status!=="queued") return "order_not_queued";
+    const stations=n.furniture.filter((item)=>item.category==="station" && item.stationType===order.stationType);
+    if (!stations.length) return "station_type_unavailable";
+    order.queuedForStation=true; order.queueRequestedAtTick=n.tick;
+    return true;
+  });
+}
+function advanceStationQueues(state) {
+  const queued=state.orders.filter((order)=>order.status==="queued" && order.queuedForStation)
+    .sort((a,b)=>(a.queueRequestedAtTick??0)-(b.queueRequestedAtTick??0) || a.id-b.id);
+  for (const order of queued) {
+    const stations=state.furniture.filter((item)=>item.category==="station" && item.stationType===order.stationType)
+      .sort((a,b)=>a.id-b.id);
+    const station=stations.find((item)=>(item.activeOrderIds ?? []).length < item.stationCapacity);
+    if (!station) continue;
+    if (order.ingredients.some((ingredient)=>(state.inventory[ingredient.key]??0)<ingredient.quantity)) continue;
+    for (const ingredient of order.ingredients) state.inventory[ingredient.key]-=ingredient.quantity;
+    station.activeOrderIds ??= [];
+    station.activeOrderIds.push(order.id);
+    order.stationFurnitureId=station.id;
+    order.queuedForStation=false;
+    order.status="preparing";
+    order.startedAtTick=state.tick;
+    order.readyAtTick=state.tick+order.prepTicks;
+  }
+}
+
 export function advanceSimulation(state, id, ticks=1) {
   return command(state, id, (n) => {
     if (n.status!=="open") return "restaurant_not_open";
@@ -423,6 +455,7 @@ export function advanceSimulation(state, id, ticks=1) {
           if (station) station.activeOrderIds=(station.activeOrderIds ?? []).filter((id)=>id!==o.id);
         }
       }
+      advanceStationQueues(n);
       advanceCustomerMovement(n);
       advanceEmployeeMovement(n);
       advanceEmployeeTasks(n);

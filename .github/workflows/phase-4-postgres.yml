@@ -10,6 +10,7 @@ on:
       - "database/migrations/phase-4-apply.sh"
       - "database/tests/phase-4-runtime-smoke.sql"
       - "reconstruction/server/**"
+      - "database/**"
       - ".github/workflows/phase-4-postgres.yml"
   workflow_dispatch:
 
@@ -47,6 +48,9 @@ jobs:
       - name: Install API dependency
         working-directory: reconstruction/server
         run: npm install --no-package-lock
+      - name: Import versioned Phase 5 historical evidence CSVs
+        working-directory: reconstruction/server
+        run: node src/historical-import.mjs
       - name: Test authenticated API and durable restart
         working-directory: reconstruction/server
         run: npm test

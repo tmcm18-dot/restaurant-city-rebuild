@@ -39,3 +39,11 @@ El asterisco clasifica la tabla comunitaria actual, no fecha la disponibilidad e
 ## Estaciones especiales
 
 - `../stations/special_stations_unlocks_historical.csv`: índice de nueve estaciones especiales, sus requisitos iniciales, roles, capacidades, cadenas/recompensas y disponibilidad temporal. No reemplaza los CSV por categoría de receta ni convierte datos de Wiki en evidencia oficial.
+
+
+## Progresión de dominio y costes de mejora
+
+- recipe_mastery_progression_historical.csv: 21 requisitos de nivel 10 de páginas individuales y 6 registros de recompensas de dominio/Cookbooks. No es catálogo exhaustivo ni fuente primaria Playfish.
+- dish_levels.csv: niveles, títulos, GP por plato y GP por mejora según Wiki; se conserva provisional y en conflicto con la escala Gamezebo.
+- recipe_ingredients.csv: slots de ingredientes para aprender una receta. No representa los costes de subirla de nivel.
+- Auditoría: docs/research/recipe-mastery-progression-audit-2026-11-03.md.

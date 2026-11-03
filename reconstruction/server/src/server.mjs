@@ -119,6 +119,22 @@ async function recordLoginFailure(pool,req,username) {
  }
  return Math.max(0,retryAfter);
 }
+async function consumeGameRateLimit(queryable,req,playerId,scope) {
+ const ip=String(req.socket?.remoteAddress??"unknown");
+ const buckets=[
+  {kind:"player",key:hashText("game-api-player:"+scope+":"+String(playerId)),limit:60},
+  {kind:"ip",key:hashText("game-api-ip:"+scope+":"+ip),limit:600}
+ ];
+ let retryAfter=0;
+ for(const bucket of buckets){
+  const result=await queryable.query(
+   "INSERT INTO rc2.web_api_rate_limits(bucket_key_sha256,bucket_kind,scope_key,window_started_at,requests,updated_at) VALUES($1,$2,$3,now(),1,now()) ON CONFLICT(bucket_key_sha256,scope_key) DO UPDATE SET bucket_kind=EXCLUDED.bucket_kind,window_started_at=CASE WHEN rc2.web_api_rate_limits.window_started_at<now()-interval '1 minute' THEN now() ELSE rc2.web_api_rate_limits.window_started_at END,requests=CASE WHEN rc2.web_api_rate_limits.window_started_at<now()-interval '1 minute' THEN 1 ELSE rc2.web_api_rate_limits.requests+1 END,blocked_until=CASE WHEN rc2.web_api_rate_limits.window_started_at<now()-interval '1 minute' THEN NULL WHEN rc2.web_api_rate_limits.requests+1>$4 THEN now()+interval '1 minute' ELSE rc2.web_api_rate_limits.blocked_until END,updated_at=now() RETURNING blocked_until",
+   [bucket.key,bucket.kind,scope,bucket.limit]);
+  const blockedUntil=result.rows[0]?.blocked_until;
+  if(blockedUntil)retryAfter=Math.max(retryAfter,Math.ceil((new Date(blockedUntil).getTime()-Date.now())/1000));
+ }
+ return Math.max(0,retryAfter);
+}
 function originAllowed(req,allowedOrigins) {
  const origin=req.headers.origin;
  return typeof origin==="string"&&allowedOrigins.includes(origin);
@@ -215,6 +231,8 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
        [body.playerKey.trim(),String(body.displayName??body.playerKey).slice(0,120)]);
       playerId=player.rows[0].id;playerKey=player.rows[0].public_key;displayName=player.rows[0].display_name;
      }
+     const createRetry=await consumeGameRateLimit(client,req,playerId,"session_create");
+     if(createRetry>0){await client.query("ROLLBACK");res.setHeader("retry-after",String(createRetry));return send(res,429,{error:"api_rate_limited",retryAfterSeconds:createRetry});}
      const restaurant=await client.query("INSERT INTO rc2.restaurants(public_key,owner_player_id,display_name) VALUES($1,$2,$3) RETURNING id",
        ["rc-"+randomUUID(),playerId,String(body.restaurantName??"My Restaurant").slice(0,120)]);
      const state=createRestaurant(profile.restaurant);
@@ -256,6 +274,8 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
       if(prior.rows[0].payload_sha256.trim()!==payloadHash)return send(res,409,{error:"idempotency_key_reused_with_different_payload"});
       return send(res,prior.rows[0].command_status==="accepted"?200:422,{...prior.rows[0].result_payload,duplicate:true});
      }
+     const commandRetry=await consumeGameRateLimit(client,req,row.player_id,"command_write");
+     if(commandRetry>0){await client.query("ROLLBACK");res.setHeader("retry-after",String(commandRetry));return send(res,429,{error:"api_rate_limited",retryAfterSeconds:commandRetry});}
      if(row.session_status!=="active"){await client.query("ROLLBACK");return send(res,409,{error:"session_not_active"});}
      const outcome=applyCommand(row.state_payload,type,payload,commandId);
      if(!outcome.accepted){

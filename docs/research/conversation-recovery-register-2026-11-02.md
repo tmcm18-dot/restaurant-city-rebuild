@@ -397,3 +397,12 @@ Estado: parcial.
 Se completó la revisión de los archivos mensuales visibles del blog oficial entre junio de 2009 y mayo de 2012 (36 meses: 7 meses de 2009, 12 de 2010, 12 de 2011 y 5 de 2012) y la contrastación de etiquetas temáticas relevantes. Octubre 2010 se contrastó por etiquetas Halloween/Trick or Treat, ya que el archivo mensual no fue recuperable directamente.
 
 Resultado final de esta pasada: 135 registros únicos en el CSV. La pasada del blog oficial queda cerrada. El bloque global continúa parcial por imágenes no transcritas, newsletters, FAQs/foros, fan page y promociones efímeras sin archivo completo.
+
+
+## 29. Ciclo de recuperación externa: fan page, newsletters y FAQs (2026-11-03)
+
+El CSV pasó de 135 a **141 registros** (+6 IDs). Se añadieron promociones contemporáneas AOL: Chocolate (25 ene. 2010), Pumpkin + 500 coins (4 mar.), Salmon (20 abr., 24h), Wasabi (9 may., 24h), Sugar para Drink Me (10 may., ~20h), y la tanda Transylvania (13–14 oct.; Goth Club Waiter, Almond, 5.000 coins, Chili, Garlic, 9.000 coins). El regalo Ham del 8 mar. 2011 se incorporó a la fila Ireland existente. La ronda de seis regalos del 29 mar. 2010 ya estaba registrada y no se duplicó.
+
+Se documentó el newsletter semanal The Restaurant City Times, la evidencia oficial de ingredientes Sunday Special enviados por email, la Heart Candy gratis de Valentine y la FAQ española comunitaria. Los enlaces a foros oficiales existen en posts de Playfish pero no se recuperan actualmente; la FAQ comunitaria no se trata como fuente primaria.
+
+Estado: parcial; no hay corpus de newsletters ni archivo completo de FAQs/challenges.

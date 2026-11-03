@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {Pool} from "pg";
-import {createRuntimeServer,hashPassword} from "../src/server.mjs";
+import {createRuntimeServer,hashPassword,resolveClientIp} from "../src/server.mjs";
 import {randomUUID} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -309,4 +309,13 @@ test("gameplay write endpoints enforce persistent per-player rate limits",async(
     await new Promise(resolve=>server.close(resolve));
     await pool.end();
   }
+});
+
+
+test("forwarded client IP is accepted only from an explicitly trusted proxy peer",()=>{
+  const request={socket:{remoteAddress:"10.0.0.8"},headers:{"x-real-ip":"203.0.113.42"}};
+  assert.equal(resolveClientIp(request,[]),"10.0.0.8");
+  assert.equal(resolveClientIp(request,["10.0.0.8"]),"203.0.113.42");
+  assert.equal(resolveClientIp(request,["10.0.0.9"]),"10.0.0.8");
+  assert.equal(resolveClientIp({socket:{remoteAddress:"10.0.0.8"},headers:{}},["10.0.0.8"]),"10.0.0.8");
 });

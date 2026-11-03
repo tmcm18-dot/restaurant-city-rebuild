@@ -29,3 +29,17 @@ CREATE TABLE IF NOT EXISTS rc2.web_sessions (
 );
 CREATE INDEX IF NOT EXISTS web_sessions_active_player_idx
   ON rc2.web_sessions(player_id, expires_at) WHERE revoked_at IS NULL;
+
+
+-- Persistent login throttling. Keys are hashes of the normalized username/IP tuple;
+-- raw usernames and IP addresses are not stored in this table.
+CREATE TABLE IF NOT EXISTS rc2.web_login_rate_limits (
+  bucket_key_sha256 CHAR(64) PRIMARY KEY,
+  bucket_kind TEXT NOT NULL CHECK (bucket_kind IN ('ip','username')),
+  window_started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+  blocked_until TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS web_login_rate_limits_blocked_idx
+  ON rc2.web_login_rate_limits(blocked_until) WHERE blocked_until IS NOT NULL;

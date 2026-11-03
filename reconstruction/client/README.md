@@ -1,6 +1,6 @@
 # Cliente isométrico — prototipo de escena
 
-Prototipo Canvas 2D sin assets externos. Abrir mediante un servidor estático local desde esta carpeta; por ejemplo:
+Prototipo Canvas 2D sin assets externos. Desde la raíz del repositorio, iniciar un servidor estático local; por ejemplo:
 
     python -m http.server 8080
 

@@ -1,5 +1,5 @@
 import http from "node:http";
-import {createHash,timingSafeEqual,randomUUID} from "node:crypto";
+import {createHash,timingSafeEqual,randomUUID,randomBytes,scryptSync} from "node:crypto";
 import pg from "pg";
 import {
   createRestaurant,openRestaurant,closeRestaurant,placeFurniture,addIngredientStock,
@@ -65,29 +65,126 @@ function applyCommand(state,type,payload,commandId){
  default:return {state,accepted:false,reason:"unsupported_command"};
  }
 }
-export function createRuntimeServer({pool,token,profile}){
+
+export function hashPassword(password, salt = randomBytes(16)) {
+ if(typeof password!=="string"||password.length<12)throw new TypeError("password_must_be_at_least_12_characters");
+ const saltBuffer=Buffer.isBuffer(salt)?salt:Buffer.from(salt,"hex");
+ const derived=scryptSync(password,saltBuffer,64);
+ return "scrypt$"+saltBuffer.toString("hex")+"$"+derived.toString("hex");
+}
+export function verifyPassword(password, encoded) {
+ if(typeof password!=="string"||typeof encoded!=="string")return false;
+ const [scheme,saltHex,hashHex]=encoded.split("$");
+ if(scheme!=="scrypt"||!saltHex||!hashHex)return false;
+ try {
+  const expected=Buffer.from(hashHex,"hex"),actual=scryptSync(password,Buffer.from(saltHex,"hex"),expected.length);
+  return expected.length===actual.length&&timingSafeEqual(expected,actual);
+ } catch { return false; }
+}
+function parseCookies(header="") {
+ return Object.fromEntries(header.split(";").map(part=>part.trim()).filter(Boolean).map(part=>{
+  const index=part.indexOf("=");return index<0?[part,""]:[part.slice(0,index),decodeURIComponent(part.slice(index+1))];
+ }));
+}
+function safeEqualText(a,b) {
+ const left=Buffer.from(String(a??"")),right=Buffer.from(String(b??""));
+ return left.length===right.length&&timingSafeEqual(left,right);
+}
+function hashText(value){return createHash("sha256").update(String(value)).digest("hex");}
+function originAllowed(req,allowedOrigins) {
+ const origin=req.headers.origin;
+ return typeof origin==="string"&&allowedOrigins.includes(origin);
+}
+async function resolveBrowserSession(req,pool) {
+ const token=parseCookies(req.headers.cookie).rc_session;
+ if(!token)return null;
+ const result=await pool.query(
+  "SELECT ws.id AS session_id,ws.account_id,ws.player_id,ws.csrf_token_sha256,p.public_key,p.display_name FROM rc2.web_sessions ws JOIN rc2.web_accounts wa ON wa.id=ws.account_id JOIN rc2.players p ON p.id=ws.player_id WHERE ws.token_sha256=$1 AND ws.revoked_at IS NULL AND ws.expires_at>now() AND wa.account_status='active' AND p.account_status='active'",
+  [hashText(token)]);
+ return result.rowCount?result.rows[0]:null;
+}
+function csrfIsValid(req,session) {
+ const cookies=parseCookies(req.headers.cookie);
+ const csrfCookie=cookies.rc_csrf??"";
+ const csrfHeader=req.headers["x-csrf-token"]??"";
+ return !!csrfCookie&&safeEqualText(csrfCookie,csrfHeader)&&safeEqualText(hashText(csrfCookie),session.csrf_token_sha256);
+}
+function cookieValue(name,value,{httpOnly=false,secure=true,maxAge=0}={}) {
+ return name+"="+encodeURIComponent(value)+"; Path=/; SameSite=Strict; Max-Age="+maxAge+
+  (httpOnly?"; HttpOnly":"")+(secure?"; Secure":"");
+}
+export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.env.RC_ALLOWED_ORIGINS??"http://localhost:3000").split(",").map(value=>value.trim()).filter(Boolean),cookieSecure=process.env.RC_COOKIE_SECURE!=="false",sessionTtlSeconds=60*60*24*7}){
  if(!pool)throw new TypeError("pool_required");
  if(!token)throw new TypeError("api_token_required");
  return http.createServer(async(req,res)=>{
   try{
    const url=new URL(req.url,"http://localhost");
    if(req.method==="GET"&&url.pathname==="/health")return send(res,200,{ok:true,service:"restaurant-city-rebuild"});
-   if(!authorized(req,token))return send(res,401,{error:"unauthorized"});
+   if(req.method==="POST"&&url.pathname==="/auth/login"){
+    if(!originAllowed(req,allowedOrigins))return send(res,403,{error:"origin_not_allowed"});
+    const body=await readBody(req);
+    if(typeof body.username!=="string"||typeof body.password!=="string")return send(res,400,{error:"username_and_password_required"});
+    const account=await pool.query(
+     "SELECT wa.id AS account_id,wa.player_id,wa.password_hash,p.public_key,p.display_name FROM rc2.web_accounts wa JOIN rc2.players p ON p.id=wa.player_id WHERE lower(wa.username)=lower($1) AND wa.account_status='active' AND p.account_status='active'",
+     [body.username.trim()]);
+    if(!account.rowCount||!verifyPassword(body.password,account.rows[0].password_hash))return send(res,401,{error:"invalid_credentials"});
+    const row=account.rows[0],sessionToken=randomBytes(32).toString("base64url"),csrfToken=randomBytes(32).toString("base64url");
+    const userAgent=String(req.headers["user-agent"]??"");
+    await pool.query(
+     "INSERT INTO rc2.web_sessions(account_id,player_id,token_sha256,csrf_token_sha256,expires_at,user_agent_sha256) VALUES($1,$2,$3,$4,now()+($5::text||' seconds')::interval,$6)",
+     [row.account_id,row.player_id,hashText(sessionToken),hashText(csrfToken),sessionTtlSeconds,hashText(userAgent)]);
+    await pool.query("UPDATE rc2.web_accounts SET last_login_at=now(),updated_at=now() WHERE id=$1",[row.account_id]);
+    res.setHeader("set-cookie",[
+     cookieValue("rc_session",sessionToken,{httpOnly:true,secure:cookieSecure,maxAge:sessionTtlSeconds}),
+     cookieValue("rc_csrf",csrfToken,{secure:cookieSecure,maxAge:sessionTtlSeconds})
+    ]);
+    return send(res,200,{authenticated:true,csrfToken,player:{id:Number(row.player_id),displayName:row.display_name}});
+   }
+   const browserSession=await resolveBrowserSession(req,pool);
+   if(req.method==="GET"&&url.pathname==="/auth/me"){
+    if(!browserSession)return send(res,401,{authenticated:false});
+    const csrfToken=parseCookies(req.headers.cookie).rc_csrf??"";
+    if(!safeEqualText(hashText(csrfToken),browserSession.csrf_token_sha256))return send(res,401,{authenticated:false});
+    return send(res,200,{authenticated:true,csrfToken,player:{id:Number(browserSession.player_id),displayName:browserSession.display_name}});
+   }
+   if(req.method==="POST"&&url.pathname==="/auth/logout"){
+    if(!browserSession)return send(res,401,{error:"unauthorized"});
+    if(!originAllowed(req,allowedOrigins)||!csrfIsValid(req,browserSession))return send(res,403,{error:"csrf_validation_failed"});
+    await pool.query("UPDATE rc2.web_sessions SET revoked_at=now() WHERE id=$1",[browserSession.session_id]);
+    res.setHeader("set-cookie",[
+     cookieValue("rc_session","",{httpOnly:true,secure:cookieSecure,maxAge:0}),
+     cookieValue("rc_csrf","",{secure:cookieSecure,maxAge:0})
+    ]);
+    return send(res,200,{authenticated:false});
+   }
+   const serviceAuthorized=authorized(req,token);
+   if(!browserSession&&!serviceAuthorized)return send(res,401,{error:"unauthorized"});
+   if(browserSession&&req.method==="POST"){
+    if(!originAllowed(req,allowedOrigins)||!csrfIsValid(req,browserSession))return send(res,403,{error:"csrf_validation_failed"});
+   }
    if(req.method==="POST"&&url.pathname==="/v1/sessions"){
     const body=await readBody(req);
-    if(typeof body.playerKey!=="string"||!body.playerKey.trim())return send(res,400,{error:"player_key_required"});
+    if(!browserSession&&(typeof body.playerKey!=="string"||!body.playerKey.trim()))return send(res,400,{error:"player_key_required"});
     const client=await pool.connect();
     try{
      await client.query("BEGIN");
-     const player=await client.query("INSERT INTO rc2.players(public_key,display_name) VALUES($1,$2) ON CONFLICT(public_key) DO UPDATE SET display_name=EXCLUDED.display_name RETURNING id",
+     let playerId,playerKey,displayName;
+     if(browserSession){
+      const player=await client.query("SELECT id,public_key,display_name FROM rc2.players WHERE id=$1 AND account_status='active'",[browserSession.player_id]);
+      if(!player.rowCount){await client.query("ROLLBACK");return send(res,401,{error:"account_inactive"});}
+      playerId=player.rows[0].id;playerKey=player.rows[0].public_key;displayName=player.rows[0].display_name;
+     }else{
+      const player=await client.query("INSERT INTO rc2.players(public_key,display_name) VALUES($1,$2) ON CONFLICT(public_key) DO UPDATE SET display_name=EXCLUDED.display_name RETURNING id,public_key,display_name",
        [body.playerKey.trim(),String(body.displayName??body.playerKey).slice(0,120)]);
+      playerId=player.rows[0].id;playerKey=player.rows[0].public_key;displayName=player.rows[0].display_name;
+     }
      const restaurant=await client.query("INSERT INTO rc2.restaurants(public_key,owner_player_id,display_name) VALUES($1,$2,$3) RETURNING id",
-       ["rc-"+randomUUID(),player.rows[0].id,String(body.restaurantName??"My Restaurant").slice(0,120)]);
+       ["rc-"+randomUUID(),playerId,String(body.restaurantName??"My Restaurant").slice(0,120)]);
      const state=createRestaurant(profile.restaurant);
      const session=await client.query("INSERT INTO rc2.reconstruction_sessions(player_id,restaurant_id,state_payload) VALUES($1,$2,$3::jsonb) RETURNING id,state_version",
-       [player.rows[0].id,restaurant.rows[0].id,JSON.stringify(state)]);
+       [playerId,restaurant.rows[0].id,JSON.stringify(state)]);
      await client.query("COMMIT");
-     return send(res,201,{sessionId:session.rows[0].id,version:Number(session.rows[0].state_version),state});
+     return send(res,201,{sessionId:session.rows[0].id,version:Number(session.rows[0].state_version),state,player:{playerKey,displayName}});
     }catch(error){await client.query("ROLLBACK");throw error;}finally{client.release();}
    }
    const match=url.pathname.match(/^\/v1\/sessions\/(\d+)(?:\/commands)?$/);
@@ -95,11 +192,12 @@ export function createRuntimeServer({pool,token,profile}){
    const sessionId=Number(match[1]);
    if(!Number.isSafeInteger(sessionId))return send(res,400,{error:"invalid_session_id"});
    const playerKey=String(req.headers["x-player-key"]??"").trim();
-   if(!playerKey)return send(res,400,{error:"player_key_header_required"});
+   if(!browserSession&&!playerKey)return send(res,400,{error:"player_key_header_required"});
    if(req.method==="GET"&&!url.pathname.endsWith("/commands")){
-    const result=await pool.query("SELECT s.id,s.state_version,s.state_payload,s.session_status,p.public_key FROM rc2.reconstruction_sessions s JOIN rc2.players p ON p.id=s.player_id WHERE s.id=$1",[sessionId]);
+    const result=await pool.query("SELECT s.id,s.player_id,s.state_version,s.state_payload,s.session_status,p.public_key FROM rc2.reconstruction_sessions s JOIN rc2.players p ON p.id=s.player_id WHERE s.id=$1",[sessionId]);
     if(!result.rowCount)return send(res,404,{error:"session_not_found"});
-    if(result.rows[0].public_key!==playerKey)return send(res,403,{error:"forbidden"});
+    const ownerMatches=browserSession?String(result.rows[0].player_id)===String(browserSession.player_id):result.rows[0].public_key===playerKey;
+    if(!ownerMatches)return send(res,403,{error:"forbidden"});
     return send(res,200,{sessionId,version:Number(result.rows[0].state_version),status:result.rows[0].session_status,state:result.rows[0].state_payload});
    }
    if(req.method==="POST"&&url.pathname.endsWith("/commands")){
@@ -113,7 +211,8 @@ export function createRuntimeServer({pool,token,profile}){
      const session=await client.query("SELECT s.id,s.player_id,s.restaurant_id,s.state_version,s.state_payload,s.session_status,p.public_key FROM rc2.reconstruction_sessions s JOIN rc2.players p ON p.id=s.player_id WHERE s.id=$1 FOR UPDATE OF s",[sessionId]);
      if(!session.rowCount){await client.query("ROLLBACK");return send(res,404,{error:"session_not_found"});}
      const row=session.rows[0];
-     if(row.public_key!==playerKey){await client.query("ROLLBACK");return send(res,403,{error:"forbidden"});}
+     const ownerMatches=browserSession?String(row.player_id)===String(browserSession.player_id):row.public_key===playerKey;
+     if(!ownerMatches){await client.query("ROLLBACK");return send(res,403,{error:"forbidden"});}
      const prior=await client.query("SELECT payload_sha256,command_status,result_payload FROM rc2.runtime_command_receipts WHERE session_id=$1 AND command_id=$2",[sessionId,commandId]);
      if(prior.rowCount){
       await client.query("COMMIT");

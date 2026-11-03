@@ -27,13 +27,20 @@ Operational observability incidents are linked to recovery incidents when the sa
 |---|---|
 | `observability_services` | Inventory of monitored services and environments. |
 | `observability_event_records` | Structured, sanitized operational events with correlation and trace identifiers. |
-| `observability_metric_definitions` | Metric catalogue, type, unit and permitted dimensions. |
-| `observability_metric_samples` | Timestamped metric samples associated with services. |
+| `observability_service_metric_samples` | Timestamped service-scoped samples linked to the canonical metric catalogue from the diagnostics schema. |
 | `observability_health_checks` | Health/dependency check outcomes and latency. |
-| `observability_alert_rules` | Versionable operational alert conditions and cooldown settings. |
 | `observability_alert_evaluations` | Results of evaluating an alert rule; may reference an incident. |
 | `observability_incidents` | Operational incident lifecycle and impact snapshot. |
 | `observability_incident_updates` | Investigation, mitigation, resolution and postmortem timeline. |
+
+## 3.1 Shared observability catalogue and collision resolution
+
+The companion schema `phase-2-observability-monitoring-diagnostics.sql` is the canonical owner of:
+- `observability_metric_definitions`
+- `observability_metric_samples`
+- `observability_alert_rules`
+
+This incident-management schema reuses those definitions and rules. Its service-specific metric series is named `observability_service_metric_samples` to preserve the service-level grain without creating a second table with the same name. The incident evaluation and incident tables reference the canonical alert-rule table. This separation resolves the duplicate DDL definitions discovered during integration review.
 
 ## 4. Traceability model
 
@@ -79,7 +86,7 @@ Accordingly, this block defines operational observability for the reconstruction
 
 ## 9. Validation required
 
-1. Apply migrations in dependency order to a clean PostgreSQL database.
+1. Apply the diagnostics schema before this incident-management schema, then apply migrations in dependency order to a clean PostgreSQL database.
 2. Verify all foreign keys and query plans at expected event/metric volumes.
 3. Test correlation across API requests, command receipts, server events and simulation task attempts.
 4. Test alert windows, minimum sample counts, cooldowns, suppression and incident deduplication.

@@ -364,3 +364,10 @@ Estado: parcial; quedan tags y Sunday Specials por contrastar.
 Se amplió el CSV de 126 a **128 registros** (+2 IDs): segunda tanda de recetas navideñas (15 dic. 2009) y Outer Space week (23 mar. 2010). La fila Easter 2010 se enriqueció con la promoción cruzada Hotel City. Los plazos distintos de las tres recetas espaciales y la expiración de Ray Gun Stove/UFO Grill quedaron diferenciados.
 
 Estado: parcial.
+
+
+## 24. Duodécima ampliación de eventos (2026-11-03)
+
+Se añadió Facebook sixth birthday free Chocolate (5 feb. 2010) y se ampliaron las filas existentes Gangster City, Fairy Tale y Year of the Tiger con recetas limitadas, fechas de unlock y extensión del turno de empleados a cuatro horas. No se creó un tercer plato de Gangster City porque el texto disponible solo permite identificar dos.
+
+Estado: parcial.

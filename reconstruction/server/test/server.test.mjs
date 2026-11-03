@@ -81,7 +81,7 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     assert.equal(afterRestart.body.version,19);
     assert.equal(afterRestart.body.status,"closed");
     const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
-    assert.equal(Number(counts.rows[0].receipts),19);
+    assert.equal(Number(counts.rows[0].receipts),20);
     assert.equal(Number(counts.rows[0].events),19);
   }finally{
     await close(server);

@@ -1,7 +1,7 @@
 # Eventos, promociones y contenido temporal
 
 **Fecha:** 2026-11-03  
-**Estado:** parcial. 23 registros iniciales, respaldados principalmente por anuncios oficiales de Playfish. No es un calendario exhaustivo de 2009–2012.
+**Estado:** parcial. 37 registros, respaldados principalmente por anuncios oficiales de Playfish. No es un calendario exhaustivo de 2009–2012.
 
 Datos estructurados: `database/events/events_promotions_historical.csv`.
 
@@ -44,3 +44,39 @@ En varios posts no hay fecha de cierre exacta. No se recuperaron umbrales de Hea
 
 ## Próxima ampliación
 Revisar archivos mensuales y etiquetas oficiales para San Patricio, Halloween 2009/2011, Navidad 2010/2011, Año Nuevo, promociones newsletter/fan page y Sunday Specials. Cruzar cada registro con recetas y objetos existentes para evitar duplicados.
+
+
+## Ampliación por archivos mensuales y etiquetas oficiales (2026-11-03)
+
+Se agregaron 14 registros nuevos al CSV tras revisar el archivo por mes y las categorías/etiquetas del blog oficial. Se comprobó la identidad por ID antes de anexarlos; no se reemplazaron ni duplicaron los 23 registros previos.
+
+### Hallazgos incorporados
+
+- **Noviembre–diciembre 2010:** Candy Factory week (ventanas diferenciadas para Candy Maker, Bubble Gum Stove y Shrink Ray TV); Christmas Toyshop week con Arcadion, Cooktommus Prime Stove y Megashake Kitchen Tyrant; Winter Wonderland/Karaoke Bar. El archivo oficial permite distinguir artículos con fechas de expiración concretas de artículos que solo aparecen en una actualización semanal.
+- **Enero–marzo 2011:** desafío de Lt Sugar Cane para recuperar azúcar y obtener un Gazebo; semana temática de Irlanda dentro del Euro Trip (no etiquetada por Playfish como evento de St Patrick); aniversario de dos años con recogida de cake gratuita; campaña Garden of Hope para ayuda a Japón; tokens de Amsterdam y artículos exclusivos de Euro Mystery Box.
+- **Septiembre–noviembre 2011:** Recipe Madness incluyó recompensas de dominio y objetos antiguos que regresaban a la boutique por un día; Spicy Quest documenta un Sunday Special de 24 horas y el Weapon Merchant como recompensa de desafío.
+- **Diciembre 2011:** Swiss Holiday Getaway y Countdown to 2012; este último remite a regalos gratuitos de la fan page, sin enumerarlos.
+- **Sunday Specials con nombre:** Pomegranate Juice, First Class Meal y Bean and Mushroom Noodles. Para First Class Meal y Bean and Mushroom Noodles, la fecha concreta de domingo se deriva del calendario de la semana anunciada; queda marcada como fecha calculada, no como timestamp explícito del post.
+
+### Fuentes oficiales adicionales
+
+- Archivo/tag general del blog, con Candy Factory, Toyshop, Winter Wonderland y Good Spirits: https://officialrestaurantcity.wordpress.com/tag/restaurant-city-blog/
+- Weekly Updates, con Ireland, Pets Café y First Class Meal: https://officialrestaurantcity.wordpress.com/category/weekly-updates/
+- Celebrate with Maggie (15 mar. 2011): https://officialrestaurantcity.wordpress.com/2011/03/15/celebrate-with-maggie/
+- Archivo de diciembre 2011: https://officialrestaurantcity.wordpress.com/2011/12/
+- Autor archive, septiembre–noviembre 2011: https://officialrestaurantcity.wordpress.com/author/dbolland/page/2/ y https://officialrestaurantcity.wordpress.com/author/dbolland/page/3/
+- Smoothie Station y Bean and Mushroom Noodles: https://officialrestaurantcity.wordpress.com/author/chorna/
+- Archivo de febrero 2011, con China New Year y San Valentín: https://officialrestaurantcity.wordpress.com/2011/02/
+
+### Criterios de deduplicación y precisión
+
+- Los 14 registros se añadieron con IDs nuevos y se contrastaron contra el CSV existente.
+- La semana de Irlanda no se renombra como St Patrick: el post la describe como parada del Euro Trip y no menciona esa festividad.
+- Swiss Holiday Getaway no se asume como Navidad; se registra como tema invernal suizo.
+- Los Sunday Specials se registran por receta concreta, además del registro genérico del formato de 24 horas.
+- Las fechas inferidas por calendario se identifican explícitamente en notas.
+- Los catálogos visuales no transcritos por completo no se convierten en listas inventadas.
+
+### Cobertura todavía pendiente
+
+No se encontró evidencia oficial suficiente en esta pasada para afirmar una campaña independiente de St Patrick, ni para cerrar el inventario de Navidad 2010/2011, todas las recetas Sunday Special, ni los contenidos completos de cada actualización semanal. El CSV sigue siendo una recopilación parcial, no un catálogo completo.

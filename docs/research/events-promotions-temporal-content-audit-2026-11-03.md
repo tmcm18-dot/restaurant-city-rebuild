@@ -391,3 +391,34 @@ El CSV pasó de 132 a **135 registros** (+3 IDs únicos).
 
 ### Fuente oficial
 https://officialrestaurantcity.wordpress.com/2011/03/22/italy-you-stole-my-heart/
+
+
+## 28. Cierre de la pasada del blog oficial (2026-11-03)
+
+### Cobertura de archivo mensual
+Se completó la pasada de archivos del blog oficial para el período visible en su índice:
+- 2009: junio-diciembre (7 meses). El índice no expone entradas anteriores a junio de 2009.
+- 2010: enero-diciembre (12 meses). Octubre se contrastó mediante las etiquetas Halloween/Trick or Treat porque el archivo mensual no fue recuperable directamente en esta consulta.
+- 2011: enero-diciembre (12 meses).
+- 2012: enero-mayo (5 meses). El último anuncio del archivo es Goodbye Party, 1 de mayo de 2012; retiro anunciado para el 29 de junio de 2012.
+
+Total del intervalo visible revisado: **36 meses**.
+
+### Etiquetas y colecciones temáticas contrastadas
+Se contrastaron las etiquetas o archivos de: Halloween, Trick or Treat, Mystery Boxes, Limited Dishes, Challenges, Competition, Pizzeria, Euro Mystery Box, Playfish Cash, Ingredients, Bowling, Restaurant City Blog, Weekly Updates y Sunday Special en búsquedas del blog. Los tags no accesibles como páginas directas se contrastaron por resultados indexados y por sus publicaciones mensuales relacionadas.
+
+### Resultado
+- CSV: **135 registros únicos**, 11 columnas.
+- No se encontraron más filas nuevas al contrastar la secuencia de Sunday Specials y las etiquetas de Pizzeria/Competition; se añadieron Italy week, Dutch Apple Berry Pie y Spaghetti Aglio e Olio.
+- Se registraron eventos, recetas limitadas, promociones, campañas sociales, desafíos, concursos, lanzamientos de funciones/estaciones y rotaciones de Mystery Boxes.
+- Se corrigieron duplicaciones potenciales: Asia/CNY 2011 en una sola fila; Japanese theme/Mystery Crates en una sola fila; Halloween 2009 ampliado sin segunda fila; las campañas Gothic, Transylvania, Trick or Treat y Mystery Boxes 2010 separadas por publicaciones y ventanas diferentes.
+
+### Límites que impiden declarar completo todo el bloque
+La pasada de blog oficial queda **completada**. El bloque global de eventos/promociones continúa **parcial** porque:
+1. Hay catálogos y premios visibles solo en imágenes del blog que no fueron transcritos elemento por elemento.
+2. Varias publicaciones enlazan FAQs, reglas de challenges y cooking adventures en foros de Playfish que no se recuperaron íntegramente.
+3. Las newsletters contienen ingredientes de Sunday Specials y regalos, pero no se conserva una colección completa de newsletters.
+4. Las campañas exclusivas de la fan page de Facebook y algunos regalos de 24 horas no tienen un archivo público íntegro en el blog.
+5. Los posts comunitarios, concursos externos y versiones por región/build pueden añadir ventanas o condiciones que no aparecen en el anuncio oficial.
+
+Por lo tanto, queda cerrado el subbloque solicitado de **búsqueda mensual y por etiquetas del blog oficial**, pero no se declara final la reconstrucción de todos los eventos y promociones de Restaurant City.

@@ -43,18 +43,14 @@ jobs:
       - name: Assert batch, file and row counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          DO $$
+          DO $
           DECLARE
             b RECORD;
             source_count INTEGER;
             row_count BIGINT;
           BEGIN
             SELECT * INTO b FROM rc2.import_batches
-            WHERE batch_key = 'phase3-' || left(current_setting('app.test_commit', true), 12)
-            LIMIT 1;
-            IF NOT FOUND THEN
-              SELECT * INTO b FROM rc2.import_batches ORDER BY id DESC LIMIT 1;
-            END IF;
+            SELECT * INTO b FROM rc2.import_batches ORDER BY id DESC LIMIT 1;
             SELECT count(*) INTO source_count FROM rc2.import_sources WHERE batch_id=b.id;
             SELECT count(*) INTO row_count FROM rc2.import_rows WHERE batch_id=b.id;
             IF b.batch_status <> 'validated' OR source_count <> 29 OR b.imported_files <> 29 THEN

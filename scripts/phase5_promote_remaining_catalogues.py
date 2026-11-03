@@ -14,6 +14,8 @@ DATASETS=[
  {"path":"database/mechanics/food_quiz_gourmet_king_historical.csv","expected":20,"key":"record_id","namespace":"food_quiz_gourmet_king","label":"Daily food quiz and Gourmet King features"},
  {"path":"database/stations/special_stations_unlocks_historical.csv","expected":9,"key":"station_id","namespace":"special_station_unlocks","label":"Special station unlock and progression catalogue"},
  {"path":"database/items/special_stations_historical.csv","expected":18,"key":"station_id","namespace":"special_station_features","label":"Special station functional feature catalogue"},
+ {"path":"database/items/item_functional_effects_historical.csv","expected":42,"key":"effect_id","namespace":"item_functional_effects","label":"Functional effects of historical objects"},
+ {"path":"database/recipes/recipe_mastery_progression_historical.csv","expected":27,"key":"record_id","namespace":"recipe_mastery_progression","label":"Recipe level and mastery progression"},
 ]
 
 def promote(cur, version_id, dataset):

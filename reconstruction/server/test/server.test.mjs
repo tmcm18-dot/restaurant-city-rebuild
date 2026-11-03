@@ -284,7 +284,7 @@ test("gameplay write endpoints enforce persistent per-player rate limits",async(
   const base="http://127.0.0.1:"+server.address().port;
   const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":playerKey};
   const request=async(path,method="GET",body)=>{
-    const response=await fetch(base+path,{method,headers,body===undefined?undefined:JSON.stringify(body)});
+    const response=await fetch(base+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
     return {status:response.status,body:await response.json(),retryAfter:response.headers.get("retry-after")};
   };
   try{

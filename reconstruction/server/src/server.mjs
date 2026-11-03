@@ -3,7 +3,9 @@ import {createHash,timingSafeEqual,randomUUID} from "node:crypto";
 import pg from "pg";
 import {
   createRestaurant,openRestaurant,closeRestaurant,placeFurniture,addIngredientStock,
-  admitCustomer,seatCustomer,createOrder,startPreparation,advanceSimulation,serveOrder,settleCustomer
+  admitCustomer,seatCustomer,assignCustomerToAvailableTable,configureRestaurantExit,
+  hireEmployee,queueEmployeeTask,dispatchEmployeeTasks,setEmployeeDestination,
+  createOrder,startPreparation,advanceSimulation,serveOrder,settleCustomer
 } from "../../core/src/engine.mjs";
 const {Pool}=pg;
 const MAX_BODY=64*1024;
@@ -11,7 +13,10 @@ const EVENT_TYPES={OPEN_RESTAURANT:"restaurant.opened",CLOSE_RESTAURANT:"restaur
 PLACE_FURNITURE:"furniture.placed",ADD_INGREDIENT_STOCK:"inventory.stock_adjusted",
 ADMIT_CUSTOMER:"customer.arrived",SEAT_CUSTOMER:"customer.seated",CREATE_ORDER:"order.created",
 START_PREPARATION:"order.preparation_started",ADVANCE_SIMULATION:"simulation.advanced",
-SERVE_ORDER:"order.served",SETTLE_CUSTOMER:"customer.settled"};
+SERVE_ORDER:"order.served",SETTLE_CUSTOMER:"customer.settled",
+CONFIGURE_RESTAURANT_EXIT:"restaurant.exit_configured",ASSIGN_CUSTOMER_TO_TABLE:"customer.table_assigned",
+HIRE_EMPLOYEE:"employee.hired",SET_EMPLOYEE_DESTINATION:"employee.destination_set",
+QUEUE_EMPLOYEE_TASK:"employee.task_queued",DISPATCH_EMPLOYEE_TASKS:"employee.tasks_dispatched"};
 function send(res,status,payload){
  const body=JSON.stringify(payload);
  res.writeHead(status,{"content-type":"application/json; charset=utf-8","content-length":Buffer.byteLength(body),"cache-control":"no-store"});
@@ -42,6 +47,12 @@ function applyCommand(state,type,payload,commandId){
  case "ADD_INGREDIENT_STOCK":return addIngredientStock(state,commandId,payload.ingredientKey,payload.quantity);
  case "ADMIT_CUSTOMER":return admitCustomer(state,commandId,payload.customer??{});
  case "SEAT_CUSTOMER":return seatCustomer(state,commandId,payload.customerId,payload.seatKey);
+ case "CONFIGURE_RESTAURANT_EXIT":return configureRestaurantExit(state,commandId,payload.point);
+ case "ASSIGN_CUSTOMER_TO_TABLE":return assignCustomerToAvailableTable(state,commandId,payload.customerId);
+ case "HIRE_EMPLOYEE":return hireEmployee(state,commandId,payload.employee??{});
+ case "SET_EMPLOYEE_DESTINATION":return setEmployeeDestination(state,commandId,payload.employeeId,payload.destination);
+ case "QUEUE_EMPLOYEE_TASK":return queueEmployeeTask(state,commandId,payload.task??{});
+ case "DISPATCH_EMPLOYEE_TASKS":return dispatchEmployeeTasks(state,commandId);
  case "CREATE_ORDER":return createOrder(state,commandId,payload.customerId,payload.recipe);
  case "START_PREPARATION":return startPreparation(state,commandId,payload.orderId);
  case "ADVANCE_SIMULATION":return advanceSimulation(state,commandId,payload.ticks??1);

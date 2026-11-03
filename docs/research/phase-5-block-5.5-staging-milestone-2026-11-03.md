@@ -33,8 +33,10 @@ Durante la ejecución se detectó una fila CSV de estaciones con espacio inváli
 
 **Promoción canónica adicional validada:** el catálogo de eventos/promociones se promovió a `rc2.events` y `rc2.event_versions`: 141 eventos, 141 versiones, 141 vínculos de evidencia a versiones y reconciliación `passed`. Los intervalos originales se conservan como texto; `starts_at` y `ends_at` quedan NULL cuando no hay hora/zona horaria explícita. `game_version_id` queda NULL y el scope original se conserva en la descripción JSON, sin atribuir build no verificada. Script: `scripts/phase5_promote_events.py`.
 
+**Promoción canónica adicional validada:** el catálogo de personal/energía se promovió a un namespace de configuración histórico de solo lectura: 34 definiciones, 34 valores, 68 vínculos de evidencia y reconciliación `passed`. El conjunto queda `frozen` y su versión `draft`, sin publicarse como balance jugable. Las dos fuentes contradictorias para recuperación de energía (3 y 5) se conservaron como parámetros separados, ambos disputados. Script: `scripts/phase5_promote_employee_energy.py`.
+
 **Todavía pendiente para cerrar 5.5:**
-- normalizar y promover catálogos de estaciones, construcción, expansión, economía, personal, avatar, social, comunicación y audio a sus entidades canónicas;
+- normalizar y promover catálogos de construcción, expansión, economía, avatar, social, comunicación y audio a sus entidades canónicas;
 - reconciliar duplicados y discrepancias entre fuentes/versiones;
 - fijar version scopes concretos cuando la fuente permita hacerlo; `unknown-historical-build` es un contenedor explícito, no una versión real identificada;
 - cerrar huecos de cobertura histórica, especialmente recursos visuales/binarios no recuperados.
@@ -49,3 +51,6 @@ La promoción de eventos quedó validada en [workflow 41728149586](https://githu
 
 
 La promoción de progresión se validó en [workflow 41729135247](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729135247): `PHASE5_AWARDS_CHALLENGES_PASS achievements=33 missions=12 objectives=12 evidence_links=57 reconciliation=passed`. El workflow completo mantuvo 29 CSV, 1.658 filas/evidencias y las promociones de recetas, objetos y eventos.
+
+
+La promoción de personal/energía pasó en [workflow 41729503216](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729503216): `PHASE5_EMPLOYEE_ENERGY_PASS definitions=34 values=34 evidence_links=68 reconciliation=passed`. El mismo run validó también recetas, objetos, eventos y progresión.

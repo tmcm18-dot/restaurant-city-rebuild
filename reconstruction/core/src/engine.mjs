@@ -12,7 +12,7 @@ export function createRestaurant(config = {}) {
     schemaVersion: 1,
     config: { profileKey: config.profileKey ?? "reconstruction-default-v1",
       evidenceStatus: config.evidenceStatus ?? "provisional", width, height, capacity,
-      currency: config.currency ?? "GP" },
+      currency: config.currency ?? "GP", exitPoint: config.exitPoint ? {x:integer(config.exitPoint.x,"exitPoint.x"),y:integer(config.exitPoint.y,"exitPoint.y")} : null },
     tick: 0, status: "closed", wallet: 0, inventory: {}, furniture: [],
     customers: [], employees: [], orders: [], ledger: [], processedCommands: [],
     nextIds: { furniture: 1, customer: 1, employee: 1, order: 1, ledger: 1 },
@@ -38,6 +38,16 @@ function command(state, commandId, mutate) {
 export function openRestaurant(state, id) {
   return command(state, id, (n) => { if (n.status !== "closed") return "restaurant_not_closed"; n.status = "open"; return true; });
 }
+export function configureRestaurantExit(state, id, point) {
+  return command(state, id, (n) => {
+    if (n.status !== "closed") return "exit_configuration_requires_closed_restaurant";
+    const x=integer(point?.x,"exit.x"), y=integer(point?.y,"exit.y");
+    if (x>=n.config.width || y>=n.config.height) return "exit_outside_restaurant_bounds";
+    if (n.furniture.some((item)=>item.cells.includes(x+","+y))) return "exit_blocked_by_furniture";
+    n.config.exitPoint={x,y}; return true;
+  });
+}
+
 export function closeRestaurant(state, id) {
   return command(state, id, (n) => {
     if (n.status !== "open") return "restaurant_not_open";
@@ -178,7 +188,7 @@ export function setCustomerDestination(state, id, customerId, destination) {
   });
 }
 function advanceCustomerMovement(state) {
-  const moving=state.customers.filter((customer)=>customer.status==="walking" && customer.destination).sort((a,b)=>a.id-b.id);
+  const moving=state.customers.filter((customer)=>["walking","leaving"].includes(customer.status) && customer.destination).sort((a,b)=>a.id-b.id);
   for (const customer of moving) {
     const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{const [x,y]=cell.split(",").map(Number);return {x,y};}));
     for (const other of state.customers) if (other.id!==customer.id && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
@@ -187,6 +197,10 @@ function advanceCustomerMovement(state) {
     if (!next || blocked.some((cell)=>cell.x===next.x && cell.y===next.y)) {
       const path=findPath({width:state.config.width,height:state.config.height,start:customer.position,goal:customer.destination,blocked});
       if (!path) {
+        if (customer.status==="leaving") {
+          customer.route=[]; customer.movementState="blocked"; customer.movementFailure="route_unavailable";
+          continue;
+        }
         customer.status="waiting"; customer.destination=null; customer.route=[];
         customer.seatKey=null; customer.assignedSeatKey=null; customer.assignedTableId=null;
         customer.movementState="blocked"; customer.movementFailure="route_unavailable";
@@ -195,7 +209,7 @@ function advanceCustomerMovement(state) {
       route=path.slice(1);
     }
     if (route.length===0) {
-      customer.status=customer.assignedSeatKey ? "seated" : "waiting"; customer.destination=null; customer.route=[];
+      customer.status=customer.status==="leaving" ? "departed" : (customer.assignedSeatKey ? "seated" : "waiting"); customer.destination=null; customer.route=[];
       customer.movementState="arrived"; customer.movementFailure=null;
       continue;
     }
@@ -412,11 +426,28 @@ export function settleCustomer(state, id, customerId, satisfaction=null) {
     const orders=n.orders.filter((x)=>x.customerId===customerId);
     if (!orders.length || orders.some((x)=>x.status!=="served")) return "orders_not_fully_served";
     if (satisfaction!==null) { integer(satisfaction,"satisfaction",0); if (satisfaction>100) return "satisfaction_out_of_range"; }
+    const exit=n.config.exitPoint;
+    let exitPath=null;
+    if (exit) {
+      const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{
+        const [x,y]=cell.split(",").map(Number); return {x,y};
+      }));
+      for (const other of n.customers) if (other.id!==customerId && other.position &&
+        !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+      exitPath=findPath({width:n.config.width,height:n.config.height,start:c.position,goal:exit,blocked});
+      if (!exitPath) return "customer_exit_route_unavailable";
+    }
     const total=orders.reduce((sum,o)=>sum+o.price,0);
     n.wallet=Number((n.wallet+total).toFixed(2));
     n.ledger.push({id:n.nextIds.ledger++,type:"customer_payment",customerId,amount:total,currency:n.config.currency,idempotencyKey:id,tick:n.tick});
-    c.status="departed"; c.seatKey=null; c.assignedSeatKey=null; c.assignedTableId=null;
-    if (satisfaction!==null) c.satisfaction=satisfaction; return true;
+    c.seatKey=null; c.assignedSeatKey=null; c.assignedTableId=null;
+    if (satisfaction!==null) c.satisfaction=satisfaction;
+    if (!exitPath) { c.status="departed"; return true; }
+    c.destination={...exit}; c.route=exitPath.slice(1);
+    c.status=exitPath.length===1 ? "departed" : "leaving";
+    c.movementState=exitPath.length===1 ? "arrived" : "walking";
+    c.movementFailure=null;
+    return true;
   });
 }
 export function inspectRestaurant(state) {

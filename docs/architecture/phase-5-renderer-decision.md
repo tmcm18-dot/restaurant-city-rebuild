@@ -64,3 +64,14 @@ No se declara todavía selección definitiva. La decisión se confirma únicamen
 Se agregó `reconstruction/client/phaser-prototype.html` y `phaser-prototype.mjs`, con la misma grilla isométrica, placeholders, cargas de 500/1.000/2.000 entidades, orden de profundidad, entrada de puntero y métricas de frame time que los prototipos existentes. Vite incluye la página en el build multipágina.
 
 El build de cliente pasó en [workflow 41732452966](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732452966). Esto valida integración y compilación, no rendimiento medido ni estabilidad real del navegador. Los tres prototipos siguen siendo spikes visuales; la elección PixiJS continúa siendo preliminar hasta benchmark controlado y QA en dispositivos de referencia.
+
+
+## Decisión final de 5.6 — 2026-11-03
+
+**PixiJS 8 queda seleccionado como renderer objetivo del MVP; Canvas 2D se conserva como baseline/fallback de diagnóstico; Phaser 4 no se selecciona.**
+
+La validación automatizada comparó las tres implementaciones en Ubuntu/Chromium headless con SwiftShader, cargas de 500/1.000/2.000 placeholders, frame p95, FPS aproximado, heap disponible, resize y input Phaser. [Workflow 41734732661](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734732661): success.
+
+Los resultados mostraron Canvas con el menor consumo y buen frame time en esta escena simplificada; Phaser fue competitivo y tuvo menor p95 en la matriz; PixiJS mantuvo rendimiento cercano a Phaser a 2.000 objetos con menor heap observado que Phaser. La selección PixiJS no se basa en ganar todas las métricas, sino en su ajuste arquitectónico: render/scene graph sin duplicar el loop de juego y la cámara/sistemas de un framework completo. El core/API sigue siendo autoridad.
+
+Las cifras de CI no son GPU real ni predicen móviles. La selección queda cerrada para el MVP, condicionada a repetir pruebas en hardware físico, cargar atlas/animaciones propios y validar recuperación de contexto antes de producción. Ver [cierre 5.6](../research/phase-5-block-5.6-closeout-2026-11-03.md) y [protocolo](../research/phase-5-renderer-benchmark-protocol-2026-11-03.md).

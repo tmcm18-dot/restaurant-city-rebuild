@@ -84,8 +84,16 @@ export function placeFurniture(state, id, item, pos) {
     const category=item.category ?? "unknown";
     const stationType=category==="station" ? String(item.stationType ?? "kitchen") : null;
     const stationCapacity=category==="station" ? integer(item.stationCapacity ?? 1,"item.stationCapacity",1) : null;
+    let workAccess=null;
+    if(category==="station" && item.workAccess){
+      if(!Number.isSafeInteger(item.workAccess.x)||!Number.isSafeInteger(item.workAccess.y)) return "station_work_access_offset_invalid";
+      workAccess={x:x+item.workAccess.x,y:y+item.workAccess.y};
+      const accessKey=workAccess.x+","+workAccess.y;
+      if(workAccess.x<0||workAccess.y<0||workAccess.x>=n.config.width||workAccess.y>=n.config.height||cells.includes(accessKey)) return "station_work_access_outside_bounds";
+      if(occupied.has(accessKey)) return "station_work_access_blocked";
+    }
     n.furniture.push({ id:n.nextIds.furniture++, itemKey:item.key, x,y,rotation,width:fw,height:fh,cells,category, seats,
-      stationType,stationCapacity,activeOrderIds:category==="station" ? [] : undefined });
+      stationType,stationCapacity,workAccess,activeOrderIds:category==="station" ? [] : undefined });
     return true;
   });
 }
@@ -359,8 +367,14 @@ function advanceEmployeeMovement(state) {
       const path=findPath({width:state.config.width,height:state.config.height,start:employee.position,
         goal:employee.destination,blocked});
       if (!path) {
-        employee.status="blocked"; employee.destination=null; employee.route=[];
+        const assignedOrderId=employee.assignedOrderId;
+        employee.status=assignedOrderId?"idle":"blocked"; employee.destination=null; employee.route=[];
         employee.movementState="blocked"; employee.movementFailure="route_unavailable";
+        if(assignedOrderId){
+          const order=state.orders.find((item)=>item.id===assignedOrderId);
+          if(order&&order.status==="awaiting_cook"){order.assignedCookId=null;order.cookStatus="blocked";}
+          employee.assignedOrderId=null;
+        }
         continue;
       }
       route=path.slice(1);
@@ -372,9 +386,15 @@ function advanceEmployeeMovement(state) {
     }
     employee.position=route[0]; employee.route=route.slice(1);
     if (employee.position.x===employee.destination.x && employee.position.y===employee.destination.y) {
-      employee.status=employee.assignedTaskId ? "working" : "idle";
+      employee.status=(employee.assignedTaskId||employee.assignedOrderId) ? "working" : "idle";
       employee.destination=null; employee.route=[];
       employee.movementState="arrived"; employee.movementFailure=null;
+      if(employee.assignedOrderId){
+        const order=state.orders.find((item)=>item.id===employee.assignedOrderId);
+        if(order&&order.status==="awaiting_cook"){
+          order.status="preparing";order.startedAtTick=state.tick;order.readyAtTick=state.tick+order.prepTicks;order.cookStatus="working";
+        }
+      }
     }
   }
 }
@@ -513,7 +533,13 @@ export function startPreparation(state, id, orderId) {
     for (const i of o.ingredients) n.inventory[i.key]-=i.quantity;
     o.queuedForStation=false;
     if (station) { station.activeOrderIds ??= []; station.activeOrderIds.push(o.id); o.stationFurnitureId=station.id; }
-    o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks; return true;
+    if(station?.workAccess){
+      o.status="awaiting_cook"; o.startedAtTick=null; o.readyAtTick=null;
+      assignCooksToStations(n);
+    }else{
+      o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks;
+    }
+    return true;
   });
 }
 
@@ -549,12 +575,54 @@ function advanceStationQueues(state) {
     station.activeOrderIds.push(order.id);
     order.stationFurnitureId=station.id;
     order.queuedForStation=false;
-    order.status="preparing";
-    order.startedAtTick=state.tick;
-    order.readyAtTick=state.tick+order.prepTicks;
+    if(station.workAccess){
+      order.status="awaiting_cook";
+      order.startedAtTick=null;
+      order.readyAtTick=null;
+    }else{
+      order.status="preparing";
+      order.startedAtTick=state.tick;
+      order.readyAtTick=state.tick+order.prepTicks;
+    }
   }
 }
 
+
+function assignCooksToStations(state) {
+  const waiting=state.orders.filter((order)=>order.status==="awaiting_cook" && order.stationFurnitureId)
+    .sort((a,b)=>(a.startedAtTick??0)-(b.startedAtTick??0)||a.id-b.id);
+  const reserved=new Set((state.employees??[]).filter((employee)=>employee.destination)
+    .map((employee)=>employee.destination.x+","+employee.destination.y));
+  for(const order of waiting){
+    const station=state.furniture.find((item)=>item.id===order.stationFurnitureId);
+    if(!station?.workAccess)continue;
+    const destination=station.workAccess,key=destination.x+","+destination.y;
+    if(reserved.has(key))continue;
+    const cook=(state.employees??[]).filter((employee)=>employee.role==="cook"&&employee.status==="idle"&&!employee.assignedTaskId&&!employee.assignedOrderId)
+      .sort((a,b)=>a.id-b.id)[0];
+    if(!cook)continue;
+    const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{
+      const [x,y]=cell.split(",").map(Number);return {x,y};
+    }));
+    for(const customer of state.customers)if(customer.position&&!["departed","rejected"].includes(customer.status))blocked.push(customer.position);
+    for(const other of state.employees)if(other.id!==cook.id&&other.position&&other.status!=="departed")blocked.push(other.position);
+    for(const cell of reserved){const [x,y]=cell.split(",").map(Number);blocked.push({x,y});}
+    const path=findPath({width:state.config.width,height:state.config.height,start:cook.position,goal:destination,blocked});
+    if(!path)continue;
+    cook.assignedOrderId=order.id;
+    cook.destination={...destination};
+    cook.route=path.slice(1);
+    cook.status=path.length===1?"working":"walking";
+    cook.movementState=path.length===1?"arrived":"walking";
+    cook.movementFailure=null;
+    order.assignedCookId=cook.id;
+    order.cookStatus=path.length===1?"working":"walking";
+    reserved.add(key);
+    if(path.length===1){
+      order.status="preparing";order.startedAtTick=state.tick;order.readyAtTick=state.tick+order.prepTicks;
+    }
+  }
+}
 
 function advanceCustomerBehavior(state) {
   const waiting=state.customers.filter((customer)=>customer.status==="waiting")
@@ -577,14 +645,20 @@ export function advanceSimulation(state, id, ticks=1) {
     integer(ticks,"ticks",1);
     for (let step=0; step<ticks; step++) {
       n.tick++;
-      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) {
-        o.status="ready";
+      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick!==null && o.readyAtTick<=n.tick) {
+        o.status="ready";o.cookStatus="completed";
         if (o.stationFurnitureId) {
           const station=n.furniture.find((item)=>item.id===o.stationFurnitureId);
           if (station) station.activeOrderIds=(station.activeOrderIds ?? []).filter((id)=>id!==o.id);
         }
+        if(o.assignedCookId){
+          const cook=n.employees.find((employee)=>employee.id===o.assignedCookId);
+          if(cook){cook.status="idle";cook.assignedOrderId=null;cook.destination=null;cook.route=[];cook.movementState="task_completed";}
+          o.assignedCookId=null;
+        }
       }
       advanceStationQueues(n);
+      assignCooksToStations(n);
       advanceCustomerMovement(n);
       advanceCustomerBehavior(n);
       advanceEmployeeMovement(n);
@@ -640,6 +714,6 @@ export function inspectRestaurant(state) {
   return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
     furnitureCount:state.furniture.length,
     customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure,patienceRemainingTicks,waitTicks,queuePosition})=>({id,status,seatKey,position,destination,movementState,movementFailure,patienceRemainingTicks,waitTicks,queuePosition})),
-    employees:(state.employees ?? []).map(({id,role,status,position,destination,movementState,movementFailure})=>({id,role,status,position,destination,movementState,movementFailure})),
-    orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
+    employees:(state.employees ?? []).map(({id,role,status,position,destination,movementState,movementFailure,assignedOrderId})=>({id,role,status,position,destination,movementState,movementFailure,assignedOrderId})),
+    orders:state.orders.map(({id,customerId,recipeKey,status,stationFurnitureId,assignedCookId,cookStatus})=>({id,customerId,recipeKey,status,stationFurnitureId,assignedCookId,cookStatus})),ledgerEntries:state.ledger.length};
 }

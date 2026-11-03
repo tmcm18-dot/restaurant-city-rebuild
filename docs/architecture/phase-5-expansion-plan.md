@@ -101,3 +101,8 @@ La Etapa 5 sigue ABIERTA. La autenticación remota mínima 5.1 está cerrada; es
 ### 5.5 — promoción canónica de objetos
 
 El workflow [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727510306) ejecutó `scripts/phase5_promote_item_catalog.py` sobre PostgreSQL limpio y validó 219 `rc2.items`, 219 `rc2.item_versions` bajo `unknown-historical-build`, 219 vínculos de evidencia y una reconciliación `passed`. Las clasificaciones de familia se marcan como regla provisional; campos no documentados (precio, unlock, footprint, rotación) permanecen NULL. 5.5 continúa con los demás catálogos.
+
+
+### 5.3-C — cocineros y puntos de trabajo de estación
+
+**CERRADO y validado.** Estaciones con `workAccess` reservan capacidad; órdenes esperan cocinero, A* dirige al empleado al acceso, la preparación comienza al llegar y el empleado/estación se liberan al terminar. Core [run 41727849700](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849700): 49/49 pruebas. API/PostgreSQL [run 41727849440](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849440): success, incluye recuperación tras reinicio. Ver [cierre 5.3-C](../research/phase-5-block-5.3C-closeout-2026-11-03.md). Las reglas de acceso y velocidad siguen siendo provisionales.

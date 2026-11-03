@@ -92,7 +92,7 @@ export async function importHistoricalCsvFiles(pool,{rootDir,files=PHASE5_CSV_FI
       const batch=existing.rowCount?existing.rows[0]:(
         await client.query(
           "INSERT INTO rc2.data_import_batches(batch_key,source_description,source_format,source_checksum,target_version,import_status,rights_status) VALUES($1,$2,'csv',$3,'2009-2012','importing','not_applicable') RETURNING id",
-          [batchKey,"Evidence-only historical dataset: "+file,checksum])).rows[0]);
+          [batchKey,"Evidence-only historical dataset: "+file,checksum]).rows[0]);
       const batchId=batch.id;
       const sourceCache=new Map();
       let imported=0;

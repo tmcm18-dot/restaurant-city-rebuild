@@ -50,7 +50,7 @@ def digest(data: bytes) -> str:
 def read_csv(path: Path):
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(text, newline=""))
+    reader = csv.DictReader(io.StringIO(text, newline=""), skipinitialspace=True)
     if not reader.fieldnames:
         raise ValueError(f"{path}: missing header")
     if len(set(reader.fieldnames)) != len(reader.fieldnames):

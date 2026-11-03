@@ -3,7 +3,7 @@ import {createHash,timingSafeEqual,randomUUID} from "node:crypto";
 import pg from "pg";
 import {
   createRestaurant,openRestaurant,closeRestaurant,placeFurniture,addIngredientStock,
-  admitCustomer,seatCustomer,assignCustomerToAvailableTable,configureRestaurantExit,
+  admitCustomer,admitCustomerGroup,seatCustomer,assignCustomerToAvailableTable,assignCustomerGroupToAvailableTable,configureRestaurantExit,
   hireEmployee,queueEmployeeTask,dispatchEmployeeTasks,setEmployeeDestination,
   createOrder,startPreparation,queuePreparation,advanceSimulation,serveOrder,settleCustomer
 } from "../../core/src/engine.mjs";
@@ -15,6 +15,7 @@ ADMIT_CUSTOMER:"customer.arrived",SEAT_CUSTOMER:"customer.seated",CREATE_ORDER:"
 START_PREPARATION:"order.preparation_started",ADVANCE_SIMULATION:"simulation.advanced",
 SERVE_ORDER:"order.served",SETTLE_CUSTOMER:"customer.settled",
 CONFIGURE_RESTAURANT_EXIT:"restaurant.exit_configured",ASSIGN_CUSTOMER_TO_TABLE:"customer.table_assigned",
+ADMIT_CUSTOMER_GROUP:"customer.group_arrived",ASSIGN_CUSTOMER_GROUP_TO_TABLE:"customer.group_table_assigned",
 HIRE_EMPLOYEE:"employee.hired",SET_EMPLOYEE_DESTINATION:"employee.destination_set",
 QUEUE_EMPLOYEE_TASK:"employee.task_queued",DISPATCH_EMPLOYEE_TASKS:"employee.tasks_dispatched",QUEUE_PREPARATION:"order.queued_for_station"};
 function send(res,status,payload){
@@ -46,9 +47,11 @@ function applyCommand(state,type,payload,commandId){
  case "PLACE_FURNITURE":return placeFurniture(state,commandId,payload.item,payload.position);
  case "ADD_INGREDIENT_STOCK":return addIngredientStock(state,commandId,payload.ingredientKey,payload.quantity);
  case "ADMIT_CUSTOMER":return admitCustomer(state,commandId,payload.customer??{});
+ case "ADMIT_CUSTOMER_GROUP":return admitCustomerGroup(state,commandId,payload.group??{});
  case "SEAT_CUSTOMER":return seatCustomer(state,commandId,payload.customerId,payload.seatKey);
  case "CONFIGURE_RESTAURANT_EXIT":return configureRestaurantExit(state,commandId,payload.point);
  case "ASSIGN_CUSTOMER_TO_TABLE":return assignCustomerToAvailableTable(state,commandId,payload.customerId);
+ case "ASSIGN_CUSTOMER_GROUP_TO_TABLE":return assignCustomerGroupToAvailableTable(state,commandId,payload.groupId);
  case "HIRE_EMPLOYEE":return hireEmployee(state,commandId,payload.employee??{});
  case "SET_EMPLOYEE_DESTINATION":return setEmployeeDestination(state,commandId,payload.employeeId,payload.destination);
  case "QUEUE_EMPLOYEE_TASK":return queueEmployeeTask(state,commandId,payload.task??{});

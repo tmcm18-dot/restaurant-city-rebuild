@@ -127,3 +127,10 @@ Estado: parcial. Gamezebo documenta los controles de sonidos, música, calidad d
 Expediente: [photo-capture-social-album-audit-2026-11-03.md](../research/photo-capture-social-album-audit-2026-11-03.md). Datos: [photo_capture_historical.csv](../../database/media/photo_capture_historical.csv).
 
 Estado: parcial. Playfish confirma el lanzamiento del 29-06-2009 y la actualización del 30-03-2010 que aumenta el tamaño por encima de 720×720 px sin publicar la nueva dimensión. Gamezebo detalla cámara, Full Room/Current Screen, caption, perfil/álbum Facebook, gestión de fotos y capturas desde avatar/calle. La casilla “Add caption link” no tiene función conocida. Gourmet Edition iOS permanece desconocido para este flujo; no importar las reglas del cliente Facebook.
+
+
+## Investigación de mantenimiento, averías y reparaciones
+
+Expediente: [maintenance-repairs-audit-2026-11-03.md](../research/maintenance-repairs-audit-2026-11-03.md). Datos: [maintenance_repairs_historical.csv](../../database/mechanics/maintenance_repairs_historical.csv).
+
+Estado: parcial. Gamezebo documenta averías de arcade tras seis usos y pinball tras diez, reparación gratuita manual o por Janitor, baños desde nivel 8 y Awards de reparaciones manuales. La Wiki de Janitor describe reparación de baños/arcades y recogida de basura. EA confirma la campaña Bounty de 2011: rollo para limpieza total con un clic y Janitor 30% más rápido. Un post comunitario contemporáneo informa diez usos para arcade, en conflicto con Gamezebo. No se fija umbral canónico ni se asume que reparaciones automáticas cuenten para Awards manuales.

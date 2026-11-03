@@ -246,3 +246,17 @@ Discrepancias conservadas:
 - Pool de cultivos: guía antigua de 13 ingredientes y lista Wiki actual de 16.
 
 El bloque queda **parcialmente consolidado**. Faltan capturas de builds para fechar las evoluciones del jardín, el algoritmo de cultivo y las probabilidades de cada ingrediente, y los premios exactos de los hitos de cosecha.
+
+
+## 9. Actualización de consolidación: Food Quiz y Gourmet King
+
+Se incorporaron y verificaron en `main`:
+
+- `database/mechanics/food_quiz_gourmet_king_historical.csv`
+- `docs/research/food-quiz-gourmet-king-audit-2026-11-02.md`
+
+Food Quiz: pregunta diaria, tres opciones, diez segundos y un ingrediente aleatorio por respuesta correcta. El banco comunitario preservado por la Wiki se mantiene separado por secciones/ediciones y no se toma como dump del servidor.
+
+El anuncio oficial Playfish del 2009-12-01 confirma que Gourmet King es una mecánica social: el descubridor publica el premio en el feed y no reclama su propia publicación; obtiene recompensas al seguir publicaciones de amigos. La frecuencia de aparición y la caducidad exacta de los posts siguen sin fuente primaria.
+
+Estado: CSV e informe creados; falta catálogo fechado completo de preguntas/recompensas y evidencia de spawn/cooldown.

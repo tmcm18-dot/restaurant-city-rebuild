@@ -1,5 +1,7 @@
 import {Application,Container,Graphics} from "pixi.js";
 
+async function start(){
+
 const stageElement=document.querySelector("#pixi-stage");
 const app=new Application();
 await app.init({
@@ -70,3 +72,6 @@ const resize=()=>{
 };
 window.addEventListener("resize",resize);
 document.querySelector("#message").textContent="PixiJS inicializado en modo WebGL. Seleccioná una carga de objetos para medir el dispositivo.";
+
+}
+start().catch(error=>{document.querySelector("#message").textContent="No se pudo iniciar PixiJS: "+error.message;});

@@ -3,7 +3,8 @@ export default {
     rollupOptions: {
       input: {
         remote: "remote.html",
-        pixiPrototype: "pixi-prototype.html"
+        pixiPrototype: "pixi-prototype.html",
+        canvasPrototype: "canvas-prototype.html"
       }
     }
   }

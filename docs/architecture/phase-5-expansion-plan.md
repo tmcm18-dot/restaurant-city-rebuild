@@ -1,0 +1,48 @@
+# Etapa 5 — Expansión de sistemas y fidelidad histórica
+
+**Inicio:** 2026-11-03  
+**Base:** Etapa 4 MVP validada en GitHub Actions.  
+**Regla de evidencia:** toda mecánica nueva se clasifica como propuesta de reconstrucción salvo que exista evidencia histórica verificable.
+
+## Objetivo
+
+Convertir el vertical slice local en una simulación ampliable y conectada, aumentar la fidelidad histórica de forma trazable y preparar una arquitectura segura para pruebas multiusuario. Esta etapa no equivale a paridad completa con Restaurant City.
+
+## Bloques y criterios de aceptación
+
+| Bloque | Alcance | Criterio de salida |
+|---|---|---|
+| 5.1 | Integración cliente/API | El navegador lee estado persistido y envía comandos idempotentes a través de un límite de confianza del servidor; ninguna credencial privilegiada queda en el bundle. |
+| 5.2 | Agentes y navegación | Planificación determinista de rutas, obstáculos y estados de movimiento; pruebas de bloqueo, inaccesibilidad y múltiples agentes. |
+| 5.3 | Cocina y estaciones | Estaciones con capacidades/recetas, colas de trabajo, asignación y finalización por ticks. |
+| 5.4 | Servicio y comportamiento | Paciencia, grupos, colas, mesas, tiempos de espera y rotación configurables, con parámetros marcados según evidencia. |
+| 5.5 | Catálogo histórico | Datos canónicos importados con procedencia, versión, confianza y reglas de conciliación. |
+| 5.6 | Renderer | Comparación técnica Phaser/PixiJS, prototipo seleccionado y pipeline de assets propios o autorizados. |
+| 5.7 | Producción y resiliencia | Autenticación real, autorización por propietario, rate limits, snapshots, backup/restore, concurrencia y carga. |
+
+## Orden de ejecución
+
+1. **5.1 — contrato de integración y frontera de seguridad.** El API actual usa un token compartido y x-player-key; es desarrollo, no autenticación de producción. El cliente no debe recibir el token del servidor. Antes de conectar el navegador se implementará una sesión de aplicación/BFF con cookie HttpOnly, SameSite y protección CSRF, o mecanismo equivalente validado.
+2. **5.2 — navegación de agentes.** Reutilizar A* existente, convertir el resultado en una política explícita y luego integrar posición/estado de movimiento en el ciclo de simulación.
+3. **5.3 y 5.4 — estaciones, trabajo y comportamiento.**
+4. **5.5 — catálogo y parámetros históricos.**
+5. **5.6 — renderer definitivo.**
+6. **5.7 — endurecimiento y validación integral.**
+
+## Primer incremento implementado
+
+reconstruction/core/src/agents.mjs agrega planificación de rutas de clientes reutilizando A*. Los obstáculos se derivan de huellas de mobiliario, posiciones de otros clientes cuando estén presentes y bloqueos adicionales del escenario. El módulo devuelve una ruta determinista o una razón de inaccesibilidad. No modifica todavía el estado persistido ni simula velocidad, animaciones o preferencias históricas.
+
+La planificación es una política propuesta para esta reconstrucción, no una afirmación sobre el algoritmo original de Playfish.
+
+## Riesgos y límites
+
+- No colocar tokens de API privilegiados en JavaScript entregado al navegador.
+- No convertir valores provisionales del perfil de desarrollo en parámetros históricos confirmados.
+- No usar assets extraídos del juego sin verificar derechos y permisos.
+- La planificación A* existente es ortogonal y determinista; no se atribuye al juego original.
+- El primer incremento de agentes es una función de dominio, no una IA completa ni un sistema de movimiento animado.
+
+## Verificación
+
+El bloque 5.2 inicial se considera terminado únicamente si el workflow de núcleo ejecuta las pruebas nuevas con resultado success y los archivos quedan recuperables desde main.

@@ -84,7 +84,7 @@ jobs:
               FROM rc2.import_sources WHERE batch_id = b.id;
             SELECT count(*) INTO row_count
               FROM rc2.import_rows WHERE batch_id = b.id;
-            IF b.batch_status <> 'validated' OR source_count <> 29 OR b.imported_files <> 29 THEN
+            IF b.batch_status <> 'validated' OR source_count <> 35 OR b.imported_files <> 35 THEN
               RAISE EXCEPTION 'staging batch/file validation failed: status %, sources %, imported %',
                 b.batch_status, source_count, b.imported_files;
             END IF;
@@ -272,10 +272,10 @@ jobs:
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'communication feature reconciliation did not pass';
             END IF;
-            IF (SELECT count(*) FROM rc2.evidence_records) <> 1658 THEN
-              RAISE EXCEPTION 'evidence record count is not 1658';
+            IF (SELECT count(*) FROM rc2.evidence_records) <> 1781 THEN
+              RAISE EXCEPTION 'evidence record count is not 1781';
             END IF;
-            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1658; canonical recipes=77 ingredients=61 relations=222',
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1781; canonical recipes=77 ingredients=61 relations=222',
               source_count, row_count;
           END $$;
           SQL

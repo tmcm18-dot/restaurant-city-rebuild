@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "reconstruction/core/**"
+      - "reconstruction/client/**"
       - ".github/workflows/phase-4-core.yml"
   workflow_dispatch:
 

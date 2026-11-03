@@ -144,3 +144,8 @@ Este cierre reemplaza los estados parciales anteriores de 5.5 en la cronología 
 ### 5.7 — actualización de controles operativos
 
 Se validaron límites de comandos por jugador/IP, allowlist explícita de proxies confiables mediante `RC_TRUSTED_PROXY_IPS` y limpieza de buckets vencidos mediante `database/ops/cleanup-rate-limit-buckets.sh`. [Workflow API/PostgreSQL 41733636169](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733636169) pasó con seis pruebas. La limpieza debe programarse en el entorno. Todavía faltan recuperación/MFA, despliegue TLS, backup remoto cifrado/PITR, RPO/RTO, HA, carga y observabilidad.
+
+
+### 5.7 — readiness y concurrencia multiinstancia validadas
+
+Se añadió `GET /ready` con comprobación PostgreSQL y prueba concurrente de 50 comandos distribuidos entre dos instancias API, con recibos/eventos y estado final reconciliados. [Workflow 41734414004](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734414004) pasó con siete pruebas y backup/restore lógico. Esto no demuestra HA, failover, RPO/RTO ni rendimiento de producción. Ver [hitos 5.7](../research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).

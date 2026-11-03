@@ -27,7 +27,7 @@ function updateStats(){
   $("beta-arrive").disabled=!active||!open;
   $("beta-seat").disabled=!active||!open||!customer||customer.status!=="waiting";
   $("beta-order").disabled=!active||!open||!customer||customer.status!=="seated";
-  $("beta-prepare").disabled=!active||!open||!order||order.status!=="queued";
+  $("beta-prepare").disabled=!active||!open||!order||order.status!=="queued"||order.queuedForStation;
   $("beta-tick").disabled=!active||!open;
   $("beta-serve").disabled=!active||!open||!order||order.status!=="ready";
   $("beta-pay").disabled=!active||!open||!customer||!state.orders.some(o=>o.customerId===customerId&&o.status==="served");

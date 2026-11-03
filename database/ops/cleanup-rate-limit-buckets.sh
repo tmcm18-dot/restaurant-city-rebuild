@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+: "${DATABASE_URL:?DATABASE_URL must point to the target PostgreSQL database}"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$ROOT_DIR/database/ops/cleanup-rate-limit-buckets.sql"

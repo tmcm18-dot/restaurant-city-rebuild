@@ -1,0 +1,182 @@
+# Registro de recuperación de investigación conversacional
+
+**Fecha de corte:** 2026-11-02  
+**Repositorio:** `tmcm18-dot/restaurant-city-rebuild`  
+**Rama auditada:** `main`  
+**Propósito:** recuperar y consolidar investigaciones desarrolladas en conversaciones que todavía no tienen un expediente histórico verificable en el repositorio.
+
+## 1. Criterio de recuperación
+
+Este documento no convierte automáticamente los hallazgos conversacionales en hechos confirmados. Cada bloque debe pasar por estas etapas:
+
+1. Recuperar el resumen y los datos de la investigación anterior.
+2. Identificar las fuentes originales y resolver las referencias de conversación a URLs concretas.
+3. Contrastar los datos, versiones, fechas y posibles contradicciones.
+4. Crear o actualizar archivos estructurados y un informe Markdown.
+5. Validar formato, claves, relaciones y cobertura.
+6. Subir los archivos a GitHub y comprobar el árbol, los SHA de blobs y los commits.
+
+Estados utilizados:
+
+- **Registrado:** el tema y los hallazgos principales están preservados en este registro; no equivale a verificación documental.
+- **Pendiente de fuentes:** faltan URLs, capturas, versiones o contraste suficiente para convertir los hallazgos en evidencia citable.
+- **Pendiente de estructurar:** requiere CSV u otro archivo de datos normalizado.
+- **En GitHub:** existe un archivo específico y su contenido fue comprobado en la rama auditada.
+
+## 2. Resultado de la auditoría de la rama main
+
+La auditoría del árbol recursivo confirmó la existencia, entre otros, de:
+
+- Catálogo y auditorías de recetas Starter, Main, Dessert y Drink.
+- Registro de ingredientes, relaciones receta-ingrediente, niveles de platos y reglas de disponibilidad.
+- Registro de eventos y accesos especiales.
+- Inventario preliminar de mecánicas.
+- Documentación histórica, fuentes, recuperación y comparación de versiones.
+- Esquemas SQL de economía/progresión, empleados/clientes, sistemas sociales, inventario, construcción, simulación y otros subsistemas.
+
+La existencia de un esquema SQL no demuestra que las reglas históricas del juego estén verificadas. Los esquemas son modelos de reconstrucción y deben mantenerse separados de los datos históricos.
+
+## 3. Investigaciones conversacionales pendientes de consolidación
+
+| ID | Bloque | Hallazgos conservados en la conversación | Estado |
+|---|---|---|---|
+| REC-01 | Mejoras y niveles de recetas | Requisitos de nivel 10 para varias recetas; diferencias entre páginas individuales; cantidades globales que no deben asignarse a una receta; niveles intermedios no documentados. | Registrado; pendiente de fuentes y CSV |
+| REC-02 | Estaciones especiales | Sushi Bar, Gourmet BBQ Grill, Pizzeria, Coffee Bar, Lounge Bar, Smoothie Station, Candy Shop, Karaoke Bar y Bowling Alley; desbloqueos, cadenas de recetas y recompensas. | Registrado; pendiente de fuentes y CSV |
+| REC-03 | Objetos funcionales | Máquinas expendedoras, escaleras mecánicas, estufas, arcades, objetos de evento y bonificaciones de velocidad, popularidad o ingresos. | Registrado; pendiente de fuentes y CSV |
+| REC-04 | Ingresos pasivos de objetos | Retro Arcade, Crazy Planets Pinball, Arcadion, Run Out Arcade, Trick or Treat Monster House, Dr Pepper Vending Machine y mediciones comunitarias de tragamonedas y otros objetos. | Registrado; pendiente de clasificación por fuente/versión |
+| REC-05 | Jardines y producción | Parcelas, semillas, riego, crecimiento, cosecha, ingredientes cultivables y desbloqueos por nivel. | Registrado; pendiente de fuentes y CSV |
+| REC-06 | Economía social | Visitas a vecinos, recompensas, riego de jardines ajenos, recolección de basura, intercambios, regalos y cajas misteriosas. | Registrado; pendiente de fuentes y CSV |
+| REC-07 | Empleados y energía | Contratación, máximo reportado de empleados, roles Chef/Waiter/Janitor, estados de energía, alimentos, descanso y regalos de energía. | Registrado; pendiente de fuentes y CSV |
+| REC-08 | Descanso y camas | Gamezebo registra recuperación 3x; Wiki Worker Energy aproximadamente 5 segundos recuperados por segundo; Gamezebo menciona camas con hasta 25% de aceleración. | Discrepancia registrada; pendiente de resolver |
+| REC-09 | Clientes y servicio | Llegada, selección de asiento, pedido, cocina, entrega, consumo, retiro de platos, abandono, baños y arcades durante la espera. | Registrado; pendiente de fuentes y CSV |
+| REC-10 | Tiempos de servicio | Mediciones comunitarias de 2009: cocinar 16 s, comer 27 s, espera 11 s, acciones de camarero y desplazamiento. | Provisional; requiere identificar metodología y build |
+| REC-11 | Popularidad | Diferencia entre +/−0,01 y +/−0,1 por cliente; cambios mientras el jugador está conectado; límite reportado de 50 y objeto especial que podría ampliarlo. | Discrepancia registrada; pendiente de fuentes |
+| REC-12 | Economía y Gourmet Points | 2 monedas por plato completado y retirado; GP por nivel de plato; GP por dominio; progresión del restaurante; ingresos offline. | Registrado; pendiente de reconciliación de tablas |
+| REC-13 | Progresión de GP | Wiki y Gamezebo muestran escalas distintas de GP por nivel de plato y por mejora de receta. | Discrepancia registrada; pendiente de CSV por fuente |
+| REC-14 | Ingresos offline | Se reporta acumulación de ingresos durante desconexión, pero no hay fórmula confirmada, límites ni reglas de energía verificadas. | Provisional; pendiente de fuentes y pruebas |
+
+## 4. Datos concretos recuperados para guiar la verificación
+
+### 4.1 Recetas y mejoras
+
+Se conservaron estos ejemplos de requisitos reportados para el nivel 10:
+
+- Garlic and Butter Prawns: 10 Prawn, 10 Garlic, 10 Lemon, 10 Butter.
+- Miso Soup: 10 Seaweed, 10 Beans, 10 Tofu, 10 Water.
+- Chili con Carne: 10 Chili, 10 Beans, 10 Rice.
+- Yakibuta Ramen: 10 Noodles, 10 Pork, 10 Onion.
+- Tiramisu: 10 Egg, 10 Cream, 10 Coffee Beans.
+- Fritto Misto: 10 Lamb, 10 Lobster, 10 Carrot, 10 Mushroom.
+- Cafe Viennois: 20 Coffee Beans, 10 Sugar, 10 Cream.
+- Rainbow Sushi: 20 Tuna, 10 Rice.
+- Texas Barbecued Brisket: 20 Beef, 10 Sugar, 10 BBQ Sauce.
+- Key Lime Pie: 10 Lime, Egg, Milk, Cream (cantidades individuales por confirmar).
+- Carolina Pulled Pork: 10 Pepper, 10 Salt, 10 Pork, 10 Cabbage.
+- Full English: 10 Bacon, 10 Sausage, 10 Egg, 10 Mushroom.
+- Mapo Tofu: 10 Tofu, 10 Rice, 10 Chili.
+- Coco Colada: 10 Pineapple, 10 Coconut, 10 Cherry.
+- Kiwi Twist: 10 Kiwi, 10 Sugar, 10 Lime, 10 Mint.
+- Pink Lemonade: 10 Strawberry, 10 Lemon, 10 Lime.
+- Frappe Mocha: 10 Coffee Beans, 10 Ice, 10 Chocolate, 10 Cream.
+
+Estos datos son una cola de cotejo, no un catálogo de requisitos validado. Deben guardarse con fuente, versión, nivel, unidad y estado. No asumir que todos los niveles intermedios requieren diez unidades.
+
+### 4.2 Estaciones especiales
+
+Hallazgos conversacionales que requieren expediente individual:
+
+- **Sushi Bar:** desbloqueo reportado al dominar Salmon Sashimi; ocho platos; ingreso reportado de 400 monedas cada 4 horas.
+- **Gourmet BBQ Grill:** asociado al dominio de Ultimate Potato Salad; varias cadenas de recetas y recompensas.
+- **Pizzeria:** cadenas de Pizza Vegetariana, Fritto Misto y Tartufo; Pizza Prosciutto e Funghi limitada en 2011.
+- **Coffee Bar:** introducido en septiembre de 2010; desbloqueos asociados a recetas y máquinas de café; bonificaciones de velocidad y propinas.
+- **Lounge Bar:** asociado a Coco Colada; recetas que desbloquean asientos, dispensadores y bonificaciones.
+- **Smoothie Station:** estación gratuita reportada con diez recetas y recompensas por dominio.
+- **Candy Shop:** anuncio oficial reportado en octubre de 2011; ingresos periódicos y recompensas de recetas.
+- **Karaoke Bar:** diez recetas reportadas y período limitado de aprendizaje.
+- **Bowling Alley:** anuncio oficial reportado en agosto de 2010; desbloqueo tras dominar P.F.C. Family Bucket e ingreso periódico reportado.
+
+No asumir que todas las estaciones tenían el mismo método de adquisición ni que todas las recompensas estuvieron disponibles durante todo el período 2009–2012.
+
+### 4.3 Objetos e ingresos pasivos
+
+Se conservaron como referencias de investigación:
+
+- Fuentes oficiales reportadas: Retro Arcade Machine (30 monedas cada 15 minutos), Crazy Planets Pinball (80 cada hora), Arcadion (1.000 cada 4 horas), Run Out Arcade (1.800 cada 4 horas), Trick or Treat Monster House (1.000 cada 4 horas) y Dr Pepper Vending Machine (300 cada 4 horas).
+- Mediciones comunitarias reportadas: Slot Machine (400/4 h), Lucky 7 Slot Machine (600/4 h), Wishing Well (500/4 h), Oyster Farm (400/4 h), Pet Society Claw Machine (600/4 h), Toy Egg Machine (700/4 h), Dance Arcade (850/4 h), Neon Sushi Bar (1.500/4 h), Piñata (300/1 h) y otros.
+
+Las cifras comunitarias no deben promoverse a confirmadas sin corroboración. Los objetos con ingresos periódicos deben distinguirse de las máquinas que entregan monedas por uso y se rompen tras cierto número de usos; podrían representar modos, objetos o versiones diferentes.
+
+### 4.4 Jardines y economía social
+
+Datos reportados para cotejo:
+
+- Primera parcela en nivel 6; hasta nueve parcelas, con desbloqueos reportados en niveles 6, 13, 18, 22, 24, 26, 28, 30 y 32.
+- Costo reportado de 2.000 monedas por semilla.
+- Crecimiento reportado de 48 horas efectivamente regadas.
+- Diferencia entre fuentes sobre duración agregada por riego: 3 horas frente a 9 horas.
+- Se reportan cosechas de un ingrediente y pausas del crecimiento cuando la parcela queda seca.
+- Otras fuentes de ingredientes reportadas: ingreso diario consecutivo, quiz, visitas iniciales a vecinos, mercado diario, intercambios y Gourmet King.
+- Visitas, recolección de basura, riego de jardines vecinos y clics en árboles aparecen como fuentes de monedas.
+
+Las cantidades, límites diarios, horarios de reinicio y tablas de desbloqueo requieren fuente individual y versionado.
+
+### 4.5 Empleados y energía
+
+Datos reportados para cotejo:
+
+- Máximo de nueve empleados y desbloqueos progresivos por nivel.
+- Roles principales: Chef, Waiter y Janitor.
+- Energía inicial reportada: cuatro horas.
+- Estados de energía y umbrales descritos por Gamezebo.
+- Alimentos estándar reportados: Water 25%, Apple 50%, Banana 75%, Sandwich 100%; los tiempos y precios deben verificarse por versión.
+- Descanso: discrepancia 3x frente a aproximadamente 5x.
+- Camas especiales: aceleración reportada de hasta 25%, fórmula de aplicación pendiente.
+- Regalos sociales de energía: límite reportado de veinte amigos por día.
+
+### 4.6 Clientes, servicio y economía
+
+Datos reportados para cotejo:
+
+- Ciclo de cliente: llegada, asiento, pedido, preparación, entrega, consumo, retiro de plato y salida.
+- Recompensa reportada: dos monedas por plato completado y plato retirado, independientemente del nivel del plato.
+- Popularidad: discrepancia entre +/−0,01 y +/−0,1 por cliente satisfecho/insatisfecho.
+- GP por nivel de plato: tabla de Wiki y escala Gamezebo no coinciden.
+- GP por mejora de receta: tabla de Wiki y Gamezebo difieren por un factor aparente de diez en varios niveles; requiere comprobar unidades, versión y transcripción.
+- Ingresos offline: existencia reportada, fórmula y límites desconocidos.
+
+## 5. Fuentes y trazabilidad
+
+En las conversaciones anteriores se utilizaron identificadores de resultados de búsqueda y páginas abiertas, por ejemplo referencias internas con prefijos `turn...`. Esos identificadores no son URLs permanentes ni pueden funcionar como citas dentro de este repositorio.
+
+Antes de cerrar cada bloque se debe recuperar la URL canónica, título, autor/editor, fecha de publicación o captura, fecha de consulta y tipo de fuente:
+
+- Primaria: anuncio o publicación oficial de Playfish/EA.
+- Preservación: archivo o copia con procedencia identificable.
+- Secundaria: guía contemporánea, prensa o documentación de terceros.
+- Comunitaria: Wiki, foro, blog o medición de jugadores.
+- Experimental: prueba directa de cliente/build, con versión y procedimiento.
+- Inferida: deducción que debe mantenerse separada de los hechos observados.
+
+No atribuir una cifra a una build concreta sin evidencia.
+
+## 6. Orden recomendado de consolidación
+
+1. Empleados, energía, descanso y camas.
+2. Clientes, ciclo de servicio y popularidad.
+3. Economía, monedas, GP e ingresos offline.
+4. Jardines, cultivos y economía social.
+5. Estaciones especiales y cadenas de desbloqueo.
+6. Objetos funcionales e ingresos pasivos.
+7. Requisitos de mejora de recetas y reconciliación de niveles.
+
+## 7. Regla de cierre
+
+Un bloque solo puede marcarse como **completo** cuando:
+
+- Existe informe Markdown con metodología, fuentes y discrepancias.
+- Existen CSV cuando hay datos tabulares.
+- Las filas tienen claves estables y estados de verificación.
+- Los archivos pasan controles de formato, duplicados y campos obligatorios.
+- El commit de GitHub fue creado y el árbol de `main` confirma los archivos y sus tamaños/SHA.
+
+Hasta entonces, el estado debe permanecer como pendiente o parcial.

@@ -1,7 +1,7 @@
 # Eventos, promociones y contenido temporal
 
 **Fecha:** 2026-11-03  
-**Estado:** parcial. 22 registros iniciales, respaldados principalmente por anuncios oficiales de Playfish. No es un calendario exhaustivo de 2009–2012.
+**Estado:** parcial. 23 registros iniciales, respaldados principalmente por anuncios oficiales de Playfish. No es un calendario exhaustivo de 2009–2012.
 
 Datos estructurados: `database/events/events_promotions_historical.csv`.
 

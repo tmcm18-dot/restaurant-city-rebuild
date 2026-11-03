@@ -46,3 +46,6 @@ La promoción de objetos se validó en el mismo workflow limpio [41727510306](ht
 
 
 La promoción de eventos quedó validada en [workflow 41728149586](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728149586): `PHASE5_EVENT_CATALOG_PASS events=141 versions=141 evidence_links=141 reconciliation=passed`. El mismo run mantuvo los resultados de recetas, objetos y staging de 29 archivos.
+
+
+La promoción de progresión se validó en [workflow 41729135247](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729135247): `PHASE5_AWARDS_CHALLENGES_PASS achievements=33 missions=12 objectives=12 evidence_links=57 reconciliation=passed`. El workflow completo mantuvo 29 CSV, 1.658 filas/evidencias y las promociones de recetas, objetos y eventos.

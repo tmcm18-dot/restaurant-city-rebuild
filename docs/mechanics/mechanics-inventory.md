@@ -7,8 +7,8 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Economía | monedas, ingresos, gastos, precios y recompensas | Provisional |
 | Gourmet Points | obtención, progresión y desbloqueos | Provisional |
 | Approval Rating | cálculo, variaciones y efectos | Provisional |
-| Empleados | chef, waiter, janitor, bartender; contratación y asignación | Provisional |
-| Energía/turnos | disponibilidad, pausas y recuperación | Provisional |
+| Empleados | chef, waiter, janitor, bartender; contratación y asignación | Parcial: contratación, roles principales y cambio de energía 2010 documentados; bartender y parámetros por build pendientes |
+| Energía/turnos | disponibilidad, pausas y recuperación | Parcial: sistema antiguo y eliminación oficial del descanso el 2010-05-31 documentados; tasa 3x/5x y turnos posteriores pendientes |
 | Menú | selección de platos y capacidad de servicio | Provisional |
 | Cocina | tiempos, colas, preparación y calidad | Provisional |
 | Recetas | ingredientes, niveles de mejora y desbloqueos | Provisional |

@@ -63,12 +63,13 @@ La regla oficial confirma el vínculo entre objetos de vestuario y apariencia de
 
 ## 6. Fotografías y presencia social
 
-Gamezebo documenta dos acciones diferentes:
-- Cámara junto al editor de avatar: captura del personaje para el álbum de Facebook.
-- Cámara de la pantalla principal: captura de pantalla completa del restaurante y publicación en el álbum de Facebook.
+Gamezebo documenta tres acciones diferentes: cámara junto al editor de avatar, cámara del restaurante y cámara desde la escena exterior/calle. La guía también distingue captura de habitación completa y captura del viewport/zoom actual, caption, destino en Facebook Profile y álbum Restaurant City Images, y administración posterior (editar, borrar y reordenar).
 
-El 30-03-2010 Playfish anunció que las fotos compartidas en el álbum serían mayores que 720×720 píxeles; el post no da la nueva resolución.
-Fuentes: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/ ; https://officialrestaurantcity.wordpress.com/2010/03/30/do-you-need-an-eggsplanation/
+Playfish anunció el lanzamiento de la función fotográfica el 29-06-2009 y explicó que servía para mostrar el diseño del restaurante a los amigos. El 30-03-2010 anunció que las fotos compartidas en el álbum serían mayores que 720×720 píxeles; el post no da la nueva resolución.
+
+La investigación específica y los IDs PH-001–PH-013 están en [photo-capture-social-album-audit-2026-11-03.md](photo-capture-social-album-audit-2026-11-03.md) y [photo_capture_historical.csv](../../database/media/photo_capture_historical.csv). La casilla visual “Add caption link” queda sin semántica asignada. Gourmet Edition iOS permanece desconocido para este flujo.
+
+Fuentes: https://officialrestaurantcity.wordpress.com/2009/06/29/say-cheese-in-restaurant-city/ ; https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/ ; https://officialrestaurantcity.wordpress.com/2010/03/30/do-you-need-an-eggsplanation/
 
 Estas funciones conectan identidad visual y difusión social. No prueban que existiera un perfil interno con biografía, estadísticas públicas o página de personaje separada.
 

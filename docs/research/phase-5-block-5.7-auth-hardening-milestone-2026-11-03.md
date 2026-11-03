@@ -71,3 +71,12 @@ La tabla `rc2.web_api_rate_limits` se crea de forma idempotente mediante la migr
 - Se añadieron dos instancias HTTP en una prueba de integración contra la misma base PostgreSQL. Cincuenta comandos concurrentes con claves únicas se distribuyen entre ambas instancias; la prueba verifica 50 respuestas aceptadas, stock final 50, versión 50 y 50 recibos/eventos persistidos.
 - [Workflow API/PostgreSQL 41734414004](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734414004): **success**, siete pruebas de integración aprobadas, cero fallos, más backup/restore lógico aprobado.
 - Esto demuestra serialización y persistencia entre dos procesos de API en CI; no demuestra alta disponibilidad real, balanceador, failover PostgreSQL ni objetivos RPO/RTO.
+
+
+## Sexto hito 5.7 — snapshots durables
+
+Se añadió `rc2.reconstruction_snapshots` con hash SHA-256 del estado canónico. Cada sesión crea un snapshot inicial en versión 0; cada 50 comandos aceptados se guarda un checkpoint periódico en la misma transacción que actualiza el estado y el evento. La prueba multiinstancia de 50 comandos valida dos checkpoints (0 y 50), el payload del snapshot final y su hash de 64 caracteres.
+
+[Workflow API/PostgreSQL 41735290144](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41735290144): **success**, siete pruebas de integración y backup/restore lógico aprobados. El esquema completo también pasó [workflow 41735234553](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41735234553).
+
+Los snapshots mejoran recuperación y auditoría dentro de la base, pero no sustituyen backups externos ni PITR. No se declara RPO/RTO ni HA.

@@ -87,3 +87,12 @@ La Etapa 5 continúa ABIERTA. No se declara paridad histórica ni readiness de p
 - **5.7 — pendiente:** rate limiting/anti-abuso, despliegue HTTPS, gestión de cuentas, backups/restore, HA, carga y observabilidad.
 
 La Etapa 5 sigue ABIERTA. La autenticación remota mínima 5.1 está cerrada; eso no implica que la escena principal esté conectada al servidor ni que el sistema esté listo para producción.
+
+
+## Avance de seguridad/resiliencia 5.7 — 2026-11-03
+
+- **Login anti-abuso:** rate limiting persistente PostgreSQL, buckets hash por username/IP, 8 fallos por usuario y 30 por IP en 15 minutos, HTTP 429 + Retry-After. Pruebas de integración aprobadas en [run 41726317714](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41726317714).
+- **Backup lógico y restore:** `pg_dump` custom + `pg_restore` en una base limpia; conteos de dominio y constraints comparados. [Run 41726428468](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41726428468) success.
+- Ver [hitos 5.7](../research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).
+
+5.7 sigue abierto: falta rate limiting de endpoints de juego, retención/limpieza de buckets, IP confiable detrás de proxy, gestión/recuperación de cuentas, TLS y despliegue real, backup remoto cifrado/PITR, pruebas RPO/RTO, HA, carga, observabilidad y alertas.

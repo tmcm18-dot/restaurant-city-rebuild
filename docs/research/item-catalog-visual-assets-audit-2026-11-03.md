@@ -8,7 +8,7 @@ Archivo: `database/items/item_catalog_historical.csv`.
 
 ## Resultado de esta pasada
 
-- **146 filas de objetos**, 11 columnas.
+- **175 filas de objetos**, 11 columnas.
 - **0 filas mal formadas, 0 IDs vacíos, 0 IDs duplicados** en la validación local del contenido recuperado.
 - Fuentes primarias: publicaciones del blog oficial Playfish/Restaurant City, URL por registro.
 - Se distinguen objetos decorativos, funcionales, estaciones, coleccionables, regalos, recompensas de receta y objetos funcionales de ingreso temporizado.
@@ -89,3 +89,14 @@ Se amplió el CSV hasta 146 registros con evidencia oficial adicional:
 - RC Noir, Haunted House, Spicy Quest y Luxury Mall 2011: Escalator (+20% velocidad de camareros), Vault Door, Safe Cracking Arcade, Detective Tommy (blanco y negro), Victorian Wall Clock (activa objetos click-to-animate), Tragic Rendezvous Gazebo, Haunted Gramophone, Weapon Merchant, Golden Cutlery Display y Kiddy Copter Arcade. Cuando la fuente no declara el efecto exacto, el registro permanece parcial.
 
 Las publicaciones originales indican que algunos nombres y elementos podían cambiar antes de que el build se publicara. Los casos con esta advertencia se mantienen como nombres de publicación, no como certeza del nombre final en cliente.
+
+
+## Tercera pasada: objetos de 2009–2011 y correcciones de clasificación
+
+Se añadieron ocho objetos con funciones explícitas o parcialmente descritas: Crazy Planets Pinball (1 coin por uso), Deep Sea Arcade (1 coin por uso y minijuego), Mirror of Gluttony (1.500 coins/4h; se rompe cada 15 usos), Magic Broom (+1 janitor, solo basura, disponibilidad 48h), Magic Staircase (+1 popularidad máxima), Hamster Wheel Arcade (ingreso por uso sin tasa recuperada), Wurst and Sauerkraut Stall (850 coins/4h) y Frau Drink Dispenser (+5% velocidad de servicio de bebidas).
+
+Se agregaron registros de Tuscany y Arabian Nights: Italian Brass Stove (+15%), Pot-Washer (limpia platos 10% más rápido), Fruit Press Dispenser (+12%), Meat/Fish Smoker (función exacta no cuantificada), Dazzling Oasis (+1 popularidad), Arabic Stove (+1%), Well Dispenser (+1%), animales/performers y decoraciones de tema. Se mantuvo como provisional el nombre Italian Chrome Stove porque procede de un comentario de usuario en el post, no del texto oficial del artículo.
+
+**Corrección de clasificación:** el post oficial de Arabian Nights declara expresamente que Sands of Time y Clothes Line no son objetos funcionales. Se corrigió Sands of Time de functional a decoration y se mantuvo Clothes Line como decoration. El texto promocional sobre medir la velocidad del personal no se convirtió en una mecánica demostrada. Elephant y Camel se clasificaron como atracciones animales porque el post menciona ofrecer paseos a los clientes, sin atribuirles un efecto numérico.
+
+Se consolidó Oyster Farm en un único registro: 400 coins cada 4 horas, fecha de lanzamiento 31 de mayo de 2010 y retiro de tienda el 13 de junio de 2010.

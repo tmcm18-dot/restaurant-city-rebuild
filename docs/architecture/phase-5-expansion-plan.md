@@ -68,3 +68,13 @@ El incremento 5.2-A (planificador determinista de rutas) quedó verificado: work
 - **5.3 — cerrado el 2026-11-03 en alcance MVP** (verificación core + API/PostgreSQL). Siguiente: integrar tareas de empleados con estaciones/pedidos y avanzar a 5.4 (paciencia, grupos, colas y preferencias).
 
 - **5.4 — cerrado en alcance MVP:** capacidad de cola, paciencia por ticks, grupos con reserva multi-asiento y evaluación de preferencias. Core: [workflow 41709851568](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41709851568), 44 pruebas. API/PostgreSQL: [workflow 41709851276](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41709851276). Ver [cierre 5.4](../research/phase-5-block-5.4-closeout-2026-11-03.md). Afinidades sociales y preferencias individuales de miembros siguen fuera de alcance.
+
+
+## Avance adicional — 2026-11-03
+
+- **5.1 — CERRADO en alcance de cliente remoto mínimo:** cliente browser same-origin con login, sesión HttpOnly, CSRF, creación/lectura de sesión PostgreSQL y envío de comandos idempotentes. Workflow core [41724790290](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41724790290), 46 pruebas aprobadas; workflow API/PostgreSQL [41724790367](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41724790367), success. Ver [cierre 5.1](../research/phase-5-block-5.1-closeout-2026-11-03.md). La escena isométrica Canvas existente aún funciona en modo local; la página remota es un cliente mínimo separado, no una integración completa de la escena.
+- **5.5 — investigación e inventario ampliados, todavía PARCIAL:** existen catálogos CSV de objetos (219 registros), avatar/identidad (22), comunicación/buzón (23), clientes/servicio/popularidad (30), economía/offline (52), empleados/energía (34), quiz/Gourmet King (20), jardines/ingredientes (41), progresión/logros (45), social/multijugador (27), construcción/colocación (29), dimensiones interiores (26), expansiones exteriores (14), eventos/promociones (141) y estaciones especializadas (9). Cada expediente conserva fuentes y estado de evidencia; varios sistemas permanecen explícitamente parciales. Aún falta una importación automatizada/reconciliada de todo este inventario a las entidades canónicas de PostgreSQL y cerrar discrepancias/cobertura.
+- **5.6 — renderer:** pendiente de prototipo comparativo ejecutable y decisión validada.
+- **5.7 — producción y resiliencia:** pendiente rate limiting/anti-abuso, administración de cuentas, despliegue HTTPS, backup/restore, carga/concurrencia, HA y observabilidad.
+
+La Etapa 5 continúa ABIERTA. No se declara paridad histórica ni readiness de producción.

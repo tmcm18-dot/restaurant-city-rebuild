@@ -111,3 +111,8 @@ El workflow [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/
 ### 5.5 — promoción canónica de eventos
 
 El workflow [41728149586](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728149586) ejecutó `scripts/phase5_promote_events.py` y validó 141 `rc2.events`, 141 `rc2.event_versions`, 141 vínculos de evidencia y reconciliación `passed`. Las fechas se mantienen como ventanas textuales cuando falta precisión; no se fabrican timestamps ni una versión del juego. El catálogo restante sigue en staging.
+
+
+### 5.1 — escena isométrica Beta 0 conectada
+
+La página `reconstruction/client/beta.html` usa PixiJS y `api-client.mjs` para iniciar sesión, crear/recuperar una sesión, editar el restaurante y ejecutar el ciclo básico de cliente/pedido/cocina/cobro contra el servidor. Se añadieron contratación de cocinero y configuración de salida. Build Beta [41728604884](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604884) y build/core [41728604926](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604926) pasaron; el ciclo API de cocinero persistido y reinicio pasó en [41727849440](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849440). Falta QA manual en navegador/dispositivos, integración de assets y validación UX.

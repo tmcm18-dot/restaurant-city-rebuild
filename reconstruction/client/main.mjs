@@ -4,10 +4,13 @@ import {
 } from "../core/src/engine.mjs";
 import {tileToScreen,screenToTile,sortByIsometricDepth} from "../core/src/isometric.mjs";
 
+const profileResponse=await fetch("../content/profiles/development-v1.json");
+if(!profileResponse.ok) throw new Error("No se pudo cargar el perfil de desarrollo");
+const profile=await profileResponse.json();
 const canvas=document.querySelector("#scene"),ctx=canvas.getContext("2d");
-const width=12,height=12,tile={tileWidth:54,tileHeight:28},origin={x:canvas.width/2,y:100};
-const recipe={key:"prototype-dish",price:5,prepTicks:2,ingredients:[{key:"tomato",quantity:1}]};
-let state=createRestaurant({width,height,capacity:8}),selected={x:5,y:5},rotation=0,serial=0;
+const width=profile.restaurant.width,height=profile.restaurant.height,tile={tileWidth:54,tileHeight:28},origin={x:canvas.width/2,y:100};
+const recipe=profile.recipes[0];
+let state=createRestaurant(profile.restaurant),selected={x:5,y:5},rotation=0,serial=0;
 let currentCustomerId=null,currentOrderId=null;
 const $=id=>document.getElementById(id);
 function say(message){$("message").textContent=message;}
@@ -43,7 +46,7 @@ $("add-table").addEventListener("click",()=>{
 });
 $("rotate").addEventListener("click",()=>{rotation=(rotation+90)%360;say("Rotación siguiente: "+rotation+"°.");});
 $("stock").addEventListener("click",()=>{
- if(apply(addIngredientStock(state,"stock-"+(++serial),"tomato",10)))say("Stock de prueba: 10 unidades de tomate. Valor provisional.");
+ if(apply(addIngredientStock(state,"stock-"+(++serial),"tomato",profile.stockFixtures.tomato)))say("Stock de prueba: 10 unidades de tomate. Valor provisional.");
 });
 $("open").addEventListener("click",()=>{
  if(apply(openRestaurant(state,"open-"+(++serial))))say("Restaurante abierto.");
@@ -76,6 +79,6 @@ $("collect").addEventListener("click",()=>{
  if(apply(settleCustomer(state,"settle-"+(++serial),currentCustomerId,80))){say("Cuenta cobrada. Saldo: "+state.wallet+" "+state.config.currency+".");currentCustomerId=null;currentOrderId=null;}
 });
 $("reset").addEventListener("click",()=>{
- state=createRestaurant({width,height,capacity:8});selected={x:5,y:5};rotation=0;serial=0;currentCustomerId=null;currentOrderId=null;say("Escena reiniciada.");render();
+ state=createRestaurant(profile.restaurant);selected={x:5,y:5};rotation=0;serial=0;currentCustomerId=null;currentOrderId=null;say("Escena reiniciada.");render();
 });
 render();

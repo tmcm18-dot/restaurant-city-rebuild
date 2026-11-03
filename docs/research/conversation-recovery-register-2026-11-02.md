@@ -477,3 +477,14 @@ Discrepancias principales:
 - Stacking: se confirma para el lote nuevo de enero de 2010, pero no se recuperan alturas, pares compatibles ni reglas de colisión.
 
 Estado: **parcial**. Se cerró la pasada de fuentes públicas recuperables sobre construcción y distribución, pero no la especificación completa del editor original. Pendientes: build ejecutable posterior, coordenadas/pivotes/huellas de objetos, geometría de paredes y puertas, colisiones, rotación universal, límites de stacking y confirmación de las tablas de expansión por versión.
+
+
+## 32. Investigación de estaciones especiales y cadenas de desbloqueo (2026-11-03)
+
+Se creó `database/stations/special_stations_unlocks_historical.csv` para nueve estaciones: Sushi Bar, Gourmet BBQ Grill, Pizzeria, Coffee Bar, Lounge Bar, Smoothie Station, Candy Shop, Karaoke Bar y Bowling Alley. La auditoría `special-stations-unlock-chains-audit-2026-11-03.md` distingue requisitos de adquisición, rol operativo, capacidad, progresión, recompensas y ventanas temporales.
+
+Fuentes oficiales Playfish confirman desbloqueos por receta para Sushi Bar, Lounge Bar, Coffee Bar, Bowling Alley y Pizzeria; el Smoothie Station se obtiene gratis hablando con Joe; Candy Shop se anunció gratis para todos. Karaoke Bar y Gourmet BBQ Grill tienen partes documentadas, pero sus triggers iniciales no se recuperaron en fuente primaria. Las cadenas completas de varias estaciones proceden de Wiki comunitaria y no se elevan a hechos oficiales.
+
+Se conservó el archivo existente `database/recipes/smoothie_station.csv` sin duplicar sus diez recetas. Se añadió una especificación moderna de datos/validación en `phase-2-special-stations-progression.md`.
+
+Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por FAQs de foros no recuperados, triggers de Karaoke/BBQ sin confirmar, capturas faltantes y cadenas secundarias sin corroboración de build.

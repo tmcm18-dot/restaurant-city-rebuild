@@ -261,3 +261,28 @@ El CSV pasó de 109 a **111 registros** (+2 IDs). También se amplió el rango d
 
 ### Estado
 111 registros. Cobertura mensual todavía parcial; faltan entradas de meses y publicaciones no preservadas o solo accesibles por foros/newsletters.
+
+
+## 21. Novena ampliación: archivos de julio-noviembre 2009, diciembre 2010 y septiembre-noviembre 2011 (2026-11-03)
+
+El CSV pasó de 111 a **122 registros** (+11 IDs únicos). Además se amplió la fila Halloween 2009 para incluir la segunda actualización oficial del 28 de octubre.
+
+### Hallazgos nuevos
+- **Julio 2009:** Ingredients Feed, nueva función social para avisar a amigos qué ingredientes se desean intercambiar; lanzamiento del menú de bebidas tras votación de jugadores.
+- **Noviembre 2009:** Autumn/Thanksgiving con Roast Turkey y Pilgrim's Harvest, ambas recetas limitadas hasta el 1 de diciembre a medianoche.
+- **Halloween 2009:** el 28 de octubre Playfish anunció una segunda tanda de objetos de Halloween; se añadió esa fecha al registro existente, sin duplicar la campaña.
+- **Diciembre 2010:** Victorian Christmas (22 dic.) y Celebrity New Years (29 dic.) son dos temas semanales distintos, separados de Toyshop y Winter Wonderland.
+- **Septiembre 2011:** Tutti Frutti Week; el post también anuncia Lemon como ingrediente cultivable permanente y una Maggie figurine que aumenta popularidad.
+- **Noviembre 2011:** Restaurant of the Year competition con cierre 20 nov. 18:00 GMT; Patisserie Week; Cozy Family Feast y Hearty Lamb Stew Sunday Special de 24h; Igloo Land.
+- Se mantuvo Hearty Lamb Stew como fila Sunday Special separada, sin inventar la fecha del domingo.
+
+### Fuentes oficiales
+- Julio 2009: https://officialrestaurantcity.wordpress.com/2009/07/
+- Noviembre 2009: https://officialrestaurantcity.wordpress.com/2009/11/
+- Octubre 2009 Halloween update: https://officialrestaurantcity.wordpress.com/2009/10/
+- Diciembre 2010: https://officialrestaurantcity.wordpress.com/2010/12/
+- Septiembre 2011: https://officialrestaurantcity.wordpress.com/2011/09/
+- Noviembre 2011: https://officialrestaurantcity.wordpress.com/2011/11/
+
+### Estado
+122 registros. El archivo oficial de 2009 comienza en junio y se inspeccionaron junio-agosto para distinguir lanzamientos permanentes de promociones temporales. La cobertura general del bloque sigue parcial porque todavía hay posts mensuales, tags, imágenes y fuentes de comunidad por revisar.

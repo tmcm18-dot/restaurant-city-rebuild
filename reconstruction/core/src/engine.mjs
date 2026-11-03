@@ -273,8 +273,84 @@ function advanceEmployeeMovement(state) {
     }
     employee.position=route[0]; employee.route=route.slice(1);
     if (employee.position.x===employee.destination.x && employee.position.y===employee.destination.y) {
-      employee.status="idle"; employee.destination=null; employee.route=[];
+      employee.status=employee.assignedTaskId ? "working" : "idle";
+      employee.destination=null; employee.route=[];
       employee.movementState="arrived"; employee.movementFailure=null;
+    }
+  }
+}
+
+
+export function queueEmployeeTask(state, id, task = {}) {
+  return command(state, id, (n) => {
+    if (!["waiter","cook","cleaner"].includes(task.requiredRole)) return "task_role_invalid";
+    const x=integer(task.destination?.x,"task.destination.x"), y=integer(task.destination?.y,"task.destination.y");
+    if (x>=n.config.width || y>=n.config.height) return "task_destination_outside_bounds";
+    if (n.furniture.some((item)=>item.cells.includes(x+","+y))) return "task_destination_blocked_by_furniture";
+    const durationTicks=integer(task.durationTicks ?? 1,"task.durationTicks",1);
+    const priority=integer(task.priority ?? 0,"task.priority",0);
+    n.employeeTasks ??= [];
+    n.nextIds.employeeTask ??= n.employeeTasks.length+1;
+    n.employeeTasks.push({id:n.nextIds.employeeTask++,type:String(task.type ?? "service"),
+      requiredRole:task.requiredRole,destination:{x,y},durationTicks,remainingTicks:durationTicks,
+      priority,status:"queued",assignedEmployeeId:null,createdAtTick:n.tick,startedAtTick:null,completedAtTick:null});
+    return true;
+  });
+}
+export function dispatchEmployeeTasks(state, id) {
+  return command(state, id, (n) => {
+    n.employeeTasks ??= [];
+    n.employees ??= [];
+    const tasks=n.employeeTasks.filter((task)=>task.status==="queued")
+      .sort((a,b)=>b.priority-a.priority || a.id-b.id);
+    const employees=n.employees.filter((employee)=>employee.status==="idle" && !employee.assignedTaskId)
+      .sort((a,b)=>a.id-b.id);
+    const reserved=new Set(n.employeeTasks.filter((task)=>["assigned","in_progress"].includes(task.status))
+      .map((task)=>task.destination.x+","+task.destination.y));
+    for (const task of tasks) {
+      const employee=employees.find((candidate)=>candidate.role===task.requiredRole);
+      if (!employee) continue;
+      const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{
+        const [x,y]=cell.split(",").map(Number); return {x,y};
+      }));
+      for (const customer of n.customers) if (customer.position &&
+        !["departed","rejected"].includes(customer.status)) blocked.push(customer.position);
+      for (const other of n.employees) if (other.id!==employee.id && other.position &&
+        other.status!=="departed") blocked.push(other.position);
+      for (const key of reserved) { const [x,y]=key.split(",").map(Number); blocked.push({x,y}); }
+      const path=findPath({width:n.config.width,height:n.config.height,start:employee.position,
+        goal:task.destination,blocked});
+      if (!path) continue;
+      employee.assignedTaskId=task.id;
+      employee.destination={...task.destination};
+      employee.route=path.slice(1);
+      employee.status=path.length===1 ? "working" : "walking";
+      employee.movementState=path.length===1 ? "arrived" : "walking";
+      task.status=path.length===1 ? "in_progress" : "assigned";
+      if (path.length===1) task.startedAtTick=n.tick;
+      task.assignedEmployeeId=employee.id;
+      reserved.add(task.destination.x+","+task.destination.y);
+      employees.splice(employees.indexOf(employee),1);
+    }
+    return true;
+  });
+}
+function advanceEmployeeTasks(state) {
+  for (const task of state.employeeTasks ?? []) {
+    if (task.status==="assigned") {
+      const employee=(state.employees ?? []).find((item)=>item.id===task.assignedEmployeeId);
+      if (employee?.status==="working") { task.status="in_progress"; task.startedAtTick=state.tick; }
+    }
+    if (task.status!=="in_progress") continue;
+    task.remainingTicks=Math.max(0,task.remainingTicks-1);
+    if (task.remainingTicks===0) {
+      task.status="completed"; task.completedAtTick=state.tick;
+      const employee=(state.employees ?? []).find((item)=>item.id===task.assignedEmployeeId);
+      if (employee) {
+        employee.status="idle"; employee.assignedTaskId=null;
+        employee.destination=null; employee.route=[];
+        employee.movementState="task_completed";
+      }
     }
   }
 }
@@ -313,6 +389,7 @@ export function advanceSimulation(state, id, ticks=1) {
       for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
       advanceCustomerMovement(n);
       advanceEmployeeMovement(n);
+      advanceEmployeeTasks(n);
     }
     return true;
   });

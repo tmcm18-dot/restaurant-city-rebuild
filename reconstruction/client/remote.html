@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant City Rebuild — Cliente conectado</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">BFF AUTENTICADO · SESIÓN PERSISTENTE</p>
+      <h1>Restaurant City</h1>
+      <p class="sub">Panel de prueba conectado a la API. Requiere mismo origen, HTTPS y una cuenta provisionada.</p>
+    </header>
+    <section class="stage">
+      <section class="panel">
+        <h2>Cuenta</h2>
+        <form id="login-form">
+          <label>Usuario <input id="username" autocomplete="username" required></label>
+          <label>Contraseña <input id="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Iniciar sesión</button>
+        </form>
+        <p id="account-status" role="status">No autenticado</p>
+        <button id="logout" class="quiet" disabled>Cerrar sesión</button>
+        <hr>
+        <h2>Restaurante remoto</h2>
+        <label>Nombre <input id="restaurant-name" value="Mi Restaurant City"></label>
+        <button id="create-session" disabled>Crear sesión</button>
+        <label>ID de sesión <input id="session-id" inputmode="numeric" placeholder="ID persistido"></label>
+        <button id="load-session" disabled>Cargar sesión</button>
+        <hr>
+        <h2>Comandos</h2>
+        <div class="toolbar">
+          <button id="open" disabled>Abrir</button>
+          <button id="stock" disabled>Agregar stock</button>
+          <button id="customer" disabled>Recibir cliente</button>
+          <button id="tick" disabled>Avanzar 1 tick</button>
+        </div>
+        <p id="message" role="status">Iniciá sesión para comenzar.</p>
+      </section>
+      <aside class="panel">
+        <h2>Estado persistido</h2>
+        <pre id="state">Sin sesión cargada.</pre>
+      </aside>
+    </section>
+    <footer>Las cookies de sesión son HttpOnly; el token CSRF permanece en memoria. No se envía un token privilegiado al navegador.</footer>
+  </main>
+  <script type="module" src="./remote.mjs"></script>
+</body>
+</html>

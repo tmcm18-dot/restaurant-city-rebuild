@@ -23,6 +23,7 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
   };
   try{
     assert.equal((await call("/health","GET",null,{"authorization":""})).status,200);
+    assert.equal((await call("/ready","GET",null,{"authorization":""})).status,200);
     assert.equal((await call("/v1/sessions","POST",{playerKey:"phase4-api-player"} ,{"authorization":""})).status,401);
     const created=await call("/v1/sessions","POST",{playerKey:"phase4-api-player",displayName:"API Test Player",restaurantName:"API Test Restaurant"});
     assert.equal(created.status,201);

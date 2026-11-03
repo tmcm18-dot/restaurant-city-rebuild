@@ -106,3 +106,8 @@ El workflow [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/
 ### 5.3-C — cocineros y puntos de trabajo de estación
 
 **CERRADO y validado.** Estaciones con `workAccess` reservan capacidad; órdenes esperan cocinero, A* dirige al empleado al acceso, la preparación comienza al llegar y el empleado/estación se liberan al terminar. Core [run 41727849700](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849700): 49/49 pruebas. API/PostgreSQL [run 41727849440](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849440): success, incluye recuperación tras reinicio. Ver [cierre 5.3-C](../research/phase-5-block-5.3C-closeout-2026-11-03.md). Las reglas de acceso y velocidad siguen siendo provisionales.
+
+
+### 5.5 — promoción canónica de eventos
+
+El workflow [41728149586](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728149586) ejecutó `scripts/phase5_promote_events.py` y validó 141 `rc2.events`, 141 `rc2.event_versions`, 141 vínculos de evidencia y reconciliación `passed`. Las fechas se mantienen como ventanas textuales cuando falta precisión; no se fabrican timestamps ni una versión del juego. El catálogo restante sigue en staging.

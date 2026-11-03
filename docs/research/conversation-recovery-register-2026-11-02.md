@@ -46,8 +46,8 @@ La existencia de un esquema SQL no demuestra que las reglas históricas del jueg
 | REC-04 | Ingresos pasivos de objetos | Retro Arcade, Crazy Planets Pinball, Arcadion, Run Out Arcade, Trick or Treat Monster House, Dr Pepper Vending Machine y mediciones comunitarias de tragamonedas y otros objetos. | Registrado; pendiente de clasificación por fuente/versión |
 | REC-05 | Jardines y producción | Parcelas, semillas, riego, crecimiento, cosecha, ingredientes cultivables y desbloqueos por nivel. | Registrado; pendiente de fuentes y CSV |
 | REC-06 | Economía social | Visitas a vecinos, recompensas, riego de jardines ajenos, recolección de basura, intercambios, regalos y cajas misteriosas. | Registrado; pendiente de fuentes y CSV |
-| REC-07 | Empleados y energía | Contratación, máximo reportado de empleados, roles Chef/Waiter/Janitor, estados de energía, alimentos, descanso y regalos de energía. | Registrado; pendiente de fuentes y CSV |
-| REC-08 | Descanso y camas | Gamezebo registra recuperación 3x; Wiki Worker Energy aproximadamente 5 segundos recuperados por segundo; Gamezebo menciona camas con hasta 25% de aceleración. | Discrepancia registrada; pendiente de resolver |
+| REC-07 | Empleados y energía | Contratación, máximo reportado de empleados, roles Chef/Waiter/Janitor, estados de energía, alimentos, descanso y regalos de energía. | Informe y CSV creados; pendiente ampliar regalos de energía y verificar parámetros por build |
+| REC-08 | Descanso y camas | Gamezebo registra recuperación 3x; Wiki Worker Energy aproximadamente 5 segundos recuperados por segundo; Playfish anunció la eliminación del descanso el 2010-05-31 y redefinió las camas como bonificaciones de velocidad de trabajo. | Informe y CSV creados; diferencia 3x/5x sigue abierta para el sistema anterior |
 | REC-09 | Clientes y servicio | Llegada, selección de asiento, pedido, cocina, entrega, consumo, retiro de platos, abandono, baños y arcades durante la espera. | Registrado; pendiente de fuentes y CSV |
 | REC-10 | Tiempos de servicio | Mediciones comunitarias de 2009: cocinar 16 s, comer 27 s, espera 11 s, acciones de camarero y desplazamiento. | Provisional; requiere identificar metodología y build |
 | REC-11 | Popularidad | Diferencia entre +/−0,01 y +/−0,1 por cliente; cambios mientras el jugador está conectado; límite reportado de 50 y objeto especial que podría ampliarlo. | Discrepancia registrada; pendiente de fuentes |
@@ -180,3 +180,15 @@ Un bloque solo puede marcarse como **completo** cuando:
 - El commit de GitHub fue creado y el árbol de `main` confirma los archivos y sus tamaños/SHA.
 
 Hasta entonces, el estado debe permanecer como pendiente o parcial.
+
+
+## 8. Actualización de consolidación: empleados y energía
+
+Se incorporaron y verificaron en `main`:
+
+- `database/mechanics/employees_energy_historical.csv`
+- `docs/research/employee-energy-audit-2026-11-02.md`
+
+El anuncio oficial Playfish del 2010-05-31 resuelve la aparente contradicción temporal: elimina el descanso y la alimentación, introduce aperturas de hasta 24 horas y convierte las camas en bonificaciones de velocidad de trabajo (cama roja +0,5%, cama de jengibre +1%, no acumulables). La discrepancia entre la tasa antigua 3x (Gamezebo) y aproximadamente 5x (Wiki) permanece abierta.
+
+El CSV separa el sistema anterior del cambio de 2010 y mantiene provisionales los valores de guías secundarias/comunitarias. No se ha declarado el bloque completamente cerrado: faltan capturas o prueba de cliente para resolver la tasa 3x/5x, verificar el cambio posterior de turnos y ampliar la evidencia sobre regalos de energía.

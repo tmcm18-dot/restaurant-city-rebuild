@@ -544,3 +544,13 @@ Fuentes:
 - Wiki de preservación (mención no verificada de sound_asset beta): https://restaurantcity.fandom.com/wiki/Help_us_archive_the_game%21
 
 Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por falta de cliente ejecutable tardío, archivos de audio, capturas completas y especificación exacta de guardado, volumen, calidad y diferencias por build.
+
+## 33. Investigación de cámara, fotografías y álbum social (2026-11-03)
+
+Se creó `database/media/photo_capture_historical.csv` con 13 registros y `docs/research/photo-capture-social-album-audit-2026-11-03.md`.
+
+Playfish confirma el lanzamiento de la función fotográfica el 29-06-2009: publicar imágenes del restaurante en Facebook para mostrarlas a los amigos y pedir opiniones sobre decoración/distribución. Gamezebo documenta la cámara inferior derecha, dos modos de composición (Full Room Photo y Current Screen Photo), caption, destino en Facebook Profile y álbum Restaurant City Images, gestión posterior de fotos y cámara desde avatar y calle. Sus capturas RC_67–RC_69 permiten observar el diálogo y una casilla “Add caption link” cuyo efecto sigue desconocido. Playfish confirma el 30-03-2010 que las fotos compartidas pasan a ser mayores que 720×720 píxeles, sin publicar nuevas dimensiones.
+
+El flujo de Gourmet Edition iOS no queda documentado en la reseña revisada; su estado se conserva como desconocido y no se traslada la mecánica del cliente Flash.
+
+Estado: pasada de fuentes públicas localizadas cerrada; ciclo PARCIAL por falta de cliente ejecutable, dimensiones exactas, formato/compresión, privacidad, límites, comportamiento de la casilla y evidencia equivalente para iOS.

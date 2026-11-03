@@ -1,6 +1,6 @@
 # Etapa 6 — Beta 0 jugable y validación con usuarios
 
-**Estado:** iniciada; no declarada completada.  
+**Estado:** base visual y build CI completados; beta funcional todavía no validada manualmente.  
 **Objetivo:** convertir el vertical slice de dominio en una beta interna visual, persistente y verificable.
 
 ## Definición de Beta 0
@@ -42,4 +42,21 @@ La beta usa arte geométrico original y fixtures de desarrollo. No incluye asset
 | Pendiente | Android Chrome | Pendiente | Pendiente |
 | Pendiente | API + PostgreSQL same-origin HTTPS | Pendiente | Pendiente |
 
-**Estado:** Beta 0 EN CONSTRUCCIÓN. Cliente inicial en reconstruction/client/beta.html y beta.mjs; compilar y probar en navegador antes de declarar usable la beta.
+## Implementación y verificación inicial
+
+- Cliente Beta 0: reconstruction/client/beta.html y beta.mjs.
+- Renderer: PixiJS 8; geometría isométrica original generada por código.
+- Integración: api-client.mjs, sesión autenticada same-origin, comandos idempotentes y estado del servidor.
+- Build multipágina: reconstruction/client/vite.config.mjs incluye beta.html y target esnext para inicialización asíncrona de PixiJS.
+- CI [run 41727141011](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727141011): **success**. Instalación, build de navegador y suite del core finalizaron correctamente.
+
+## Secuencia de prueba manual
+
+1. Abrir beta.html en el despliegue same-origin HTTPS e iniciar sesión con una cuenta provisionada.
+2. Crear un restaurante; seleccionar una celda libre y colocar mesa; seleccionar otra celda y colocar cocina.
+3. Agregar stock y abrir el local.
+4. Recibir un cliente y asignarle mesa. Avanzar ticks hasta que el cliente termine de caminar y quede sentado.
+5. Crear pedido, enviarlo a cocina y avanzar ticks hasta que quede listo.
+6. Servir y cobrar. Recargar la página, iniciar sesión y recuperar el ID de sesión para comprobar persistencia.
+
+**Pendiente:** prueba manual real del flujo anterior, validación visual en escritorio y Android, y confirmación de despliegue con API/PostgreSQL same-origin HTTPS. Por eso Beta 0 sigue EN CONSTRUCCIÓN y no se declara todavía utilizable.

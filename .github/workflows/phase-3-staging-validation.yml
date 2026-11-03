@@ -8,6 +8,7 @@ on:
       - "database/staging/**"
       - "scripts/phase3_stage_csv.py"
       - "scripts/phase3_promote_recipe_seeds.py"
+      - "scripts/phase5_promote_item_catalog.py"
       - ".github/workflows/phase-3-staging-validation.yml"
   workflow_dispatch:
 
@@ -47,6 +48,8 @@ jobs:
         run: python scripts/phase3_promote_staged_evidence.py
       - name: Promote seed recipe catalog into rc2
         run: python scripts/phase3_promote_recipe_seeds.py
+      - name: Promote historical item catalogue into rc2
+        run: python scripts/phase5_promote_item_catalog.py
       - name: Assert batch, file, row and canonical counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -83,6 +86,25 @@ jobs:
                 JOIN rc2.game_versions gv ON gv.id = rv.game_version_id
                 WHERE gv.version_code = 'unknown-historical-build') <> 222 THEN
               RAISE EXCEPTION 'canonical recipe ingredient count is not 222';
+            END IF;
+            IF (SELECT count(*) FROM rc2.items) <> 219 THEN
+              RAISE EXCEPTION 'canonical item count is not 219';
+            END IF;
+            IF (SELECT count(*) FROM rc2.item_versions iv
+                JOIN rc2.game_versions gv ON gv.id = iv.game_version_id
+                WHERE gv.version_code = 'unknown-historical-build') <> 219 THEN
+              RAISE EXCEPTION 'canonical item version count is not 219';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links el
+                JOIN rc2.item_versions iv ON el.entity_type='item_version' AND el.entity_id=iv.id
+                JOIN rc2.game_versions gv ON gv.id=iv.game_version_id
+                WHERE gv.version_code='unknown-historical-build' AND el.relation='supports') <> 219 THEN
+              RAISE EXCEPTION 'canonical item evidence link count is not 219';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-item-catalog:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'item catalogue reconciliation did not pass';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_records) <> 1658 THEN
               RAISE EXCEPTION 'evidence record count is not 1658';

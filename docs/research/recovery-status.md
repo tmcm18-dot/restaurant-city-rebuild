@@ -55,3 +55,6 @@ Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversati
 - **Cámara, fotografías y álbum social:** auditoría [photo-capture-social-album-audit-2026-11-03.md](photo-capture-social-album-audit-2026-11-03.md), datos [photo_capture_historical.csv](../../database/media/photo_capture_historical.csv). Estado parcial: lanzamiento y actualización de tamaño confirmados por Playfish; operación detallada corroborada por Gamezebo; Gourmet Edition iOS desconocido.
 
 **Advertencia:** que un hallazgo figure en ese registro no significa que ya esté confirmado ni que el bloque esté cerrado. Cada investigación debe recuperar URLs y evidencia, estructurar los datos y superar la verificación del repositorio antes de marcarse como completa.
+
+
+- **Mantenimiento, averías y reparaciones:** auditoría [maintenance-repairs-audit-2026-11-03.md](maintenance-repairs-audit-2026-11-03.md), datos [maintenance_repairs_historical.csv](../../database/mechanics/maintenance_repairs_historical.csv). Estado parcial: EA confirma Bounty roll y Janitor 30% más rápido (2011); Gamezebo describe reparaciones, baños y umbrales arcade/pinball; discrepancia de 6/10 usos para arcade sigue abierta.

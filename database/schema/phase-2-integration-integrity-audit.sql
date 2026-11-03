@@ -77,7 +77,7 @@ WHERE contype = 'f'
     'rc2.customer_bill_settlements'::regclass,
     'rc2.customer_bill_settlement_lines'::regclass
   )
-ORDER BY source_table::text, constraint_name;
+ORDER BY conrelid::regclass::text, conname;
 
 -- Report check constraints and index definitions for inspection.
 SELECT

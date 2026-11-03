@@ -33,4 +33,18 @@ El workflow `.github/workflows/phase-2-postgres-validation.yml` crea una base te
 La automatización prueba que el DDL se instala y que ciertas invariantes estructurales existen. No demuestra que las reglas históricas propuestas sean correctas, ni implementa el runtime del juego. Las propuestas modernas continúan etiquetadas como tales.
 
 ## Estado
-**Pendiente de primera ejecución del workflow.** La Etapa 2 no se cerrará hasta recuperar el resultado del job, inspeccionar el log y corregir cualquier fallo de SQL.
+**APROBADO — ejecución PostgreSQL completada.**
+
+- Workflow: [Phase 2 PostgreSQL validation](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41640405528).
+- Commit validado: `bb47ee3bf5d790d89161af063ac34ef4cde4bf82`.
+- Resultado: `success`.
+- Motor: PostgreSQL 16.15.
+- Esquemas aplicados: 36/36.
+- Resultado de catálogo: 365 tablas, 756 claves foráneas, 946 CHECK constraints y 792 índices en `rc2`.
+- Auditoría de integridad: aprobada.
+- Smoke tests: aprobados.
+- Log: [artefacto de validación](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41640405528/artifacts/13233065988).
+
+La primera ejecución detectó una expresión de ordenamiento inválida en la consulta del informe de auditoría. Se corrigió y la segunda ejecución completa, desde una base vacía, terminó correctamente.
+
+**Cierre de Etapa 2 aprobado para el alcance de arquitectura y modelo de datos.** Las pruebas de runtime, concurrencia real entre servicios, idempotencia transaccional de cobros y simulación quedan para la etapa de implementación, porque este repositorio todavía no contiene esos servicios ejecutables.

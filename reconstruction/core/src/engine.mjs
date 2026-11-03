@@ -96,7 +96,7 @@ export function admitCustomer(state, id, customer = {}) {
     if (!position) return "no_spawn_cell";
     n.customers.push({ id:n.nextIds.customer++, externalKey:customer.externalKey ?? null,
       status:"waiting", arrivedAtTick:n.tick, seatKey:null, satisfaction:null,
-      position, destination:null, movementState:"idle", movementFailure:null });
+      position, destination:null, route:[], movementState:"idle", movementFailure:null });
     return true;
   });
 }
@@ -124,6 +124,7 @@ export function setCustomerDestination(state, id, customerId, destination) {
     const path=findPath({width:n.config.width,height:n.config.height,start:customer.position,goal:{x,y},blocked});
     if (!path) return "route_unavailable";
     customer.destination={x,y};
+    customer.route=path.slice(1);
     customer.status="walking";
     customer.movementState="walking";
     customer.movementFailure=null;
@@ -138,87 +139,28 @@ function advanceCustomerMovement(state) {
     for (const other of state.customers) {
       if (other.id!==customer.id && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
     }
-    const path=findPath({width:state.config.width,height:state.config.height,start:customer.position,goal:customer.destination,blocked});
-    if (!path) {
-      customer.status="waiting"; customer.destination=null;
-      customer.movementState="blocked"; customer.movementFailure="route_unavailable";
-      continue;
+    let route=Array.isArray(customer.route) ? customer.route : [];
+    const next=route[0];
+    if (!next || blocked.some((cell)=>cell.x===next.x && cell.y===next.y)) {
+      const path=findPath({width:state.config.width,height:state.config.height,start:customer.position,goal:customer.destination,blocked});
+      if (!path) {
+        customer.status="waiting"; customer.destination=null; customer.route=[];
+        customer.movementState="blocked"; customer.movementFailure="route_unavailable";
+        continue;
+      }
+      route=path.slice(1);
     }
-    if (path.length===1) {
-      customer.status="waiting"; customer.destination=null;
+    if (route.length===0) {
+      customer.status="waiting"; customer.destination=null; customer.route=[];
       customer.movementState="arrived"; customer.movementFailure=null;
       continue;
     }
-    customer.position=path[1];
-    if (path.length===2) {
-      customer.status="waiting"; customer.destination=null;
+    customer.position=route[0];
+    customer.route=route.slice(1);
+    if (customer.position.x===customer.destination.x && customer.position.y===customer.destination.y) {
+      customer.status="waiting"; customer.destination=null; customer.route=[];
       customer.movementState="arrived"; customer.movementFailure=null;
     }
   }
 }
-export function createOrder(state, id, customerId, recipe) {
-  return command(state, id, (n) => {
-    const c=n.customers.find((x)=>x.id===customerId);
-    if (!c) return "customer_not_found";
-    if (c.status!=="seated") return "customer_not_seated";
-    if (!recipe?.key || !Array.isArray(recipe.ingredients) || recipe.ingredients.length===0) return "recipe_definition_invalid";
-    const price=amount(recipe.price,"recipe.price");
-    if (price===0) return "recipe_price_must_be_positive";
-    n.orders.push({ id:n.nextIds.order++, customerId, recipeKey:recipe.key,
-      ingredients:recipe.ingredients.map((e)=>({key:e.key,quantity:amount(e.quantity,"ingredient.quantity")})),
-      price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",
-      startedAtTick:null,readyAtTick:null,servedAtTick:null });
-    c.status="ordered"; return true;
-  });
-}
-export function startPreparation(state, id, orderId) {
-  return command(state, id, (n) => {
-    const o=n.orders.find((x)=>x.id===orderId);
-    if (!o) return "order_not_found";
-    if (o.status!=="queued") return "order_not_queued";
-    for (const i of o.ingredients) if ((n.inventory[i.key] ?? 0)<i.quantity) return "insufficient_ingredient_stock";
-    for (const i of o.ingredients) n.inventory[i.key]-=i.quantity;
-    o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks; return true;
-  });
-}
-export function advanceSimulation(state, id, ticks=1) {
-  return command(state, id, (n) => {
-    if (n.status!=="open") return "restaurant_not_open";
-    integer(ticks,"ticks",1);
-    for (let step=0; step<ticks; step++) {
-      n.tick++;
-      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
-      advanceCustomerMovement(n);
-    }
-    return true;
-  });
-}
-export function serveOrder(state, id, orderId) {
-  return command(state, id, (n) => {
-    const o=n.orders.find((x)=>x.id===orderId);
-    if (!o) return "order_not_found";
-    if (o.status!=="ready") return "order_not_ready";
-    const c=n.customers.find((x)=>x.id===o.customerId);
-    if (!c || c.status!=="ordered") return "customer_not_awaiting_order";
-    o.status="served"; o.servedAtTick=n.tick; c.status="served"; return true;
-  });
-}
-export function settleCustomer(state, id, customerId, satisfaction=null) {
-  return command(state, id, (n) => {
-    const c=n.customers.find((x)=>x.id===customerId);
-    if (!c) return "customer_not_found";
-    if (c.status!=="served") return "customer_not_served";
-    const orders=n.orders.filter((x)=>x.customerId===customerId);
-    if (!orders.length || orders.some((x)=>x.status!=="served")) return "orders_not_fully_served";
-    if (satisfaction!==null) { integer(satisfaction,"satisfaction",0); if (satisfaction>100) return "satisfaction_out_of_range"; }
-    const total=orders.reduce((sum,o)=>sum+o.price,0);
-    n.wallet=Number((n.wallet+total).toFixed(2));
-    n.ledger.push({id:n.nextIds.ledger++,type:"customer_payment",customerId,amount:total,currency:n.config.currency,idempotencyKey:id,tick:n.tick});
-    c.status="departed"; if (satisfaction!==null) c.satisfaction=satisfaction; return true;
-  });
-}
-export function inspectRestaurant(state) {
-  return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
-    furnitureCount:state.furniture.length,customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure})=>({id,status,seatKey,position,destination,movementState,movementFailure})),
-    orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
-}
+

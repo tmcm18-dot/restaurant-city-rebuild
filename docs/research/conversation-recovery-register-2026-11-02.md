@@ -54,6 +54,7 @@ La existencia de un esquema SQL no demuestra que las reglas históricas del jueg
 | REC-12 | Economía y Gourmet Points | 2 monedas por plato completado y retirado; GP por nivel de plato; GP por dominio; progresión del restaurante; ingresos offline. | CSV e informe creados; deltas de GP por plato y mejora siguen disputados |
 | REC-13 | Progresión de GP | Wiki y Gamezebo muestran escalas distintas de GP por nivel de plato y por mejora de receta. | Discrepancia registrada; pendiente de CSV por fuente |
 | REC-14 | Ingresos offline | Se reporta acumulación de ingresos durante desconexión, pero no hay fórmula confirmada, límites ni reglas de energía verificadas. | Anuncios oficiales confirman tope offline de 7.000 monedas en febrero 2010 y máquinas acumulando offline desde mayo 2010; fórmula total pendiente |
+| REC-15 | Premios, logros, desafíos y progresión | Awards por hitos acumulativos; niveles por Gourmet Points; desafíos temporales, cookbook mastery y concursos comunitarios con recompensas distintas. | CSV e informe creados; thresholds comunitarios, curvas GP incompatibles y FAQs de foro pendientes; no equivale al sistema moderno de misiones del schema |
 
 ## 4. Datos concretos recuperados para guiar la verificación
 

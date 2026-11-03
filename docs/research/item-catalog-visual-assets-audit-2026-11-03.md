@@ -8,7 +8,7 @@ Archivo: `database/items/item_catalog_historical.csv`.
 
 ## Resultado de esta pasada
 
-- **175 filas de objetos**, 11 columnas.
+- **219 filas de objetos**, 11 columnas.
 - **0 filas mal formadas, 0 IDs vacíos, 0 IDs duplicados** en la validación local del contenido recuperado.
 - Fuentes primarias: publicaciones del blog oficial Playfish/Restaurant City, URL por registro.
 - Se distinguen objetos decorativos, funcionales, estaciones, coleccionables, regalos, recompensas de receta y objetos funcionales de ingreso temporizado.
@@ -37,7 +37,7 @@ Se intentó abrir las imágenes enlazadas desde WordPress; los enlaces redirigen
 Referencias de páginas oficiales:
 - https://officialrestaurantcity.wordpress.com/2012/05/01/goodbye-party/
 - https://officialrestaurantcity.wordpress.com/2012/04/19/trouble-makers/
-- https://officialrestaurantcity.wordpress.com/2012/04/10/space-adventure/
+- https://officialrestaurantcity.wordpress.com/2012/04/10/8433/
 - https://officialrestaurantcity.wordpress.com/2012/04/03/happy-easter/
 
 ## Límites y pendientes
@@ -100,3 +100,10 @@ Se agregaron registros de Tuscany y Arabian Nights: Italian Brass Stove (+15%), 
 **Corrección de clasificación:** el post oficial de Arabian Nights declara expresamente que Sands of Time y Clothes Line no son objetos funcionales. Se corrigió Sands of Time de functional a decoration y se mantuvo Clothes Line como decoration. El texto promocional sobre medir la velocidad del personal no se convirtió en una mecánica demostrada. Elephant y Camel se clasificaron como atracciones animales porque el post menciona ofrecer paseos a los clientes, sin atribuirles un efecto numérico.
 
 Se consolidó Oyster Farm en un único registro: 400 coins cada 4 horas, fecha de lanzamiento 31 de mayo de 2010 y retiro de tienda el 13 de junio de 2010.
+
+
+## Cuarta pasada: transcripción de catálogos decorativos oficiales (2026-11-03)
+
+El CSV se amplió a **219 registros** incorporando nombres que el HTML/caption oficial conserva aunque la imagen no esté disponible: Garden Cafe (Glasshouse Roof/Tile/Doors/Windows, Provincial Cafe Sign, shrubs/trees, flower beds, Birdbath, Garden Gnome, Marble Garden Statue), Paris Bistro (Bistro Chalkboard/Clock, Impressionist Print, Flowered Trellis, Hanging Pans, Delicatessen Shelves, lamps, vases, Bistro Waiter) y Tuscany (Tuscany Cafe Entrance, Rustic Painted Sign, Farmer and Pig, Grape Trestles, Cow, chairs, tables, counters, shelves y pillar).
+
+Estas filas documentan el nombre y la categoría/ubicación descrita por el post; no implican recuperación de textura, sprite, dimensiones o ID interno. La publicación oficial de Garden Cafe explica que los árboles ubicados alrededor del restaurante reducen las necesidades de aire acondicionado interior, pero esa observación no se convirtió en un efecto de objeto individual sin un vínculo inequívoco entre el texto y cada árbol.

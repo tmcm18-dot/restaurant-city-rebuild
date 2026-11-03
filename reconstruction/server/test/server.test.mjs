@@ -169,3 +169,44 @@ test("browser account uses HttpOnly session cookies, CSRF protection and owner-s
     await pool.end();
   }
 });
+
+
+test("browser login throttles repeated failures and emits Retry-After",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const publicKey="rate-limit-"+randomUUID();
+  const player=await pool.query(
+    "INSERT INTO rc2.players(public_key,display_name) VALUES($1,$2) RETURNING id",
+    [publicKey,"Rate Limit Test"]);
+  const playerId=player.rows[0].id;
+  const username="throttle-"+randomUUID();
+  await pool.query(
+    "INSERT INTO rc2.web_accounts(player_id,username,password_hash) VALUES($1,$2,$3)",
+    [playerId,username,hashPassword("test-password-long-enough")]);
+  const server=createRuntimeServer({pool,token:"rate-limit-test-token",profile,
+    allowedOrigins:["http://127.0.0.1"],cookieSecure:false});
+  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+  const base="http://127.0.0.1:"+server.address().port;
+  try{
+    for(let attempt=1;attempt<=8;attempt++){
+      const response=await fetch(base+"/auth/login",{method:"POST",
+        headers:{"content-type":"application/json","origin":"http://127.0.0.1"},
+        body:JSON.stringify({username,password:"incorrect-password"})});
+      assert.equal(response.status,attempt===8?429:401);
+      if(attempt===8){
+        assert.equal((await response.json()).error,"login_rate_limited");
+        assert.ok(Number(response.headers.get("retry-after"))>0);
+      }
+    }
+    const blocked=await fetch(base+"/auth/login",{method:"POST",
+      headers:{"content-type":"application/json","origin":"http://127.0.0.1"},
+      body:JSON.stringify({username,password:"test-password-long-enough"})});
+    assert.equal(blocked.status,429);
+  }finally{
+    await new Promise(resolve=>server.close(resolve));
+    await pool.query("DELETE FROM rc2.web_sessions WHERE account_id IN (SELECT id FROM rc2.web_accounts WHERE player_id=$1)",[playerId]);
+    await pool.query("DELETE FROM rc2.restaurants WHERE owner_player_id=$1",[playerId]);
+    await pool.query("DELETE FROM rc2.players WHERE id=$1",[playerId]);
+    await pool.query("DELETE FROM rc2.web_login_rate_limits WHERE bucket_kind IN ('ip','username')");
+    await pool.end();
+  }
+});

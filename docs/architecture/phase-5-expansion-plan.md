@@ -139,3 +139,8 @@ Este cierre reemplaza los estados parciales anteriores de 5.5 en la cronología 
 
 - **5.6:** se añadió un tercer prototipo ejecutable Phaser 4 y un harness Playwright para medir Canvas 2D, PixiJS y Phaser en Chromium con cargas 500/1.000/2.000, p95 de frame time, FPS aproximado, heap cuando está disponible, resize e input Phaser. El workflow [41733372592](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733372592) está en validación; no se declara cerrado hasta ver sus resultados y revisar limitaciones del entorno headless.
 - **5.7:** se añadieron límites persistentes de escritura API por jugador/IP para creación de sesiones y comandos. La prueba PostgreSQL [41733120880](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733120880) pasó con cinco pruebas, incluida la cuota de 60 comandos/minuto por jugador. Ver [hitos de seguridad](../research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md). Siguen pendientes limpieza de buckets, proxy confiable, recuperación/MFA, TLS/despliegue, PITR/RPO/RTO, HA, carga y observabilidad.
+
+
+### 5.7 — actualización de controles operativos
+
+Se validaron límites de comandos por jugador/IP, allowlist explícita de proxies confiables mediante `RC_TRUSTED_PROXY_IPS` y limpieza de buckets vencidos mediante `database/ops/cleanup-rate-limit-buckets.sh`. [Workflow API/PostgreSQL 41733636169](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733636169) pasó con seis pruebas. La limpieza debe programarse en el entorno. Todavía faltan recuperación/MFA, despliegue TLS, backup remoto cifrado/PITR, RPO/RTO, HA, carga y observabilidad.

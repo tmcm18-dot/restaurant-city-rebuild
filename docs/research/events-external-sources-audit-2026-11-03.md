@@ -54,3 +54,16 @@ Los links oficiales forum.playfish.com y playfi.sh enlazados por posts oficiales
 
 ## Estado
 Ciclo de recuperación externa **parcial con límites de archivo**. Se incorporaron seis filas nuevas y una ampliación a una fila existente; total CSV 141. No se recuperaron newsletters originales ni FAQ completos de los foros. El catálogo de regalos no se declara exhaustivo.
+
+
+## Cierre de la búsqueda pública recuperable
+
+Se añadió contraste con Restaurant City Wiki / Ingredients: snapshot comunitario al 8 abr. 2012 con 101 ingredientes y 15 vías/canales de obtención. Incluye fan page (un ingrediente diario según ese snapshot), links gratuitos cada dos días y sección Freebies del foro cada pocos días. Se registra como versión comunitaria de 2012; no se retroproyecta a builds de 2009–2011. Contradice las guías antiguas que hablan de tres ingredientes diarios de racha, por lo que la cifra permanece versionada y no universal.
+
+Fuente: https://restaurantcity.fandom.com/wiki/Ingredients
+
+También se incorpora como fuente de contexto la publicación oficial User Generated Content (20 nov. 2010), que recomienda el foro para reclamar ingredientes/monedas y dice que los freebies de fan page duraban 24h: https://officialrestaurantcity.wordpress.com/category/user-generated-content/
+
+Búsqueda adicional por AOL, Playfish, Gamezebo, Fandom, fanpage y foros no produjo un archivo íntegro verificable de newsletters ni de FAQs de foro. No se infieren recetas de Sunday Special ni condiciones internas de desafíos a partir de enlaces rotos.
+
+Ciclo de fuentes externas: **cerrado por agotamiento de fuentes públicas recuperables; no equivale a catálogo exhaustivo**. Bloque global eventos/promociones permanece parcial.

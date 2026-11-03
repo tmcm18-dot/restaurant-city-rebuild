@@ -194,11 +194,18 @@ jobs:
               RAISE EXCEPTION 'employee energy config value count is not 34';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_links
-                WHERE entity_type='config_parameter_definition' AND relation='supports') <> 34 THEN
+                WHERE entity_type='config_parameter_definition' AND relation='supports'
+                  AND entity_id IN (SELECT cpd.id FROM rc2.config_parameter_definitions cpd
+                    JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                    WHERE cn.namespace_key='employee_energy')) <> 34 THEN
               RAISE EXCEPTION 'employee energy parameter evidence links are not 34';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_links
-                WHERE entity_type='config_value' AND relation='supports') <> 34 THEN
+                WHERE entity_type='config_value' AND relation='supports'
+                  AND entity_id IN (SELECT cv.id FROM rc2.config_values cv
+                    JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                    JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                    WHERE cs.config_set_key='historical_employee_energy')) <> 34 THEN
               RAISE EXCEPTION 'employee energy value evidence links are not 34';
             END IF;
             IF (SELECT count(*) FROM rc2.data_reconciliation_runs
@@ -271,6 +278,36 @@ jobs:
                 WHERE reconciliation_key LIKE 'phase5-feature-set:communication_mail:%'
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'communication feature reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_parameter_definition' AND relation='supports'
+                  AND entity_id IN (SELECT cpd.id FROM rc2.config_parameter_definitions cpd
+                    JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                    WHERE cn.namespace_key='social_multiplayer')) <> 27 THEN
+              RAISE EXCEPTION 'social feature definition evidence links are not 27';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_value' AND relation='supports'
+                  AND entity_id IN (SELECT cv.id FROM rc2.config_values cv
+                    JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                    JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                    WHERE cs.config_set_key='historical_social_multiplayer')) <> 27 THEN
+              RAISE EXCEPTION 'social feature value evidence links are not 27';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_parameter_definition' AND relation='supports'
+                  AND entity_id IN (SELECT cpd.id FROM rc2.config_parameter_definitions cpd
+                    JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                    WHERE cn.namespace_key='communication_mail')) <> 23 THEN
+              RAISE EXCEPTION 'communication feature definition evidence links are not 23';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_value' AND relation='supports'
+                  AND entity_id IN (SELECT cv.id FROM rc2.config_values cv
+                    JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                    JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                    WHERE cs.config_set_key='historical_communication_mail')) <> 23 THEN
+              RAISE EXCEPTION 'communication feature value evidence links are not 23';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_records) <> 1781 THEN
               RAISE EXCEPTION 'evidence record count is not 1781';

@@ -17,7 +17,8 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Jardín | parcelas, cultivo, cosecha e ingredientes | Parcial: 9 parcelas por niveles, semilla de 2.000 monedas, 48 horas regadas, sequía pausa crecimiento y cosecha aleatoria; riego por clic y pools por versión pendientes |
 | Food Quiz | preguntas, respuestas y recompensas | Parcial: CSV e informe creados; pregunta diaria, 3 opciones, 10 segundos y 1 ingrediente por acierto; banco comunitario no equivale a dump histórico. |
 | Gourmet King | aparición, selección de premio y publicación social | Parcial: anuncio oficial del 2009-12-01 confirma publicación compartida y que el descubridor no reclama su propio post; frecuencia y expiración pendientes. |
-| Decoración | colocación, rotación, espacio y efectos | Provisional |
+| Decoración | colocación, rotación, espacio y efectos | Parcial: editor drag-and-drop, superficies, tres layouts guardados y stackability selectiva documentados; huellas, rotación general y colisiones por objeto pendientes |
+| Construcción y distribución | dimensiones interiores, ampliaciones exteriores, pisos, paredes, puertas, colocación, caminos, rotación y layouts | Parcial: fuentes oficiales/guías y tablas de dimensiones/expansiones estructuradas; progresiones en conflicto y geometría exacta pendiente |
 | Premios | logros, hitos y recompensas | Provisional |
 | Eventos | contenido temporal y campañas | Parcial: 141 registros; pasadas del blog oficial y fuentes externas recuperables completadas; ciclo externo cerrado por agotamiento de fuentes públicas; faltan newsletters originales, FAQs de foros no recuperables e imágenes no transcritas |
 | Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |

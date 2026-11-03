@@ -1,0 +1,95 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: restaurant_city
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rc -d restaurant_city"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [restaurant_city]
+
+  migrate:
+    image: postgres:16-alpine
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://rc:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/restaurant_city
+    volumes:
+      - ./database:/repo/database:ro
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        bash /repo/database/migrations/phase-2-apply.sh
+        bash /repo/database/migrations/phase-4-apply.sh
+        bash /repo/database/migrations/phase-5-apply.sh
+    networks: [restaurant_city]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://rc:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/restaurant_city
+      RC_API_TOKEN: ${RC_API_TOKEN:?Set RC_API_TOKEN in .env}
+      RC_ALLOWED_ORIGINS: https://${DOMAIN:?Set DOMAIN in .env}
+      RC_COOKIE_SECURE: "true"
+      RC_TRUSTED_PROXY_IPS: 172.30.0.3
+      PORT: 3000
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+    networks:
+      restaurant_city:
+        ipv4_address: 172.30.0.2
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      restaurant_city:
+        ipv4_address: 172.30.0.3
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  restaurant_city:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

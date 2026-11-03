@@ -149,3 +149,10 @@ Se validaron límites de comandos por jugador/IP, allowlist explícita de proxie
 ### 5.7 — readiness y concurrencia multiinstancia validadas
 
 Se añadió `GET /ready` con comprobación PostgreSQL y prueba concurrente de 50 comandos distribuidos entre dos instancias API, con recibos/eventos y estado final reconciliados. [Workflow 41734414004](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734414004) pasó con siete pruebas y backup/restore lógico. Esto no demuestra HA, failover, RPO/RTO ni rendimiento de producción. Ver [hitos 5.7](../research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).
+
+
+## Cierre definitivo de 5.6 — 2026-11-03
+
+**5.6 CERRADO en alcance de comparación técnica, benchmark automatizado y selección del renderer para el MVP.** PixiJS 8 queda como objetivo, Canvas 2D como baseline/fallback de diagnóstico y Phaser 4 no se selecciona. El workflow [41734732661](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734732661) pasó con nueve combinaciones, resize responsive, input Phaser, build y suite core. Ver [cierre 5.6](../research/phase-5-block-5.6-closeout-2026-11-03.md), [ADR](phase-5-renderer-decision.md) y [protocolo](../research/phase-5-renderer-benchmark-protocol-2026-11-03.md).
+
+La decisión no certifica rendimiento en GPU/dispositivos físicos. Atlas, animaciones, recuperación de contexto y QA real quedan como gates previos a producción/Etapa 6.

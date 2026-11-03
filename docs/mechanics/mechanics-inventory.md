@@ -134,3 +134,10 @@ Estado: parcial. Playfish confirma el lanzamiento del 29-06-2009 y la actualizac
 Expediente: [maintenance-repairs-audit-2026-11-03.md](../research/maintenance-repairs-audit-2026-11-03.md). Datos: [maintenance_repairs_historical.csv](../../database/mechanics/maintenance_repairs_historical.csv).
 
 Estado: parcial. Gamezebo documenta averías de arcade tras seis usos y pinball tras diez, reparación gratuita manual o por Janitor, baños desde nivel 8 y Awards de reparaciones manuales. La Wiki de Janitor describe reparación de baños/arcades y recogida de basura. EA confirma la campaña Bounty de 2011: rollo para limpieza total con un clic y Janitor 30% más rápido. Un post comunitario contemporáneo informa diez usos para arcade, en conflicto con Gamezebo. No se fija umbral canónico ni se asume que reparaciones automáticas cuenten para Awards manuales.
+
+
+## Investigación de catálogo funcional y efectos de objetos
+
+Expediente: [functional-item-effects-audit-2026-11-03.md](../research/functional-item-effects-audit-2026-11-03.md). Datos: [item_functional_effects_historical.csv](../../database/items/item_functional_effects_historical.csv).
+
+Estado: parcial. Anuncios oficiales documentan modificadores concretos de velocidad de cocina/bebidas, paciencia, capacidad, popularidad, ingresos periódicos, entretenimiento, sanitarios y automatización limitada. Cambio clave de 31-05-2010: arcade con capacidad/tiempo de llenado y generación offline; camas pasan a aumentar velocidad de personal 0,5%/1% sin acumulación. Los datos de arcade por uso de 2009 se mantienen separados. No es catálogo exhaustivo de los 219 objetos ni se trasladan efectos a iOS.

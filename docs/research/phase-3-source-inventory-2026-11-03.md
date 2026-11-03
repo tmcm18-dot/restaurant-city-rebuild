@@ -7,7 +7,7 @@
 
 ## 1. Resultado ejecutivo
 
-Se inspeccionó el árbol completo de Git de la rama `main` y se recuperaron los contenidos de los archivos CSV identificados. El árbol contiene **153 archivos versionados**. Se identificaron **27 CSV** que contienen datos históricos, catálogos, semillas o índices de investigación.
+Se inspeccionó el árbol completo de Git de la rama `main` y se recuperaron los contenidos de los archivos CSV identificados. El árbol contiene **153 archivos versionados**. Se identificaron **29 CSV** que contienen datos históricos, catálogos, semillas o índices de investigación.
 
 La base ya contiene material importable en varias áreas, no solamente recetas. Sin embargo, los CSV son fuentes de investigación con formatos y niveles de evidencia diferentes; no deben cargarse directamente como si fueran datos canónicos validados.
 

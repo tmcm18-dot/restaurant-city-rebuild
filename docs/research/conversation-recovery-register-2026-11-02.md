@@ -452,3 +452,28 @@ El expediente incluye las limitaciones de imágenes no recuperables de 2012 y ma
 ### Cuarta pasada: nombres de objetos decorativos (2026-11-03)
 
 El catálogo pasó a **219 registros**. Se transcribieron captions/nombres oficiales de los catálogos Garden Cafe, Paris Bistro y Tuscany: techos/tiles/puertas/ventanas de invernadero, arbustos, árboles, canteros, fuentes, carteles, sillas/mesas, estanterías, mostradores, lámparas, jarrones y figuras. Se corrigió la URL del post Space Adventure 2012 al enlace de archivo que conserva el blog (`/2012/04/10/8433/`). Los registros son metadatos de objetos mencionados; no constituyen recuperación de assets binarios ni de sus IDs internos.
+
+
+## Investigación de construcción y distribución del restaurante (2026-11-03)
+
+Se añadieron tres archivos de datos históricos:
+- `database/construction/interior_dimensions_historical.csv`: 26 filas con dimensiones por nivel reportadas por Gamezebo y Restaurant City Wiki, mantenidas como series separadas.
+- `database/construction/outdoor_expansions_historical.csv`: 14 filas con nivel de desbloqueo, tamaño y precio reportados por ambas fuentes.
+- `database/construction/construction_placement_rules_historical.csv`: 29 reglas/observaciones sobre editor, colocación, superficies, ampliación exterior, accesibilidad, rutas, rotación, stacking y evidencia visual.
+
+Hallazgos primarios Playfish:
+- 1 dic. 2009: introducción de la expansión exterior comprable; su tamaño depende del nivel. Los objetos Outdoor Only no se podían usar dentro y el piso exterior aún no admitía tiles.
+- 13 ene. 2010: la expansión exterior ya admite tiling.
+- 26 ene. 2010: hasta tres diseños guardados; slot 2 en nivel 10 y slot 3 en nivel 20. Los nuevos objetos Gangster de esa semana eran stackable; los bloques antiguos recibirían soporte después.
+- 2 feb. 2010: acción para mover todos los objetos a inventario de una vez.
+- 29 ene. 2010: Magical Cupid Statue podía girarse para mirar hacia el restaurante desde ambos lados. Esto no demuestra rotación universal de todos los objetos.
+
+Gamezebo describe el editor Redecorate, tienda/inventario por categorías, drag-and-drop, aplicación global del suelo y wallpaper, decoración exterior, botón Empty Restaurant y estrategias de distribución. Sus capturas RC_41–RC_45 permiten observar el piso cuadriculado en perspectiva isométrica, entradas, paredes, ventanas, distribución tipo isla y pasillos en zig-zag. No permiten recuperar dimensiones de huellas ni coordenadas exactas.
+
+Discrepancias principales:
+- Tamaño interior: Gamezebo informa 7x7 inicial y 18x18 en nivel 31, además de 8x8 en nivel 3, 13x13 en nivel 10 y 15x15 en nivel 13. La Wiki presenta una secuencia detallada distinta: 7x7 nivel 1, 8x7 nivel 3, 8x8 nivel 4 y 18x18 nivel 27. No se unifican las series.
+- Expansión exterior: Gamezebo la sitúa en niveles 20,25,30,35,40,45,50; Wiki en 10,15,20,25,30,40,50. La tabla de precios también difiere en el nivel 14x14: 150.000 vs 165.000 monedas.
+- Rotación: solo se confirma oficialmente la capacidad de girar el Magical Cupid Statue. No se recuperó un control universal ni incrementos de 90 grados.
+- Stacking: se confirma para el lote nuevo de enero de 2010, pero no se recuperan alturas, pares compatibles ni reglas de colisión.
+
+Estado: **parcial**. Se cerró la pasada de fuentes públicas recuperables sobre construcción y distribución, pero no la especificación completa del editor original. Pendientes: build ejecutable posterior, coordenadas/pivotes/huellas de objetos, geometría de paredes y puertas, colisiones, rotación universal, límites de stacking y confirmación de las tablas de expansión por versión.

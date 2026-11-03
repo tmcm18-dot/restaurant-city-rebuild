@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/engine.mjs && node --check src/navigation.mjs && node --check src/isometric.mjs && node --check test/engine.test.mjs && node --check test/navigation.test.mjs && node --check ../client/main.mjs"
+    "check": "node --check src/engine.mjs && node --check src/navigation.mjs && node --check src/isometric.mjs && node --check test/engine.test.mjs && node --check test/navigation.test.mjs && node --check ../client/main.mjs && node --check test/content.test.mjs"
   },
   "engines": {
     "node": ">=20"

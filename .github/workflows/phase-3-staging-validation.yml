@@ -77,7 +77,7 @@ jobs:
               RAISE EXCEPTION 'canonical ingredient count is not 61';
             END IF;
             IF (SELECT count(*) FROM rc2.recipe_ingredients ri
-                JOIN rc2.recipe_versions rv USING (recipe_version_id)
+                JOIN rc2.recipe_versions rv ON rv.id = ri.recipe_version_id
                 JOIN rc2.game_versions gv ON gv.id = rv.game_version_id
                 WHERE gv.version_code = 'unknown-historical-build') <> 222 THEN
               RAISE EXCEPTION 'canonical recipe ingredient count is not 222';

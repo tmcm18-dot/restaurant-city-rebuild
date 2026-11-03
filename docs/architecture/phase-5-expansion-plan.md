@@ -78,3 +78,12 @@ El incremento 5.2-A (planificador determinista de rutas) quedó verificado: work
 - **5.7 — producción y resiliencia:** pendiente rate limiting/anti-abuso, administración de cuentas, despliegue HTTPS, backup/restore, carga/concurrencia, HA y observabilidad.
 
 La Etapa 5 continúa ABIERTA. No se declara paridad histórica ni readiness de producción.
+
+
+## Revisión de 5.5 y 5.6 — 2026-11-03
+
+- **5.5 — staging histórico validado; promoción canónica parcial:** se reutilizó la pipeline de staging reproducible. Workflow [41725867184](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41725867184) pasó con 29 CSV, 1.658 filas, 1.658 registros de evidencia, 77 recetas, 61 ingredientes y 222 relaciones canónicas. Ver [hito de staging 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md). Los catálogos de objetos, eventos, construcción, avatar, economía, estaciones, social, comunicación y audio siguen en staging/evidencia; faltan sus promociones canónicas y reconciliación.
+- **5.6 — prototipo PixiJS creado; build y pruebas de navegador pendientes:** `reconstruction/client/pixi-prototype.html` y `pixi-prototype.mjs` muestran una escena isométrica con placeholders y cargas seleccionables de 500/1.000/2.000 objetos. Se añadió Vite y PixiJS 8 al cliente. Ver [decisión preliminar Phaser/PixiJS](phase-5-renderer-decision.md). No se declara el renderer seleccionado hasta que el build y las pruebas comparativas sean satisfactorios.
+- **5.7 — pendiente:** rate limiting/anti-abuso, despliegue HTTPS, gestión de cuentas, backups/restore, HA, carga y observabilidad.
+
+La Etapa 5 sigue ABIERTA. La autenticación remota mínima 5.1 está cerrada; eso no implica que la escena principal esté conectada al servidor ni que el sistema esté listo para producción.

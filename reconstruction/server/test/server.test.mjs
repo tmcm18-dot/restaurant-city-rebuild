@@ -31,7 +31,11 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
 
     const command=async(commandId,type,payload)=>call("/v1/sessions/"+id+"/commands","POST",{commandId,type,payload});
     assert.equal((await command("stock-1","ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:2})).status,200);
-    assert.equal((await command("layout-1","PLACE_FURNITURE",{item:{key:"table",width:1,height:1},position:{x:1,y:1}})).status,200);
+    assert.equal((await command("layout-1","PLACE_FURNITURE",{item:{key:"table",category:"table",width:1,height:1,seats:[{key:"north",access:{x:0,y:-1}}]},position:{x:1,y:1}})).status,200);
+    assert.equal((await command("exit-1","CONFIGURE_RESTAURANT_EXIT",{point:{x:11,y:11}})).status,200);
+    assert.equal((await command("hire-1","HIRE_EMPLOYEE",{employee:{role:"waiter"}})).status,200);
+    assert.equal((await command("task-1","QUEUE_EMPLOYEE_TASK",{task:{type:"serve",requiredRole:"waiter",destination:{x:10,y:10},durationTicks:2,priority:3}})).status,200);
+    assert.equal((await command("dispatch-1","DISPATCH_EMPLOYEE_TASKS",{})).status,200);
     const opened=await command("open-1","OPEN_RESTAURANT",{});
     assert.equal(opened.status,200);
     const concurrentTicks=await Promise.all([
@@ -46,7 +50,8 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     assert.equal((await command("arrival-1","ADMIT_CUSTOMER",{})).status,200);
     const snapshot=(await call("/v1/sessions/"+id)).body.state;
     const customerId=snapshot.customers[0].id;
-    assert.equal((await command("seat-1","SEAT_CUSTOMER",{customerId,seatKey:"table-1"})).status,200);
+    assert.equal((await command("assign-table-1","ASSIGN_CUSTOMER_TO_TABLE",{customerId})).status,200);
+    assert.equal((await call("/v1/sessions/"+id)).body.state.customers[0].status,"seated");
     assert.equal((await command("order-1","CREATE_ORDER",{customerId,recipe:profile.recipes[0]})).status,200);
     const orderId=(await call("/v1/sessions/"+id)).body.state.orders[0].id;
     assert.equal((await command("prep-1","START_PREPARATION",{orderId})).status,200);
@@ -55,9 +60,15 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:80})).status,200);
     const settled=await call("/v1/sessions/"+id);
     assert.equal(settled.body.state.wallet,profile.recipes[0].price);
-    assert.equal(settled.body.state.customers[0].status,"departed");
+    assert.equal(settled.body.state.customers[0].status,"leaving");
+    assert.equal(settled.body.state.customers[0].seatKey,null);
     assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:80})).body.duplicate,true);
     assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:50})).status,409);
+    assert.equal((await command("close-early","CLOSE_RESTAURANT",{})).status,422);
+    assert.equal((await command("exit-ticks","ADVANCE_SIMULATION",{ticks:30})).status,200);
+    const completedVisit=await call("/v1/sessions/"+id);
+    assert.equal(completedVisit.body.state.customers[0].status,"departed");
+    assert.equal(completedVisit.body.state.employeeTasks[0].status,"completed");
     assert.equal((await command("close-1","CLOSE_RESTAURANT",{})).status,200);
 
     await close(server);
@@ -66,11 +77,11 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const afterRestart=await call("/v1/sessions/"+id);
     assert.equal(afterRestart.status,200);
     assert.equal(afterRestart.body.state.wallet,profile.recipes[0].price);
-    assert.equal(afterRestart.body.version,13);
+    assert.equal(afterRestart.body.version,18);
     assert.equal(afterRestart.body.status,"closed");
     const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
-    assert.equal(Number(counts.rows[0].receipts),13);
-    assert.equal(Number(counts.rows[0].events),13);
+    assert.equal(Number(counts.rows[0].receipts),18);
+    assert.equal(Number(counts.rows[0].events),18);
   }finally{
     await close(server);
     await pool.end();

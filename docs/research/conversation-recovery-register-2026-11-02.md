@@ -554,3 +554,17 @@ Playfish confirma el lanzamiento de la función fotográfica el 29-06-2009: publ
 El flujo de Gourmet Edition iOS no queda documentado en la reseña revisada; su estado se conserva como desconocido y no se traslada la mecánica del cliente Flash.
 
 Estado: pasada de fuentes públicas localizadas cerrada; ciclo PARCIAL por falta de cliente ejecutable, dimensiones exactas, formato/compresión, privacidad, límites, comportamiento de la casilla y evidencia equivalente para iOS.
+
+
+
+## 34. Investigación de mantenimiento, averías y reparaciones (2026-11-03)
+
+Se crearon:
+- `database/mechanics/maintenance_repairs_historical.csv` con 15 registros y 14 columnas.
+- `docs/research/maintenance-repairs-audit-2026-11-03.md`.
+
+Gamezebo documenta que los arcades se averían tras seis usos y los pinballs tras diez; generan una moneda por uso, mantienen ocupados a clientes que esperan asiento y pueden repararse gratis por clic o por un Janitor. La misma guía describe baños requeridos desde nivel 8, limpieza de baños y los Awards manuales Plumb Role/Pipe Dreams/Drain Fame (20/200/1.000) y Fixer/Repairman/Master Mechanic (20/200/1.000). La Wiki de Janitor confirma tareas de reparación de baños/arcades y recogida de basura. EA confirma el 30-06-2011 que el rollo Bounty limpia todo el restaurante con un clic tras cinco derrames limpiados y que un Bounty Janitor limpia 30% más rápido tras usar el rollo cinco veces.
+
+Discrepancia: una publicación comunitaria taiwanesa contemporánea reporta diez usos para la avería de arcade, frente a seis en Gamezebo. No se resuelve sin cliente/build comparable; ambos datos permanecen separados y el umbral no se fija como constante histórica.
+
+Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por falta de cliente ejecutable, reglas exactas de desgaste/reinicio, prioridades del Janitor y resolución del umbral arcade 6/10. No se infiere que las reparaciones automáticas cuenten para Awards explícitamente descritos como manuales.

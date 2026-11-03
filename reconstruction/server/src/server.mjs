@@ -91,6 +91,34 @@ function safeEqualText(a,b) {
  return left.length===right.length&&timingSafeEqual(left,right);
 }
 function hashText(value){return createHash("sha256").update(String(value)).digest("hex");}
+
+function loginRateLimitKeys(req,username) {
+ const ip=String(req.socket?.remoteAddress??"unknown");
+ return [
+  {kind:"ip",key:hashText("login-ip:"+ip),limit:30},
+  {kind:"username",key:hashText("login-username:"+String(username).trim().toLowerCase()),limit:8}
+ ];
+}
+async function loginRateLimitBlocked(pool,req,username) {
+ const keys=loginRateLimitKeys(req,username).map(item=>item.key);
+ const result=await pool.query(
+  "SELECT max(blocked_until) AS blocked_until FROM rc2.web_login_rate_limits WHERE bucket_key_sha256=ANY($1::char(64)[])",
+  [keys]);
+ const blockedUntil=result.rows[0]?.blocked_until;
+ const seconds=blockedUntil?Math.ceil((new Date(blockedUntil).getTime()-Date.now())/1000):0;
+ return Math.max(0,seconds);
+}
+async function recordLoginFailure(pool,req,username) {
+ let retryAfter=0;
+ for(const bucket of loginRateLimitKeys(req,username)){
+  const result=await pool.query(
+   "INSERT INTO rc2.web_login_rate_limits(bucket_key_sha256,bucket_kind,window_started_at,attempts,updated_at) VALUES($1,$2,now(),1,now()) ON CONFLICT(bucket_key_sha256) DO UPDATE SET window_started_at=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN now() ELSE rc2.web_login_rate_limits.window_started_at END,attempts=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN 1 ELSE rc2.web_login_rate_limits.attempts+1 END,blocked_until=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN NULL WHEN rc2.web_login_rate_limits.attempts+1 >= $3 THEN now()+interval '15 minutes' ELSE rc2.web_login_rate_limits.blocked_until END,updated_at=now() RETURNING blocked_until",
+   [bucket.key,bucket.kind,bucket.limit]);
+  const blockedUntil=result.rows[0]?.blocked_until;
+  if(blockedUntil)retryAfter=Math.max(retryAfter,Math.ceil((new Date(blockedUntil).getTime()-Date.now())/1000));
+ }
+ return Math.max(0,retryAfter);
+}
 function originAllowed(req,allowedOrigins) {
  const origin=req.headers.origin;
  return typeof origin==="string"&&allowedOrigins.includes(origin);
@@ -124,10 +152,19 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
     if(!originAllowed(req,allowedOrigins))return send(res,403,{error:"origin_not_allowed"});
     const body=await readBody(req);
     if(typeof body.username!=="string"||typeof body.password!=="string")return send(res,400,{error:"username_and_password_required"});
+    const username=body.username.trim();
+    const blockedSeconds=await loginRateLimitBlocked(pool,req,username);
+    if(blockedSeconds>0){res.setHeader("retry-after",String(blockedSeconds));return send(res,429,{error:"login_rate_limited",retryAfterSeconds:blockedSeconds});}
     const account=await pool.query(
      "SELECT wa.id AS account_id,wa.player_id,wa.password_hash,p.public_key,p.display_name FROM rc2.web_accounts wa JOIN rc2.players p ON p.id=wa.player_id WHERE lower(wa.username)=lower($1) AND wa.account_status='active' AND p.account_status='active'",
-     [body.username.trim()]);
-    if(!account.rowCount||!verifyPassword(body.password,account.rows[0].password_hash))return send(res,401,{error:"invalid_credentials"});
+     [username]);
+    if(!account.rowCount||!verifyPassword(body.password,account.rows[0].password_hash)){
+     const retryAfter=await recordLoginFailure(pool,req,username);
+     if(retryAfter>0){res.setHeader("retry-after",String(retryAfter));return send(res,429,{error:"login_rate_limited",retryAfterSeconds:retryAfter});}
+     return send(res,401,{error:"invalid_credentials"});
+    }
+    await pool.query("DELETE FROM rc2.web_login_rate_limits WHERE bucket_key_sha256=$1",
+      [hashText("login-username:"+username.toLowerCase())]);
     const row=account.rows[0],sessionToken=randomBytes(32).toString("base64url"),csrfToken=randomBytes(32).toString("base64url");
     const userAgent=String(req.headers["user-agent"]??"");
     await pool.query(

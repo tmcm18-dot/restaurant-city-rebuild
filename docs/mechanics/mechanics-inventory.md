@@ -19,7 +19,7 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Gourmet King | aparición, selección de premio y publicación social | Parcial: anuncio oficial del 2009-12-01 confirma publicación compartida y que el descubridor no reclama su propio post; frecuencia y expiración pendientes. |
 | Decoración | colocación, rotación, espacio y efectos | Parcial: editor drag-and-drop, superficies, tres layouts guardados y stackability selectiva documentados; huellas, rotación general y colisiones por objeto pendientes |
 | Construcción y distribución | dimensiones interiores, ampliaciones exteriores, pisos, paredes, puertas, colocación, caminos, rotación y layouts | Parcial: fuentes oficiales/guías y tablas de dimensiones/expansiones estructuradas; progresiones en conflicto y geometría exacta pendiente |
-| Premios | logros, hitos y recompensas | Provisional |
+| Premios | logros, hitos y recompensas | Parcial: 10 familias de awards con tres tiers transcritas desde Wiki; desafíos oficiales 2011 y concursos 2010–2011 documentados; catálogo total, fechas de introducción y build exacta pendientes |
 | Eventos | contenido temporal y campañas | Parcial: 141 registros; pasadas del blog oficial y fuentes externas recuperables completadas; ciclo externo cerrado por agotamiento de fuentes públicas; faltan newsletters originales, FAQs de foros no recuperables e imágenes no transcritas |
 | Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |
 | Ganancias offline | acumulación, límites y cálculo | Parcial: Playfish anunció tope de hasta 7.000 monedas en febrero 2010 y máquinas offline en mayo 2010; fórmula posterior pendiente |
@@ -88,3 +88,10 @@ Estado: parcial. Playfish confirma tres layouts guardados, expansión exterior y
 Expediente: [`special-stations-unlock-chains-audit-2026-11-03.md`](../research/special-stations-unlock-chains-audit-2026-11-03.md). Datos: [`special_stations_unlocks_historical.csv`](../../database/stations/special_stations_unlocks_historical.csv). Diseño de reconstrucción: [`phase-2-special-stations-progression.md`](../architecture/phase-2-special-stations-progression.md).
 
 Estado: parcial. Playfish confirma desbloqueos por receta de Sushi Bar, Lounge Bar, Coffee Bar, Bowling Alley y Pizzeria; Smoothie Station y Candy Shop se anunciaron gratuitos. Las cadenas completas de Smoothie, Candy, BBQ y Karaoke dependen en parte de Wiki comunitaria. No se recuperaron los FAQs del foro para Coffee, Karaoke, BBQ, Pizzeria y Smoothie; faltan triggers iniciales de Karaoke y BBQ y verificación de build.
+
+
+## Investigación de premios, logros, desafíos y progresión del jugador
+
+Expediente: [`player-awards-challenges-progression-audit-2026-11-03.md`](../research/player-awards-challenges-progression-audit-2026-11-03.md). Datos: [`player_awards_challenges_historical.csv`](../../database/progression/player_awards_challenges_historical.csv).
+
+Estado: parcial. Se separan Awards acumulativos (Wiki comunitaria), progreso por Gourmet Points, desafíos temporales oficiales y concursos comunitarios. Playfish confirmó cambios en GP en mayo de 2010; las curvas de Gamezebo y Wiki no se mezclan. Las FAQs del foro enlazadas desde los anuncios no se recuperaron, por lo que faltan contadores exactos de desafíos y el catálogo completo de premios. El esquema SQL de misiones/logros continúa siendo diseño moderno y no evidencia del sistema original.

@@ -16,7 +16,6 @@ on:
       - "scripts/phase5_promote_avatar_features.py"
       - "scripts/phase5_promote_social_communication.py"
       - "scripts/phase5_promote_economy_customers.py"
-      - "scripts/phase5_promote_remaining_catalogues.py"
       - "scripts/phase5_promote_awards_challenges.py"
       - "database/schema/phase-5-catalog-evidence-links.sql"
       - "database/migrations/phase-5-apply.sh"

@@ -63,4 +63,6 @@ El incremento 5.2-A (planificador determinista de rutas) quedó verificado: work
 ## Estado de Etapa 5 — 2026-11-03
 
 - **5.2 — cerrado en alcance MVP:** planificación/movimiento de clientes, mesas y asientos, navegación de empleados, despacho multiagente de tareas y salida física; persistencia API/PostgreSQL verificada. Los bloques 5.1 y 5.3–5.7 siguen pendientes o en curso.
-- **5.3 — iniciado:** primera implementación de estaciones con tipo/capacidad, reserva durante preparación y liberación al completar; pendiente de suite final y conexión de órdenes/empleados.
+- **5.3 — cerrado en alcance MVP:** estaciones tipadas con capacidad, colas FIFO de preparación, reserva de ingredientes, despacho por ticks, liberación al completar y comandos API persistidos. Core: [workflow 41708923423](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41708923423), 38 pruebas aprobadas. API/PostgreSQL: [workflow 41708870405](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41708870405). Ver [cierre 5.3](../research/phase-5-block-5.3-closeout-2026-11-03.md). La asignación automática de cocineros a estaciones sigue pendiente.
+
+- **5.3 — cerrado el 2026-11-03 en alcance MVP** (verificación core + API/PostgreSQL). Siguiente: integrar tareas de empleados con estaciones/pedidos y avanzar a 5.4 (paciencia, grupos, colas y preferencias).

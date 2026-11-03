@@ -21,7 +21,7 @@ BEGIN
   RETURNING id INTO v_session_id;
 
   INSERT INTO rc2.runtime_command_receipts(
-    v_session_id, command_id, command_type, actor_player_id,
+    session_id, command_id, command_type, actor_player_id,
     payload_sha256, command_status, result_payload, completed_at
   ) VALUES (
     v_session_id, 'smoke-open-command', 'OPEN_RESTAURANT', player_id,
@@ -38,7 +38,7 @@ BEGIN
   ) ON CONFLICT(session_id, command_id) DO NOTHING;
 
   INSERT INTO rc2.runtime_domain_events(
-    v_session_id, event_sequence, command_id, event_type, event_payload
+    session_id, event_sequence, command_id, event_type, event_payload
   ) VALUES (
     v_session_id, 1, 'smoke-open-command', 'restaurant.opened', '{"status":"open"}'::jsonb
   );

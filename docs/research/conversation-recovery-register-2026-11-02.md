@@ -341,3 +341,10 @@ Estado: parcial; faltan meses y canales externos.
 El CSV pasó de 109 a **111 registros** (+2 IDs): Daily login Mystery Gifts y Love Overload/Valentine's Day. La fila Japanese theme/Mystery Crates se amplió a 7–27 de abril de 2010, respaldada por el post del 27 de abril que dice que Japón llevaba tres semanas.
 
 Estado: parcial.
+
+
+## 21. Novena ampliación de eventos (2026-11-03)
+
+El CSV pasó de 111 a **122 registros** (+11 IDs): Ingredients Feed y Drinks Menu launch (2009); Autumn/Thanksgiving limited dishes (2009); Victorian Christmas y Celebrity New Years (2010); Tutti Frutti (2011); Restaurant of the Year competition, Patisserie Week, Cozy Family Feast, Hearty Lamb Stew Sunday Special e Igloo Land (2011). La fila Halloween 2009 se amplió con la segunda actualización del 28 de octubre, sin duplicar.
+
+Estado: parcial.

@@ -44,8 +44,8 @@ La existencia de un esquema SQL no demuestra que las reglas históricas del jueg
 | REC-02 | Estaciones especiales | Sushi Bar, Gourmet BBQ Grill, Pizzeria, Coffee Bar, Lounge Bar, Smoothie Station, Candy Shop, Karaoke Bar y Bowling Alley; desbloqueos, cadenas de recetas y recompensas. | Registrado; pendiente de fuentes y CSV |
 | REC-03 | Objetos funcionales | Máquinas expendedoras, escaleras mecánicas, estufas, arcades, objetos de evento y bonificaciones de velocidad, popularidad o ingresos. | Registrado; pendiente de fuentes y CSV |
 | REC-04 | Ingresos pasivos de objetos | Retro Arcade, Crazy Planets Pinball, Arcadion, Run Out Arcade, Trick or Treat Monster House, Dr Pepper Vending Machine y mediciones comunitarias de tragamonedas y otros objetos. | Consolidación inicial en CSV/informe; pendiente ampliar inventario objeto por objeto y vigencias |
-| REC-05 | Jardines y producción | Parcelas, semillas, riego, crecimiento, cosecha, ingredientes cultivables y desbloqueos por nivel. | Registrado; pendiente de fuentes y CSV |
-| REC-06 | Economía social | Visitas a vecinos, recompensas, riego de jardines ajenos, recolección de basura, intercambios, regalos y cajas misteriosas. | Visitas, ayuda, basura y riego registrados; intercambio/regalos/cajas pendientes de auditoría específica |
+| REC-05 | Jardines y producción | Parcelas, semillas, riego, crecimiento, cosecha, ingredientes cultivables y desbloqueos por nivel. | CSV e informe creados; discrepancias de riego, pool y evolución de recompensas diarias documentadas |
+| REC-06 | Economía social | Visitas a vecinos, recompensas, riego de jardines ajenos, recolección de basura, intercambios, regalos y cajas misteriosas. | Visitas, ayuda, basura, riego, intercambio, regalos y cajas registrados en los expedientes de economía y jardín; topes y versiones pendientes |
 | REC-07 | Empleados y energía | Contratación, máximo reportado de empleados, roles Chef/Waiter/Janitor, estados de energía, alimentos, descanso y regalos de energía. | Informe y CSV creados; pendiente ampliar regalos de energía y verificar parámetros por build |
 | REC-08 | Descanso y camas | Gamezebo registra recuperación 3x; Wiki Worker Energy aproximadamente 5 segundos recuperados por segundo; Playfish anunció la eliminación del descanso el 2010-05-31 y redefinió las camas como bonificaciones de velocidad de trabajo. | Informe y CSV creados; diferencia 3x/5x sigue abierta para el sistema anterior |
 | REC-09 | Clientes y servicio | Llegada, selección de asiento, pedido, cocina, entrega, consumo, retiro de platos, abandono, baños y arcades durante la espera. | Informe y CSV creados; discrepancias de arcade y baños abiertas |
@@ -229,3 +229,20 @@ El expediente registra 52 hallazgos estructurados. Fuentes primarias Playfish co
 Las tablas de GP por plato y GP por mejora difieren entre Gamezebo y Wiki. Se conservaron como disputadas. La visita simple a vecinos y la ayuda a catástrofes se modelaron como acciones diferentes.
 
 El bloque queda **parcialmente consolidado**. Falta verificar la fórmula total de ingresos offline, los topes posteriores a mayo de 2010, las recompensas diarias por acciones sociales y las tablas GP por build.
+
+
+## 11. Actualización de consolidación: jardines, cultivos e ingredientes
+
+Se incorporaron y verificaron:
+- `database/mechanics/gardens_ingredients_historical.csv`
+- `docs/research/gardens-ingredients-audit-2026-11-02.md`
+
+El CSV contiene 40 hallazgos. Se registraron desbloqueos de nueve parcelas (niveles 6, 13, 18, 22, 24, 26, 28, 30 y 32), coste de 2.000 monedas por semilla, 48 horas de crecimiento regado, pausa por sequía y cosecha aleatoria de un ingrediente.
+
+Discrepancias conservadas:
+- Gamezebo: 3 horas por clic de riego, hasta 9 horas; Wiki actual: redacción que puede leerse como 9 horas por clic.
+- Racha diaria: FAQ antigua hasta 3 ingredientes; Wiki actual hasta 5.
+- Mercado: rangos 2.800–5.400 y 3.000–5.500 monedas según fuente.
+- Pool de cultivos: guía antigua de 13 ingredientes y lista Wiki actual de 16.
+
+El bloque queda **parcialmente consolidado**. Faltan capturas de builds para fechar las evoluciones del jardín, el algoritmo de cultivo y las probabilidades de cada ingrediente, y los premios exactos de los hitos de cosecha.

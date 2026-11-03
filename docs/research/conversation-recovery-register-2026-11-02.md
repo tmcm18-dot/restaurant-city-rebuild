@@ -568,3 +568,16 @@ Gamezebo documenta que los arcades se averían tras seis usos y los pinballs tra
 Discrepancia: una publicación comunitaria taiwanesa contemporánea reporta diez usos para la avería de arcade, frente a seis en Gamezebo. No se resuelve sin cliente/build comparable; ambos datos permanecen separados y el umbral no se fija como constante histórica.
 
 Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por falta de cliente ejecutable, reglas exactas de desgaste/reinicio, prioridades del Janitor y resolución del umbral arcade 6/10. No se infiere que las reparaciones automáticas cuenten para Awards explícitamente descritos como manuales.
+
+
+## 35. Investigación de catálogo funcional y efectos de objetos (2026-11-03)
+
+Se crearon:
+- `database/items/item_functional_effects_historical.csv` con 42 registros y 13 columnas.
+- `docs/research/functional-item-effects-audit-2026-11-03.md`.
+
+La investigación usa anuncios oficiales Playfish/EA y separa efectos de cocina/bebidas, paciencia/capacidad/popularidad, ingresos/entretenimiento, sanitarios/mantenimiento y efectos visuales. Entre los valores confirmados por anuncios: Ray Gun Stove +25% cocina; Football Stove +15%; Basketball Stove +20%; Sea Shell Drink Dispenser +15%; Hypnotic Artifact +1 segundo no acumulable; Sphinx +1 segundo; Onyx Obelisk +2,5 popularidad; Washington Monument +1 sin acumulación del mismo ítem; Air Hockey 1.500 monedas/4 h; Ping Pong Table 1.000/4 h; Foosball Table 1.700/4 h; Mirror of Gluttony 1.500/4 h y rotura cada 15 usos; Kung Fu Master 100 monedas/h. Magic Broom añade una función limitada a recoger basura, no un Janitor completo.
+
+Playfish confirma el 31-05-2010 un cambio sistémico: apertura hasta 24 h, retirada de alimentar/descansar empleados, camas como modificadores de velocidad (0,5% cama roja; 1% gingerbread, no acumulable) y máquinas con capacidad fija/tiempo de llenado que siguen generando offline. Esto no debe mezclarse con las máquinas por uso documentadas en 2009.
+
+Estado: pasada de fuentes públicas oficiales recuperables cerrada; ciclo **PARCIAL** porque no existe catálogo exhaustivo de efectos/valores para todos los 219 objetos, faltan capacidades y tiempos de muchas máquinas y no se recuperaron builds/BIN para validar valores internos. Se conserva la separación del cliente Facebook; no se extrapola a Gourmet Edition iOS.

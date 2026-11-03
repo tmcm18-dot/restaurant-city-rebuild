@@ -194,6 +194,7 @@ function advanceCustomerMovement(state) {
   for (const customer of moving) {
     const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{const [x,y]=cell.split(",").map(Number);return {x,y};}));
     for (const other of state.customers) if (other.id!==customer.id && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    for (const employee of state.employees ?? []) if (employee.position && employee.status!=="departed") blocked.push(employee.position);
     let route=Array.isArray(customer.route) ? customer.route : [];
     const next=route[0];
     if (!next || blocked.some((cell)=>cell.x===next.x && cell.y===next.y)) {

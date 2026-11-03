@@ -524,3 +524,23 @@ Se separan: (1) buzón interno del juego con mensajes de vecinos, solicitudes de
 Fuentes: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/ ; https://officialrestaurantcity.wordpress.com/2010/02/02/it%C2%B4s-the-year-of-the-tiger/ ; https://officialrestaurantcity.wordpress.com/2011/02/09/its-a-fairytale-romance/ ; https://officialrestaurantcity.wordpress.com/2011/03/29/time-flies-when-youre-having-fun/ ; https://officialrestaurantcity.wordpress.com/author/chorna/ ; https://rcbofbfb.blogspot.com/ ; https://ca.sports.yahoo.com/news/2009-10-10-restaurant-city-update-gift-food-to-friends.html ; https://doi.org/10.1177/1555412015595924 .
 
 Estado: pasada de fuentes públicas recuperables cerrada; ciclo PARCIAL por falta de emails originales, capturas completas, build ejecutable y especificación de notificaciones/ventanas emergentes. No hay evidencia suficiente para afirmar un centro de notificaciones push configurable en el cliente Facebook.
+
+
+## Investigación de audio, música y controles de interfaz (2026-11-03)
+
+Se creó `database/audio/audio_music_interface_historical.csv` con 21 registros y `docs/research/audio-music-interface-controls-audit-2026-11-03.md`.
+
+Gamezebo documenta cinco controles del cliente Facebook: sonidos, música, calidad de imagen, pantalla completa/ventana y Save. La carpeta azul contiene acceso al reproductor musical. La guía describe música predeterminada gratuita y cuatro pistas de pago (Pineapple Overture, My Irish Heart, Delicate Spring y Fiesta Brothers), a 4.000 monedas cada una; permite previsualizarlas, poseer varias y reproducir una por vez con cambio manual. Los visitantes escuchan la pista del restaurante anfitrión salvo que tengan desactivado su sonido.
+
+Playfish confirma el 19-01-2010 un rediseño más ancho y bajo, reubicación de botones y la posibilidad de comprar música sin poseer reproductor. Playfish confirma el 02-03-2010 que Music Note genera notas visuales sin sonido y que DJ Stove acelera la cocción 5%.
+
+Se mantiene sin inferir la semántica del botón Save, presets de calidad gráfica, volumen por canal, autosave, persistencia de preferencias, assets originales, formatos de audio ni catálogo completo por versión. Gourmet Edition iOS se conserva separada; la guía consultada no documenta controles de música/sonido y esto no prueba su inexistencia.
+
+Fuentes:
+- Gamezebo: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/
+- Playfish 2010-01-19: https://officialrestaurantcity.wordpress.com/2010/01/19/ahoy-mateys-yaargh/
+- Playfish 2010-03-02: https://officialrestaurantcity.wordpress.com/2010/03/02/rock-on/
+- Gourmet Edition Gamezebo: https://www.gamezebo.com/walkthroughs/restaurant-city-gourmet-edition-walkthrough/
+- Wiki de preservación (mención no verificada de sound_asset beta): https://restaurantcity.fandom.com/wiki/Help_us_archive_the_game%21
+
+Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por falta de cliente ejecutable tardío, archivos de audio, capturas completas y especificación exacta de guardado, volumen, calidad y diferencias por build.

@@ -45,3 +45,9 @@ Cada recurso deberá registrarse con hash SHA-256, tamaño, origen, fecha de adq
 3. Comparar datos entre versiones y separar cambios confirmados de diferencias inferidas.
 4. Extraer metadatos y documentar formatos antes de implementar importadores.
 5. Crear fixtures sintéticos cuando falten datos, marcándolos como datos de prueba.
+
+## Recuperación de investigaciones conversacionales
+
+Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversation-recovery-register-2026-11-02.md). Reúne los bloques investigados en conversaciones que todavía requieren consolidación documental, identifica discrepancias y define el orden de recuperación.
+
+**Advertencia:** que un hallazgo figure en ese registro no significa que ya esté confirmado ni que el bloque esté cerrado. Cada investigación debe recuperar URLs y evidencia, estructurar los datos y superar la verificación del repositorio antes de marcarse como completa.

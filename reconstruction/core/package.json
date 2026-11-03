@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/engine.mjs && node --check src/navigation.mjs && node --check src/agents.mjs && node --check src/isometric.mjs && node --check test/engine.test.mjs && node --check test/navigation.test.mjs && node --check test/agents.test.mjs && node --check test/movement.test.mjs && node --check ../client/main.mjs && node --check test/content.test.mjs && node --check test/tables.test.mjs && node --check test/employees.test.mjs && node --check test/employee-tasks.test.mjs && node --check ../server/src/server.mjs && node --check ../server/test/server.test.mjs"
+    "check": "node --check src/engine.mjs && node --check src/navigation.mjs && node --check src/agents.mjs && node --check src/isometric.mjs && node --check test/engine.test.mjs && node --check test/navigation.test.mjs && node --check test/agents.test.mjs && node --check test/movement.test.mjs && node --check ../client/main.mjs && node --check test/content.test.mjs && node --check test/tables.test.mjs && node --check test/employees.test.mjs && node --check test/employee-tasks.test.mjs && node --check test/customer-exit.test.mjs && node --check ../server/src/server.mjs && node --check ../server/test/server.test.mjs"
   },
   "engines": {
     "node": ">=20"

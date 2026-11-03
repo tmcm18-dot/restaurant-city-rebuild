@@ -1,5 +1,6 @@
 export default {
   build: {
+    target: "esnext",
     rollupOptions: {
       input: {
         remote: "remote.html",

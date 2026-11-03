@@ -422,3 +422,10 @@ Ciclo externo cerrado por agotamiento de fuentes públicas recuperables; el bloq
 Se creó `database/items/item_catalog_historical.csv` y el expediente `docs/research/item-catalog-visual-assets-audit-2026-11-03.md`. La extracción reúne objetos nombrados en publicaciones oficiales Playfish 2009–2011: estufas y dispensadores con bonificaciones de velocidad, baños, objetos de paciencia/popularidad, estaciones, arcades con ingreso temporizado, decoraciones, regalos y recompensas por recetas/desafíos. Se documentaron fuentes oficiales por fila y se separaron adquisición y función. No se copiaron imágenes protegidas ni se afirmó recuperación de SWF/BIN.
 
 Estado: parcial. La extracción no cubre todos los posts visuales ni todo el catálogo de 2009–2012. El post de despedida de mayo de 2012 contiene imágenes de collectible, vintage items y decoraciones que todavía no fueron transcritas; los nombres de figurines de Mystery Boxes y muchos objetos visibles en imágenes permanecen pendientes.
+
+
+### Ampliación de la primera pasada visual (2026-11-03)
+
+El catálogo se amplió con objetos de Mystery Boxes de junio de 2010 y un catálogo de Halloween 2010 con muebles Ghost Train, Ghost Train Stove (+22%), Spooky Organ (1.500 coins/6h), Halloween Arcade Machine (750 coins/6h; un día), Halloween Banquet Table (seis asientos y +1 segundo de paciencia), decoraciones, regalos y elementos funcionales. Se incorporaron también objetos de la publicación del 8 de junio de 2010: Dark Magic Water Tile, artículos retirados de tienda y exclusividades de cajas. El CSV quedó en 104 filas, 11 columnas, 0 filas mal formadas, 0 IDs vacíos y 0 duplicados.
+
+Se intentaron recuperar las láminas visuales de Goodbye Party (2012), Trouble Makers (2012) y Space Adventure (2012). Las imágenes redirigen a una ruta WordPress inaccesible (error 500) y no pudieron descargarse; por tanto se documentó la existencia de las láminas, sin inferir sus nombres ni adjuntar assets. El catálogo visual general sigue parcial.

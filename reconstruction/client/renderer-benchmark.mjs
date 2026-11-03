@@ -13,7 +13,7 @@ async function waitForServer(){
   throw new Error("vite_preview_did_not_start");
 }
 function numeric(text){
-  const match=String(text??"").match(/([0-9]+(?:\.[0-9]+)?)/);
+  const match=String(text??"").match(/:\s*([0-9]+(?:\.[0-9]+)?)/);
   return match?Number(match[1]):null;
 }
 try{

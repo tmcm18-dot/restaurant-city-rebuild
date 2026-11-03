@@ -376,3 +376,10 @@ Estado: parcial.
 ## 25. Precisión de la secuencia japonesa de 2010 (2026-11-03)
 
 Se enriqueció la fila existente Japanese theme/Mystery Crates con los cinco platos permanentes identificados en los posts de 7 y 21 de abril, los dos clientes simultáneos del Sushi Bar, los ocho Royal Dishes de nivel 10, el unlock gratuito al nivel 10 de Salmon Sashimi y el snapshot variable de ocho objetos de Mystery Crates. No se duplicó la campaña japonesa.
+
+
+## 26. Decimotercera ampliación de eventos (2026-11-03)
+
+Se añadieron Festive Decorating Competition (2009), Lounge Bar Competition (2010; cierre de inscripción desconocido) y Fairytale challenge/frog bridge (15 feb. 2011). Se mantuvieron diferenciados los concursos externos de las promociones de tienda y de las campañas de recetas.
+
+Estado: parcial por condiciones de foros y detalles de imágenes aún no recuperados.

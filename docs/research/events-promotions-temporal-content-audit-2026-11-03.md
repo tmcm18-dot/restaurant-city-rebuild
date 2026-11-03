@@ -345,3 +345,16 @@ El CSV pasó de 128 a **129 registros** (+1 ID). Se ampliaron tres filas existen
 
 ### Estado
 129 registros. Se sigue contrastando el texto de cada publicación con las filas ya existentes; las listas que solo sobreviven en imágenes se mantienen incompletas.
+
+
+## 25. Ergänzung zur Japan-/Sushi-Sequenz (2026-11-03)
+
+Es wurde die bestehende Zeile EVT-2010-JAPAN-MYSTERY-CRATES präzisiert, ohne einen neuen Event-Datensatz anzulegen. Die offiziellen Posts vom 7. und 21. April 2010 nennen:
+- Hanami-Woche: Miso Soup, Sushi Selection und Green Tea als permanente Rezepte; neue Zutaten Seaweed und Salmon.
+- Dritte Japan-Woche: Seaweed Salad und Salmon Handrolls als permanente Rezepte.
+- Sushi Bar: gratis al alcanzar Salmon Sashimi nivel 10; permite dos clientes de pie y sirve ocho Royal Dishes, cada uno de nivel 10.
+- Mystery Crates: ocho objetos posibles en ese momento, con contenido variable; sistema de hallazgo en restaurantes de amigos y doble publicación en el feed.
+- Clearance de una lista de objetos navideños/estacionales hasta el 27 de abril.
+
+Fuente principal: https://officialrestaurantcity.wordpress.com/2010/04/21/its-sushi-time/
+Fuente complementaria: https://officialrestaurantcity.wordpress.com/2010/04/

@@ -97,3 +97,11 @@ Expediente: [`player-awards-challenges-progression-audit-2026-11-03.md`](../rese
 Estado: parcial. Se separan Awards acumulativos (Wiki comunitaria), progreso por Gourmet Points, desafíos temporales oficiales y concursos comunitarios. Playfish confirmó cambios en GP en mayo de 2010; las curvas de Gamezebo y Wiki no se mezclan. Las FAQs del foro enlazadas desde los anuncios no se recuperaron, por lo que faltan contadores exactos de desafíos y el catálogo completo de premios. El esquema SQL de misiones/logros continúa siendo diseño moderno y no evidencia del sistema original.
 
 | Sistema social | vecinos, visitas, regalos, intercambio y comunidad | Parcial: 27 interacciones históricas estructuradas; límites, rankings y detalles por build incompletos; iOS Gourmet Edition separada del cliente Facebook |
+| Avatar e identidad | creación del avatar, ropa, uniformes, empleados-avatar, clientes, fotografías y plataformas | Parcial: 22 hallazgos históricos estructurados; editor Facebook y prendas temáticas documentados; Uniform y clientes-amigos dependen de Wiki; catálogo completo y diferencias por build pendientes |
+
+
+## Investigación de avatar, identidad y personalización
+
+Expediente: [avatar-identity-personalization-audit-2026-11-03.md](../research/avatar-identity-personalization-audit-2026-11-03.md). Datos: [avatar_personalization_historical.csv](../../database/identity/avatar_personalization_historical.csv).
+
+Estado: parcial. Playfish confirma ropa de avatar desde el lanzamiento, prendas temáticas, disfraces Gourmet King, selección aleatoria de vestuario de clientes a partir de objetos de cambio y mejora de fotos sociales. Gamezebo describe el editor, rotación de vista y cámara; el panel Uniform, vestuario predeterminado y clientes-amigos/NPC se mantienen comunitarios. Gourmet Edition iOS se documenta aparte. No se recuperó el catálogo completo ni el editor ejecutable.

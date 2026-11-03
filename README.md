@@ -81,3 +81,6 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 
 - **5.6 — CERRADO en evaluación MVP:** benchmark Playwright de Canvas/PixiJS/Phaser con 500/1.000/2.000 objetos, resize y smoke test de input; [workflow 41734732661](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734732661) success. PixiJS 8 seleccionado como renderer objetivo, Canvas 2D como fallback de diagnóstico, Phaser no seleccionado. Ver [cierre 5.6](docs/research/phase-5-block-5.6-closeout-2026-11-03.md), [ADR](docs/architecture/phase-5-renderer-decision.md) y [protocolo](docs/research/phase-5-renderer-benchmark-protocol-2026-11-03.md). Faltan atlas/animaciones y QA en hardware físico antes de producción.
+
+
+- **5.7 — snapshots de runtime:** snapshot inicial por sesión y checkpoint cada 50 comandos aceptados, con hash SHA-256 y transacción PostgreSQL. Validación [41735290144](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41735290144) success; siete pruebas y backup/restore lógico aprobados. Ver [hitos 5.7](docs/research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).

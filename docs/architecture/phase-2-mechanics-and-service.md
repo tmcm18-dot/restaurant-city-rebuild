@@ -119,3 +119,8 @@ Criterios de aceptación del bloque:
 - Documento interno del proyecto: `docs/architecture/graphics-and-isometric-rendering.md`
 
 La referencia de código es específica de 0.9.143a y contiene parches comunitarios acotados según el repositorio. Cada atribución histórica debe conservar esa reserva.
+
+
+## 9. Estaciones especiales y progresión
+
+Ver [`phase-2-special-stations-progression.md`](phase-2-special-stations-progression.md) para el modelo separado de estaciones, reglas de unlock, recetas asociadas, recompensas de dominio, staffing, capacidad, ventanas de disponibilidad y evidencia. La evidencia histórica se indexa en `database/stations/special_stations_unlocks_historical.csv`; las cadenas detalladas de Smoothie Station permanecen en `database/recipes/smoothie_station.csv`.

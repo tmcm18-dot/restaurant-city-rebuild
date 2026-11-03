@@ -1,9 +1,25 @@
 -- Phase 4 runtime command/event persistence for the independent reconstruction.
--- Additive migration. It reuses rc2.restaurant_sessions and does not alter historical data.
+-- Additive migration. These tables belong to the independent reconstruction runtime.
+-- They do not claim to reproduce the original Playfish persistence model.
+
+CREATE TABLE IF NOT EXISTS rc2.reconstruction_sessions (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  player_id BIGINT NOT NULL REFERENCES rc2.players(id) ON DELETE CASCADE,
+  restaurant_id BIGINT NOT NULL REFERENCES rc2.restaurants(id) ON DELETE CASCADE,
+  session_status TEXT NOT NULL DEFAULT 'active'
+    CHECK (session_status IN ('active','closed','suspended')),
+  state_version BIGINT NOT NULL DEFAULT 0 CHECK (state_version >= 0),
+  state_payload JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_reconstruction_sessions_player
+  ON rc2.reconstruction_sessions(player_id, updated_at DESC);
 
 CREATE TABLE IF NOT EXISTS rc2.runtime_command_receipts (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  session_id BIGINT NOT NULL REFERENCES rc2.restaurant_sessions(id) ON DELETE CASCADE,
+  session_id BIGINT NOT NULL REFERENCES rc2.reconstruction_sessions(id) ON DELETE CASCADE,
   command_id TEXT NOT NULL CHECK (length(command_id) BETWEEN 1 AND 200),
   command_type TEXT NOT NULL CHECK (length(command_type) BETWEEN 1 AND 120),
   actor_player_id BIGINT REFERENCES rc2.players(id) ON DELETE SET NULL,

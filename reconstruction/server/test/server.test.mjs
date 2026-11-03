@@ -354,6 +354,12 @@ test("concurrent API commands remain serialized and durable under a bounded burs
       [sessionId]);
     assert.equal(Number(counts.rows[0].receipts),50);
     assert.equal(Number(counts.rows[0].events),50);
+    const snapshots=await pool.query(
+      "SELECT state_version,snapshot_reason,state_payload,state_sha256 FROM rc2.reconstruction_snapshots WHERE session_id=$1 ORDER BY state_version",
+      [sessionId]);
+    assert.deepEqual(snapshots.rows.map(row=>[Number(row.state_version),row.snapshot_reason]),[[0,"initial"],[50,"periodic"]]);
+    assert.equal(snapshots.rows[1].state_payload.inventory.tomato,50);
+    assert.match(snapshots.rows[1].state_sha256,/^[0-9a-f]{64}$/);
   }finally{
     await Promise.all(servers.map(server=>new Promise(resolve=>server.close(resolve))));
     await pool.end();

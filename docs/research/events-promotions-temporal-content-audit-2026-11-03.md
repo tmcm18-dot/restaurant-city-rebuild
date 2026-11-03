@@ -190,3 +190,31 @@ El CSV pasó de 80 a **84 registros** (+4 IDs). Además se enriqueció la fila d
 
 ### Estado de cobertura
 84 registros. Se mantiene parcial: faltan fechas precisas de Eco Week y cobertura completa de meses con publicaciones no indexadas o preservadas fuera del blog.
+
+
+## 18. Sexta ampliación: archivos mensuales julio 2010, mayo-julio 2011 y enero-febrero 2012 (2026-11-03)
+
+El CSV pasó de 84 a **101 registros únicos** (+17 IDs). Esta pasada usó archivos mensuales oficiales, no solo resultados de búsqueda.
+
+### Hallazgos nuevos
+- **Julio 2010:** Still Got That Groove Thang (tema 60s y Magic Box items con una semana restante); All For One and One For All (Three Musketeers/Versailles), retorno de Magic Boxes por tres días desde el 30 de julio y ampliación a cuatro layouts guardados.
+- **Mayo 2011:** Eco Hero Week; Cooking School Week (Jamie Oliver Farfalle Carbonara/Pasta Maker, Moe y Veg Station); College Life Week (Study Shot, Orange Brownies, Study Sandwich Sunday Special y arcades de monedas).
+- **Junio 2011:** dos semanas de Grecia (A Feast of Epic Proportions y Greek Getaway, con Panos Kebab Stove desbloqueable); Stars and Stripes para el 4 de julio, con misterio funcional de arcade.
+- **Julio 2011:** Texas Gourmet BBQ; The Wizard Returns, primera Cooking Adventure, Golden Squash, Time Twister y Witch's Brew Sunday Special.
+- **Enero 2012:** Decorating Heaven/DIY, Eco Week (fechada oficialmente el 12 de enero) y Steam Pop.
+- **Febrero 2012:** Korean Dynasty, Tailgate Party y Zoo Week.
+- Se crearon filas independientes para Study Sandwich y Witch's Brew como Sunday Specials de 24 horas. No se les asignó fecha de domingo cuando el post solo dice “Sunday”.
+
+### Fuentes oficiales
+- Archivo julio 2010: https://officialrestaurantcity.wordpress.com/2010/07/
+- Archivo mayo 2011: https://officialrestaurantcity.wordpress.com/2011/05/
+- Archivo junio 2011: https://officialrestaurantcity.wordpress.com/2011/06/
+- Archivo julio 2011: https://officialrestaurantcity.wordpress.com/2011/07/
+- Archivo enero 2012: https://officialrestaurantcity.wordpress.com/2012/01/
+- Archivo febrero 2012: https://officialrestaurantcity.wordpress.com/2012/02/
+
+### Corrección de registro previo
+La fila existente EVT-2012-ECO-WEEK se corrigió de mes aproximado a fecha exacta 2012-01-12 según el archivo mensual oficial. No se creó una segunda fila.
+
+### Estado
+101 registros únicos. Cobertura sigue parcial porque faltan otros meses y canales.

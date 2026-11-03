@@ -112,7 +112,7 @@ export function seatCustomer(state, id, customerId, seatKey) {
     if (!c) return "customer_not_found";
     if (c.status!=="waiting") return "customer_not_waiting";
     if (!seatKey) return "seat_key_required";
-    if (n.customers.some((x)=>x.seatKey===seatKey && x.status==="seated")) return "seat_occupied";
+    if (n.customers.some((x)=>x.seatKey===seatKey && !["departed","rejected"].includes(x.status))) return "seat_occupied";
     c.status="seated"; c.seatKey=seatKey; c.assignedSeatKey=seatKey; return true;
   });
 }
@@ -151,7 +151,9 @@ export function assignCustomerToAvailableTable(state, id, customerId) {
     customer.status = "walking";
     customer.movementState = path.length === 1 ? "arrived" : "walking";
     customer.movementFailure = null;
-    if (path.length === 1) customer.status = "seated";
+    if (path.length === 1) {
+      customer.status = "seated"; customer.destination = null; customer.route = [];
+    }
     return true;
   });
 }
@@ -183,6 +185,7 @@ function advanceCustomerMovement(state) {
       const path=findPath({width:state.config.width,height:state.config.height,start:customer.position,goal:customer.destination,blocked});
       if (!path) {
         customer.status="waiting"; customer.destination=null; customer.route=[];
+        customer.seatKey=null; customer.assignedSeatKey=null; customer.assignedTableId=null;
         customer.movementState="blocked"; customer.movementFailure="route_unavailable";
         continue;
       }

@@ -581,3 +581,8 @@ La investigación usa anuncios oficiales Playfish/EA y separa efectos de cocina/
 Playfish confirma el 31-05-2010 un cambio sistémico: apertura hasta 24 h, retirada de alimentar/descansar empleados, camas como modificadores de velocidad (0,5% cama roja; 1% gingerbread, no acumulable) y máquinas con capacidad fija/tiempo de llenado que siguen generando offline. Esto no debe mezclarse con las máquinas por uso documentadas en 2009.
 
 Estado: pasada de fuentes públicas oficiales recuperables cerrada; ciclo **PARCIAL** porque no existe catálogo exhaustivo de efectos/valores para todos los 219 objetos, faltan capacidades y tiempos de muchas máquinas y no se recuperaron builds/BIN para validar valores internos. Se conserva la separación del cliente Facebook; no se extrapola a Gourmet Edition iOS.
+
+
+## 34. Estaciones funcionales y progresión por recetas (2026-11-03)
+
+Se consolidó la auditoría docs/research/special-stations-audit-2026-11-03.md y el CSV database/items/special_stations_historical.csv (18 registros). Fuentes primarias Playfish confirman reglas específicas de Sushi Bar, Lounge Bar, Bowling Alley, Coffee Bar, Karaoke Bar, Smoothie Station, Gourmet BBQ Grill y Candy Shop; Pizzeria queda parcial. Se documentan desbloqueos por recetas, capacidad, empleados, paciencia, propinas, minijuegos y recompensas. No se completa por inferencia lo que dependía de FAQs del foro no recuperadas. El pago 900 monedas/10h de Candy Shop se conserva como dato comunitario, no oficial. Estado: fuentes públicas recuperables revisadas; catálogo global parcial.

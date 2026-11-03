@@ -1,6 +1,6 @@
 # Etapa 2 — modelo de datos histórico y versionado
 
-**Estado:** diseño inicial documentado; pendiente de revisión y validación antes de importar datos.  
+**Estado:** Etapa 2 cerrada para arquitectura y modelo de datos; DDL validado en PostgreSQL 16.15. Importación histórica de datos y pruebas de runtime quedan para etapas posteriores.  
 **Fecha:** 2026-11-02  
 **Repositorio:** `tmcm18-dot/restaurant-city-rebuild`
 
@@ -81,17 +81,19 @@ Cada asset tendrá nombre, tipo, versión, SHA-256, tamaño, origen, estado de r
 - Definir estrategia de claves para entidades aún sin identidad histórica confirmada.
 - Añadir una validación referencial para `evidence_links.entity_id`, que es polimórfica.
 - Revisar tipos numéricos de costes/cantidades cuando aparezcan datos primarios.
-- Ejecutar el SQL en una base PostgreSQL de prueba y probar restricciones, índices y casos históricos.
+- Ejecutar el SQL en una base PostgreSQL de prueba y probar restricciones, índices y casos históricos. **Completado para los 36 archivos SQL de Etapa 2:** 365 tablas, 756 FK, 946 CHECK y 792 índices; workflow y logs vinculados en `phase-2-postgresql-migration-plan.md`.
+- Cargar fixtures históricos de recetas y probar sus cambios entre versiones: pendiente de la etapa de importación de datos.
 - Preparar un importador CSV que conserve source_name, source_url, source_version, verification_status y notes.
 - No sustituir el esquema original hasta aprobar y probar este borrador.
 
-## Criterio para cerrar el primer bloque de etapa 2
+## Criterio de cierre de la Etapa 2
 
-- Modelo lógico revisado.
-- SQL versionado guardado.
-- Pruebas de creación de tablas y restricciones ejecutadas en PostgreSQL.
-- Casos de prueba de recetas con cambios entre versiones, eventos limitados y contradicciones cargados correctamente.
+- Modelo lógico y dominios de arquitectura documentados.
+- SQL versionado y recuperado desde GitHub.
+- 36 archivos SQL aplicados desde una base PostgreSQL 16.15 limpia.
+- Auditoría de integridad y smoke tests aprobados.
+- Resultado reproducible registrado en `phase-2-postgresql-migration-plan.md`.
 
 ## Conclusión
 
-El primer bloque de etapa 2 deja definido el enfoque: datos históricos versionados, entidades canónicas separadas de sus fichas por build, cantidades de mejora independientes y evidencia trazable. Todavía no se declara completada la etapa 2: falta ejecutar y validar el esquema y después diseñar la importación y el modelo de estado del jugador/restaurante.
+La Etapa 2 queda cerrada en su alcance de arquitectura y modelo de datos: entidades históricas versionadas, relaciones de contenido, estado de jugador/restaurante, simulación, economía, sistemas sociales, servicios, administración, telemetría y operación tienen un esquema PostgreSQL que aplica de forma reproducible y supera la auditoría estructural. Esto no significa que exista una implementación runtime ni que se hayan importado todos los datos históricos. La importación de catálogos, fixtures de comportamiento, servicios transaccionales y pruebas de integración de la aplicación pertenecen a las etapas siguientes.

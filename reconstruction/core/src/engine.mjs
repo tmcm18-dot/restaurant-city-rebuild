@@ -79,7 +79,11 @@ export function placeFurniture(state, id, item, pos) {
       return { key: String(seat.key), access, index };
     });
     if (new Set(seats.map((seat) => seat.key)).size !== seats.length) return "duplicate_seat_key";
-    n.furniture.push({ id:n.nextIds.furniture++, itemKey:item.key, x,y,rotation,width:fw,height:fh,cells,category:item.category ?? "unknown", seats });
+    const category=item.category ?? "unknown";
+    const stationType=category==="station" ? String(item.stationType ?? "kitchen") : null;
+    const stationCapacity=category==="station" ? integer(item.stationCapacity ?? 1,"item.stationCapacity",1) : null;
+    n.furniture.push({ id:n.nextIds.furniture++, itemKey:item.key, x,y,rotation,width:fw,height:fh,cells,category, seats,
+      stationType,stationCapacity,activeOrderIds:category==="station" ? [] : undefined });
     return true;
   });
 }
@@ -380,9 +384,9 @@ export function createOrder(state, id, customerId, recipe) {
     if (!recipe?.key || !Array.isArray(recipe.ingredients) || recipe.ingredients.length===0) return "recipe_definition_invalid";
     const price=amount(recipe.price,"recipe.price");
     if (price===0) return "recipe_price_must_be_positive";
-    n.orders.push({ id:n.nextIds.order++, customerId, recipeKey:recipe.key,
+    n.orders.push({ id:n.nextIds.order++, customerId, recipeKey:recipe.key, stationType:String(recipe.stationType ?? "kitchen"),
       ingredients:recipe.ingredients.map((e)=>({key:e.key,quantity:amount(e.quantity,"ingredient.quantity")})),
-      price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",
+      price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",stationFurnitureId:null,
       startedAtTick:null,readyAtTick:null,servedAtTick:null });
     c.status="ordered"; return true;
   });
@@ -393,7 +397,16 @@ export function startPreparation(state, id, orderId) {
     if (!o) return "order_not_found";
     if (o.status!=="queued") return "order_not_queued";
     for (const i of o.ingredients) if ((n.inventory[i.key] ?? 0)<i.quantity) return "insufficient_ingredient_stock";
+    const stations=n.furniture.filter((item)=>item.category==="station" && item.stationType===o.stationType)
+      .sort((a,b)=>a.id-b.id);
+    if (n.furniture.some((item)=>item.category==="station") && !stations.length) return "station_type_unavailable";
+    let station=null;
+    if (stations.length) {
+      station=stations.find((item)=>(item.activeOrderIds ?? []).length < item.stationCapacity);
+      if (!station) return "station_busy";
+    }
     for (const i of o.ingredients) n.inventory[i.key]-=i.quantity;
+    if (station) { station.activeOrderIds ??= []; station.activeOrderIds.push(o.id); o.stationFurnitureId=station.id; }
     o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks; return true;
   });
 }
@@ -403,7 +416,13 @@ export function advanceSimulation(state, id, ticks=1) {
     integer(ticks,"ticks",1);
     for (let step=0; step<ticks; step++) {
       n.tick++;
-      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
+      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) {
+        o.status="ready";
+        if (o.stationFurnitureId) {
+          const station=n.furniture.find((item)=>item.id===o.stationFurnitureId);
+          if (station) station.activeOrderIds=(station.activeOrderIds ?? []).filter((id)=>id!==o.id);
+        }
+      }
       advanceCustomerMovement(n);
       advanceEmployeeMovement(n);
       advanceEmployeeTasks(n);

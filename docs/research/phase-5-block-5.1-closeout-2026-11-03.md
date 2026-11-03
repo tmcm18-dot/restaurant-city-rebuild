@@ -7,7 +7,8 @@
 ## Implementación
 
 - `reconstruction/client/api-client.mjs`: cliente HTTP same-origin para login, sesión actual, logout, creación/lectura de sesiones y comandos.
-- `reconstruction/client/remote.html` + `remote.mjs`: página de control remoto que autentica, crea/recupera una sesión persistida, muestra el estado y envía comandos de apertura, stock, llegada de clientes y avance de ticks.
+- `reconstruction/client/remote.html` + `remote.mjs`: consola de control remoto para autenticar, crear/recuperar una sesión y enviar comandos.
+- `reconstruction/client/beta.html` + `beta.mjs`: escena isométrica PixiJS conectada a la misma API autenticada. Permite colocar mesa/cocina, contratar cocinero, configurar salida, cargar stock, abrir el restaurante, recibir/asignar clientes, crear pedidos, despachar cocina, avanzar ticks, servir y cobrar.
 - Las cookies de sesión permanecen HttpOnly. El token CSRF se mantiene en memoria y se envía en operaciones mutables. El navegador no recibe el token privilegiado del servicio.
 - `database/migrations/phase-5-apply.sh`: aplicación repetible del esquema de cuentas y sesiones web.
 - Workflow PostgreSQL ampliado para aplicar el esquema de autenticación antes de las pruebas.
@@ -39,3 +40,10 @@ Este cierre no convierte el servicio en producción lista:
 - falta configurar y verificar un despliegue real HTTPS con proxy/BFF same-origin;
 - faltan backup/restore, pruebas de carga, HA y observabilidad operativa;
 - el cliente Canvas 2D original sigue siendo una demo local; la página remota es una consola funcional mínima, no la integración completa de la escena isométrica.
+
+
+## Integración de escena Beta 0 — 2026-11-03
+
+- [Workflow Beta client 41728604884](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604884): **success**, build de la página Beta y suite core.
+- [Workflow core/client 41728604926](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604926): **success**, build multipágina y 49 pruebas core.
+- [Workflow API/PostgreSQL 41727849440](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849440): **success**, prueba de cocinero/estación a través del API, estado recuperado después del reinicio.

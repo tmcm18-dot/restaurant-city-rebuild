@@ -66,3 +66,9 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 - **5.6 — EN CURSO:** existen prototipos equivalentes Canvas 2D, PixiJS 8 y Phaser 4 con cargas de 500/1.000/2.000 placeholders. El build multipágina con Phaser pasó en [workflow 41732452966](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732452966). Faltan benchmarks controlados en navegador/dispositivos, validación de input/cámara/atlas/animaciones y recuperación de contexto; aún no hay renderer definitivo.
 - **5.7 — EN CURSO:** rate limiting persistente del login y backup/restore lógico PostgreSQL validados. Faltan controles de abuso para comandos de juego, gestión/recuperación de cuentas, TLS/despliegue real, backup remoto cifrado/PITR, RPO/RTO, HA, carga, observabilidad y alertas.
 - **Estado global:** Etapa 5 sigue ABIERTA hasta cerrar 5.6 y 5.7. No se declara readiness de producción ni paridad histórica.
+
+
+### Nuevos hitos técnicos de Etapa 5
+
+- **5.6 — harness de benchmark:** Playwright ejecuta los tres renderers en Chromium, con cargas de 500/1.000/2.000, medición de FPS/frame p95, heap disponible, redimensionado y prueba de input Phaser. Workflow [41733372592](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733372592) pendiente de resultado. La elección PixiJS continúa preliminar.
+- **5.7 — rate limiting de gameplay:** creación de sesiones y comandos ahora usan límites persistentes por jugador/IP; CI API/PostgreSQL [41733120880](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733120880) pasó con cinco pruebas. Ver [hitos de seguridad](docs/research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).

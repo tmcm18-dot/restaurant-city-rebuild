@@ -27,8 +27,8 @@ test("BFF client authenticates, creates a session, reads and sends idempotent co
   assert.equal((await api.getSession(91)).state.status,"open");
   const command=await api.command(91,{commandId:"open-1",type:"OPEN_RESTAURANT"});
   assert.equal(command.accepted,true);
-  assert.equal(calls[2].options.headers["x-csrf-token"],"csrf-1");
-  assert.equal(calls[4].options.headers["x-csrf-token"],"csrf-1");
+  assert.equal(calls[1].options.headers["x-csrf-token"],"csrf-1");
+  assert.equal(calls[3].options.headers["x-csrf-token"],"csrf-1");
   assert.equal(calls[2].options.credentials,"same-origin");
   await api.me();
   await api.logout();
@@ -38,5 +38,5 @@ test("BFF client authenticates, creates a session, reads and sends idempotent co
 test("BFF client surfaces HTTP errors and validates command envelopes",async()=>{
   const api=createApiClient({fetchImpl:async()=>response(401,{error:"unauthorized"})});
   await assert.rejects(()=>api.login("bad","bad"),error=>error.status===401&&error.message==="unauthorized");
-  await assert.rejects(()=>api.command(1,{type:"OPEN_RESTAURANT"}),/command_id_required/);
+  await assert.rejects(async()=>api.command(1,{type:"OPEN_RESTAURANT"}),/command_id_required/);
 });

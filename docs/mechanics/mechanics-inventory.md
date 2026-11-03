@@ -4,8 +4,8 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 
 | Sistema | Elementos a investigar | Estado |
 |---|---|---|
-| Economía | monedas, ingresos, gastos, precios y recompensas | Provisional |
-| Gourmet Points | obtención, progresión y desbloqueos | Provisional |
+| Economía | monedas, ingresos, gastos, precios y recompensas | Parcial: fuentes por plato, visitas, basura, árboles, arcades y objetos registradas; fórmula total de ingresos offline pendiente |
+| Gourmet Points | obtención, progresión y desbloqueos | Parcial: GP por platos, mejoras, visitas y ayuda documentados; tablas por versión disputadas |
 | Approval Rating | cálculo, variaciones y efectos | Parcial: deltas +/−0,01 y +/−0,1 en conflicto; popularidad y eficiencia separadas; baños/arcades pendientes |
 | Empleados | chef, waiter, janitor, bartender; contratación y asignación | Parcial: contratación, roles principales y cambio de energía 2010 documentados; bartender y parámetros por build pendientes |
 | Energía/turnos | disponibilidad, pausas y recuperación | Parcial: sistema antiguo y eliminación oficial del descanso el 2010-05-31 documentados; tasa 3x/5x y turnos posteriores pendientes |
@@ -13,15 +13,15 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Cocina | tiempos, colas, preparación y calidad | Parcial: mediciones comunitarias 2009 registradas; parámetros de build y límites reales pendientes |
 | Recetas | ingredientes, niveles de mejora y desbloqueos | Provisional |
 | Mercado | compra e intercambio de ingredientes | Provisional |
-| Regalos/vecinos | visitas, interacciones y límites | Provisional |
+| Regalos/vecinos | visitas, interacciones y límites | Parcial: recompensas por visita y ayuda a catástrofes separadas; intercambios/regalos pendientes |
 | Jardín | parcelas, cultivo, cosecha e ingredientes | Provisional |
 | Food Quiz | preguntas, respuestas y recompensas | Provisional |
 | Gourmet King | competencia, puntuación y premios | Provisional |
 | Decoración | colocación, rotación, espacio y efectos | Provisional |
 | Premios | logros, hitos y recompensas | Provisional |
 | Eventos | contenido temporal y campañas | Pendiente de versionado |
-| Arcade | minijuegos y recompensas | Provisional |
-| Ganancias offline | acumulación, límites y cálculo | Provisional |
+| Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |
+| Ganancias offline | acumulación, límites y cálculo | Parcial: Playfish anunció tope de hasta 7.000 monedas en febrero 2010 y máquinas offline en mayo 2010; fórmula posterior pendiente |
 | Cámara/álbum | captura y publicación social | Provisional |
 
 ## Preguntas técnicas por sistema
@@ -38,3 +38,10 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 Expediente: [`customer-service-popularity-audit-2026-11-02.md`](../research/customer-service-popularity-audit-2026-11-02.md). Datos estructurados: [`customers_service_popularity_historical.csv`](../../database/mechanics/customers_service_popularity_historical.csv).
 
 Estado: parcial. Las discrepancias de popularidad (+/-0,01 Gamezebo frente a +/-0,1 Wiki), baños y comportamiento de clientes arcade permanecen abiertas. Los tiempos son mediciones comunitarias fechadas en mayo de 2009, no constantes universales.
+
+
+## Investigación de economía, GP e ingresos offline
+
+Expediente: [`economy-gp-offline-audit-2026-11-02.md`](../research/economy-gp-offline-audit-2026-11-02.md). Datos estructurados: [`economy_gp_offline_historical.csv`](../../database/mechanics/economy_gp_offline_historical.csv).
+
+Estado: parcial. Las tablas GP de Gamezebo y Wiki no coinciden; se mantienen ambas series como disputadas. Se distingue el límite offline anunciado en febrero de 2010 del sistema de turnos y acumulación de máquinas introducido en mayo de 2010. Los ingresos pasivos se clasifican por objeto, fuente y período.

@@ -6,10 +6,10 @@ import {
   startPreparation, advanceSimulation, serveOrder, settleCustomer,
 } from "../src/engine.mjs";
 
-function setup() {
+function setup(open=true) {
   let current=createRestaurant({width:6,height:6,capacity:1});
   const apply=(result)=>{ assert.equal(result.accepted,true,result.reason); current=result.state; };
-  apply(openRestaurant(current,"open-1"));
+  if (open) apply(openRestaurant(current,"open-1"));
   return {get state(){return current;},apply};
 }
 test("creates restaurant with explicit provisional configuration",()=>{
@@ -40,8 +40,9 @@ test("rejects arrivals above configured capacity",()=>{
   assert.equal(admitCustomer(s.state,"customer-2").reason,"restaurant_at_capacity");
 });
 test("executes a complete customer, order, preparation, service and payment cycle",()=>{
-  const s=setup();
+  const s=setup(false);
   s.apply(addIngredientStock(s.state,"stock-1","tomato",3));
+  s.apply(openRestaurant(s.state,"open-after-stock"));
   s.apply(admitCustomer(s.state,"arrival-1"));
   const customerId=s.state.nextIds.customer-1;
   s.apply(seatCustomer(s.state,"seat-1",customerId,"table-1"));
@@ -75,12 +76,11 @@ test("cannot close restaurant with active customers",()=>{
   assert.equal(closeRestaurant(s.state,"close").reason,"active_customers_remain");
 });
 test("invalid satisfaction does not commit payment or ledger",()=>{
-  const s=setup(); s.apply(admitCustomer(s.state,"arrival"));
+  const s=setup(false); s.apply(addIngredientStock(s.state,"stock","x",1)); s.apply(openRestaurant(s.state,"open-after-stock")); s.apply(admitCustomer(s.state,"arrival"));
   const customerId=s.state.nextIds.customer-1;
   s.apply(seatCustomer(s.state,"seat",customerId,"seat-a"));
   s.apply(createOrder(s.state,"order",customerId,{key:"dish",price:7,prepTicks:0,ingredients:[{key:"x",quantity:1}]}));
   const orderId=s.state.nextIds.order-1;
-  s.apply(addIngredientStock(s.state,"stock","x",1));
   s.apply(startPreparation(s.state,"prep",orderId));
   s.apply(advanceSimulation(s.state,"tick",1));
   s.apply(serveOrder(s.state,"serve",orderId));

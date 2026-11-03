@@ -58,3 +58,11 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 
 - **Investigación histórica — niveles de recetas y recompensas de dominio:** Playfish confirma Cookbooks, boosts de monedas/GP/popularidad y +50% velocidad de camareros al completar un libro. Se agregaron 21 requisitos individuales de nivel 10 y recompensas comunitarias por receta, con estado por fuente. Las tablas GP de Gamezebo y Wiki siguen en conflicto. Ver auditoría docs/research/recipe-mastery-progression-audit-2026-11-03.md y CSV database/recipes/recipe_mastery_progression_historical.csv. La beta continúa pausada.
+
+
+## Actualización de Etapa 5 — 2026-11-03
+
+- **5.5 — CERRADO en ingestión, trazabilidad y promoción de los 38 CSV inventariados:** 1.867 filas y 1.867 registros de evidencia en PostgreSQL limpio; catálogos de recetas, ingredientes, objetos, eventos, progresión, economía, clientes, personal, avatar, social, comunicación, audio, mantenimiento, foto, construcción, jardines, quiz, estaciones y dominio de recetas promovidos/reconciliados según su modelo. Los catálogos de parámetros permanecen como metadatos históricos congelados, de solo lectura y en borrador; no se publican como balance runtime. Ver [cierre 5.5](docs/research/phase-5-block-5.5-closeout-2026-11-03.md) y [workflow 41732540447](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732540447).
+- **5.6 — EN CURSO:** existen prototipos equivalentes Canvas 2D, PixiJS 8 y Phaser 4 con cargas de 500/1.000/2.000 placeholders. El build multipágina con Phaser pasó en [workflow 41732452966](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732452966). Faltan benchmarks controlados en navegador/dispositivos, validación de input/cámara/atlas/animaciones y recuperación de contexto; aún no hay renderer definitivo.
+- **5.7 — EN CURSO:** rate limiting persistente del login y backup/restore lógico PostgreSQL validados. Faltan controles de abuso para comandos de juego, gestión/recuperación de cuentas, TLS/despliegue real, backup remoto cifrado/PITR, RPO/RTO, HA, carga, observabilidad y alertas.
+- **Estado global:** Etapa 5 sigue ABIERTA hasta cerrar 5.6 y 5.7. No se declara readiness de producción ni paridad histórica.

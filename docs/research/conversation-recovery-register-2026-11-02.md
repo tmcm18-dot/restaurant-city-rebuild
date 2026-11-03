@@ -286,3 +286,12 @@ Nuevos temas estructurados: Candy Factory, Christmas Toyshop, Winter Wonderland/
 No se encontró confirmación de que Ireland week fuera un evento St Patrick; no se le asignó esa etiqueta. Las fechas de First Class Meal y Bean and Mushroom Noodles se derivan del domingo de la semana anunciada y están marcadas como calculadas.
 
 El estado del bloque sigue **parcial**: faltan campañas y recetas temporales por recuperar y no se ha demostrado cobertura exhaustiva de 2009–2012.
+
+
+## 14. Ampliación de eventos y contenido temporal: segunda pasada (2026-11-03)
+
+Se actualizó el expediente de eventos de 37 a 61 registros (+24 IDs), sin duplicar claves existentes. La nueva pasada incorporó Pirates 2010 con recetas limitadas y fechas de aprendizaje; Gangster City cross-promotion/layouts; Year of the Tiger y recetas de preparación de San Valentín; Japanese theme/Mystery Crates; Alice in Wonderland part two; Mystery Boxes y clearance; Hollywood/Glitz and Glamour; Arabian Nights, Under the Tuscan Sun, Paris/Coffee Bar, Garden Cafe, Oktoberfest y Gothic/Halloween 2010; Venice/Pizzeria, Airport Week y transición monetaria Playfish Cash/Cooking Cash en 2011; Theatre, Weather Week, Spring Break, Sugar Shack, Geek Week, April Fools, Space Adventure y Trouble Makers en 2012.
+
+Las fechas de expiración, disponibilidad o unlock solo se fijaron cuando el post las declara. Las fechas calculadas por semana o calendario están señaladas. Las recompensas presentes únicamente en imágenes o páginas externas no transcritas permanecen sin especificar.
+
+Estado: parcial. El archivo oficial aún no fue revisado de forma exhaustiva mes por mes para todos los años, y las campañas de fan page, newsletters, foros y posts con imágenes no transcritas siguen pendientes.

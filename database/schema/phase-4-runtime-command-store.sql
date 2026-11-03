@@ -37,7 +37,7 @@ CREATE INDEX IF NOT EXISTS idx_runtime_command_receipts_session_time
 
 CREATE TABLE IF NOT EXISTS rc2.runtime_domain_events (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  session_id BIGINT NOT NULL REFERENCES rc2.restaurant_sessions(id) ON DELETE CASCADE,
+  session_id BIGINT NOT NULL REFERENCES rc2.reconstruction_sessions(id) ON DELETE CASCADE,
   event_sequence BIGINT NOT NULL CHECK (event_sequence >= 1),
   command_id TEXT NOT NULL,
   event_type TEXT NOT NULL CHECK (length(event_type) BETWEEN 1 AND 160),

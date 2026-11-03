@@ -390,3 +390,10 @@ Estado: parcial por condiciones de foros y detalles de imágenes aún no recuper
 Se añadieron Italy Euro Trip week y dos Sunday Specials de marzo de 2011: Dutch Apple Berry Pie (domingo 20, fecha derivada) y Spaghetti Aglio e Olio (domingo 27, fecha derivada). El post del 22 de marzo identifica ambos platos y su relación temporal con la semana anterior/actual.
 
 Estado: parcial.
+
+
+## 28. Cierre de la pasada del blog oficial (2026-11-03)
+
+Se completó la revisión de los archivos mensuales visibles del blog oficial entre junio de 2009 y mayo de 2012 (36 meses: 7 meses de 2009, 12 de 2010, 12 de 2011 y 5 de 2012) y la contrastación de etiquetas temáticas relevantes. Octubre 2010 se contrastó por etiquetas Halloween/Trick or Treat, ya que el archivo mensual no fue recuperable directamente.
+
+Resultado final de esta pasada: 135 registros únicos en el CSV. La pasada del blog oficial queda cerrada. El bloque global continúa parcial por imágenes no transcritas, newsletters, FAQs/foros, fan page y promociones efímeras sin archivo completo.

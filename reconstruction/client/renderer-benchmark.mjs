@@ -2,7 +2,7 @@ import {chromium} from "playwright";
 import {spawn} from "node:child_process";
 
 const origin="http://127.0.0.1:4173";
-const server=spawn(process.execPath,["node_modules/vite/bin/vite.js","preview","--host","127.0.0.1","--port","4173","--strictPort"],{stdio:"ignore"});
+const server=spawn("npm",["run","preview","--","--host","127.0.0.1","--port","4173","--strictPort"],{stdio:"ignore"});
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function waitForServer(){
   for(let attempt=0;attempt<60;attempt++){

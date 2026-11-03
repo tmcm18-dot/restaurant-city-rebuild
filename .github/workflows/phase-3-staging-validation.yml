@@ -1,0 +1,69 @@
+name: Phase 3 CSV staging validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/**/*.csv"
+      - "database/staging/**"
+      - "scripts/phase3_stage_csv.py"
+      - ".github/workflows/phase-3-staging-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  stage-historical-csv:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rc
+          POSTGRES_PASSWORD: rc_test
+          POSTGRES_DB: restaurant_city_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rc -d restaurant_city_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install importer dependency
+        run: python -m pip install "psycopg[binary]>=3.2,<4"
+      - name: Create isolated staging tables
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/staging/phase-3-staging.sql
+      - name: Stage every historical CSV
+        run: python scripts/phase3_stage_csv.py --commit "$GITHUB_SHA"
+      - name: Assert batch, file and row counts
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            b RECORD;
+            source_count INTEGER;
+            row_count BIGINT;
+          BEGIN
+            SELECT * INTO b FROM rc2.import_batches
+            WHERE batch_key = 'phase3-' || left(current_setting('app.test_commit', true), 12)
+            LIMIT 1;
+            IF NOT FOUND THEN
+              SELECT * INTO b FROM rc2.import_batches ORDER BY id DESC LIMIT 1;
+            END IF;
+            SELECT count(*) INTO source_count FROM rc2.import_sources WHERE batch_id=b.id;
+            SELECT count(*) INTO row_count FROM rc2.import_rows WHERE batch_id=b.id;
+            IF b.batch_status <> 'validated' OR source_count <> 29 OR b.imported_files <> 29 THEN
+              RAISE EXCEPTION 'staging batch/file validation failed: status %, sources %, imported %',
+                b.batch_status, source_count, b.imported_files;
+            END IF;
+            IF row_count <> b.imported_rows OR row_count = 0 THEN
+              RAISE EXCEPTION 'staging row count mismatch: rows %, recorded %', row_count, b.imported_rows;
+            END IF;
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %', source_count, row_count;
+          END $$;
+          SQL

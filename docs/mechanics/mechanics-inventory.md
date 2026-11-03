@@ -11,7 +11,7 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Energía/turnos | disponibilidad, pausas y recuperación | Parcial: sistema antiguo y eliminación oficial del descanso el 2010-05-31 documentados; tasa 3x/5x y turnos posteriores pendientes |
 | Menú | selección de platos y capacidad de servicio | Parcial: flujo de servicio y abandono documentados; capacidad derivada de empleados no normativa |
 | Cocina | tiempos, colas, preparación y calidad | Parcial: mediciones comunitarias 2009 registradas; parámetros de build y límites reales pendientes |
-| Recetas | ingredientes, niveles de mejora y desbloqueos | Provisional |
+| Recetas | ingredientes, niveles de mejora, prerequisitos, dominio y cookbooks | Parcial: 21 páginas individuales aportan requisitos de nivel 10; Playfish confirma boosts de Cookbooks y recompensas; GP por servicio/mejora en Gamezebo y Wiki difieren; niveles 2–9 y magnitudes por receta pendientes |
 | Mercado | compra e intercambio de ingredientes | Parcial: tres ingredientes diarios y rangos de precios divergentes; intercambio 1:1 y regalos separados |
 | Regalos/vecinos | visitas, interacciones y límites | Parcial: visitas, ayuda a catástrofes, primera visita con ingrediente, intercambio, regalos, solicitudes y cajas documentados; límites/versiones pendientes |
 | Jardín | parcelas, cultivo, cosecha e ingredientes | Parcial: 9 parcelas por niveles, semilla de 2.000 monedas, 48 horas regadas, sequía pausa crecimiento y cosecha aleatoria; riego por clic y pools por versión pendientes |

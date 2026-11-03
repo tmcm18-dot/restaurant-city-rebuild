@@ -12,9 +12,9 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Menú | selección de platos y capacidad de servicio | Parcial: flujo de servicio y abandono documentados; capacidad derivada de empleados no normativa |
 | Cocina | tiempos, colas, preparación y calidad | Parcial: mediciones comunitarias 2009 registradas; parámetros de build y límites reales pendientes |
 | Recetas | ingredientes, niveles de mejora y desbloqueos | Provisional |
-| Mercado | compra e intercambio de ingredientes | Provisional |
-| Regalos/vecinos | visitas, interacciones y límites | Parcial: recompensas por visita y ayuda a catástrofes separadas; intercambios/regalos pendientes |
-| Jardín | parcelas, cultivo, cosecha e ingredientes | Provisional |
+| Mercado | compra e intercambio de ingredientes | Parcial: tres ingredientes diarios y rangos de precios divergentes; intercambio 1:1 y regalos separados |
+| Regalos/vecinos | visitas, interacciones y límites | Parcial: visitas, ayuda a catástrofes, primera visita con ingrediente, intercambio, regalos, solicitudes y cajas documentados; límites/versiones pendientes |
+| Jardín | parcelas, cultivo, cosecha e ingredientes | Parcial: 9 parcelas por niveles, semilla de 2.000 monedas, 48 horas regadas, sequía pausa crecimiento y cosecha aleatoria; riego por clic y pools por versión pendientes |
 | Food Quiz | preguntas, respuestas y recompensas | Provisional |
 | Gourmet King | competencia, puntuación y premios | Provisional |
 | Decoración | colocación, rotación, espacio y efectos | Provisional |
@@ -45,3 +45,10 @@ Estado: parcial. Las discrepancias de popularidad (+/-0,01 Gamezebo frente a +/-
 Expediente: [`economy-gp-offline-audit-2026-11-02.md`](../research/economy-gp-offline-audit-2026-11-02.md). Datos estructurados: [`economy_gp_offline_historical.csv`](../../database/mechanics/economy_gp_offline_historical.csv).
 
 Estado: parcial. Las tablas GP de Gamezebo y Wiki no coinciden; se mantienen ambas series como disputadas. Se distingue el límite offline anunciado en febrero de 2010 del sistema de turnos y acumulación de máquinas introducido en mayo de 2010. Los ingresos pasivos se clasifican por objeto, fuente y período.
+
+
+## Investigación de jardines y obtención de ingredientes
+
+Expediente: [`gardens-ingredients-audit-2026-11-02.md`](../research/gardens-ingredients-audit-2026-11-02.md). Datos estructurados: [`gardens_ingredients_historical.csv`](../../database/mechanics/gardens_ingredients_historical.csv).
+
+Estado: parcial. El jardín tiene nueve desbloqueos por nivel, semilla de 2.000 monedas y 48 horas de crecimiento efectivo regado. La pausa por sequía está corroborada por varias guías; la cantidad de horas añadidas por clic y la evolución del pool de ingredientes requieren verificación por build. Las recompensas diarias y del mercado difieren entre snapshots.

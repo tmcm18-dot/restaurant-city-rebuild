@@ -55,3 +55,6 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 
 - **Investigación histórica — estaciones funcionales y progresión por recetas:** Sushi Bar, Lounge Bar, Bowling Alley, Coffee Bar, Karaoke Bar, Smoothie Station, Gourmet BBQ Grill, Candy Shop y Pizzeria. Se registran desbloqueos, capacidad, empleados, mejoras y recompensas por recetas. Datos: [special_stations_historical.csv](database/items/special_stations_historical.csv); [auditoría](docs/research/special-stations-audit-2026-11-03.md). Estado parcial por FAQs no recuperadas y estaciones con cadenas incompletas. La beta continúa pausada.
+
+
+- **Investigación histórica — niveles de recetas y recompensas de dominio:** Playfish confirma Cookbooks, boosts de monedas/GP/popularidad y +50% velocidad de camareros al completar un libro. Se agregaron 21 requisitos individuales de nivel 10 y recompensas comunitarias por receta, con estado por fuente. Las tablas GP de Gamezebo y Wiki siguen en conflicto. Ver auditoría docs/research/recipe-mastery-progression-audit-2026-11-03.md y CSV database/recipes/recipe_mastery_progression_historical.csv. La beta continúa pausada.

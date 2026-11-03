@@ -50,4 +50,8 @@ Cada recurso deberá registrarse con hash SHA-256, tamaño, origen, fecha de adq
 
 Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversation-recovery-register-2026-11-02.md). Reúne los bloques investigados en conversaciones que todavía requieren consolidación documental, identifica discrepancias y define el orden de recuperación.
 
+## Ciclos históricos consolidados recientemente
+
+- **Cámara, fotografías y álbum social:** auditoría [photo-capture-social-album-audit-2026-11-03.md](photo-capture-social-album-audit-2026-11-03.md), datos [photo_capture_historical.csv](../../database/media/photo_capture_historical.csv). Estado parcial: lanzamiento y actualización de tamaño confirmados por Playfish; operación detallada corroborada por Gamezebo; Gourmet Edition iOS desconocido.
+
 **Advertencia:** que un hallazgo figure en ese registro no significa que ya esté confirmado ni que el bloque esté cerrado. Cada investigación debe recuperar URLs y evidencia, estructurar los datos y superar la verificación del repositorio antes de marcarse como completa.

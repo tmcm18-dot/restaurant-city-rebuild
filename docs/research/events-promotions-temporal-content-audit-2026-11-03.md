@@ -481,3 +481,27 @@ Fuentes:
 
 ### E. Estado de este ciclo
 Se recuperaron siete promociones/gifts individualizados (seis nuevas filas y un regalo añadido a una fila existente), newsletter workflow and community FAQ evidence. No newsletter email corpus or full Playfish challenge FAQ archive was recovered. Este ciclo de búsqueda externa queda documentado como **parcial con límites de archivo**, no como catálogo total de regalos ni recetas dominicales.
+
+
+## 30. Cierre de búsqueda recuperable de fuentes externas (2026-11-03)
+
+### Contraste adicional de fuentes comunitarias
+La página comunitaria Restaurant City Wiki, artículo Ingredients, conserva un snapshot que declara 101 ingredientes disponibles al 8 abr. 2012 y enumera canales de obtención: hasta cinco ingredientes por racha diaria, primera visita a vecinos, quiz, mercado, jardín, Gourmet King, Mystery Crates, regalos de amigos, regalo diario por ser fan de Facebook, enlaces de fan page aproximadamente cada dos días, sección Freebies del foro Playfish y recompensas de subida de nivel. Esta información se clasifica como comunitaria y fechada; no se traslada como regla universal a builds anteriores. En particular, el máximo de cinco contradice la FAQ española/guías más antiguas que hablan de tres; se mantiene la discrepancia versionada.
+Fuente: https://restaurantcity.fandom.com/wiki/Ingredients
+
+La guía contemporánea de Gamezebo confirma The Restaurant City Times como newsletter semanal accesible desde el buzón, el quiz diario de 10 segundos y el ingrediente aleatorio por respuesta correcta.
+Fuente: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/
+
+La entrada oficial User Generated Content del 20 nov. 2010 recomienda registrarse en el foro para reclamar ingredientes/monedas y usar la fan page para ingredientes gratuitos; dice que los freebies de fan page duraban 24h desde su publicación. Fuente: https://officialrestaurantcity.wordpress.com/category/user-generated-content/
+
+### Límite de archivo
+Se buscaron variantes de consultas por dominio AOL, Playfish, Gamezebo, Fandom, foros y blog oficial. Los resultados públicos recuperables repiten principalmente los regalos ya incorporados. No apareció un dump verificable de publicaciones completas de Facebook ni un corpus de newsletters. Los enlaces a foros oficiales se conservan como referencias en los posts, pero su contenido no se pudo abrir. Por tanto no se agregan recompensas hipotéticas ni se reconstruyen recetas de Sunday Special sin email/lista original.
+
+### Cierre del ciclo
+Se cierra la búsqueda externa **hasta donde llega la evidencia pública recuperable**:
+- 141 filas en CSV, seis nuevas filas de regalos AOL y una ampliación del registro Ireland/Ham.
+- Newsletter y canales de obtención documentados sin inventar el contenido de emails.
+- FAQ comunitaria preservada con clasificación de fuente y advertencia de discrepancias.
+- Referencias a FAQs de Playfish registradas, pero su contenido completo sigue no recuperado.
+
+Estado del ciclo: **cerrado por agotamiento de fuentes públicas recuperables; no equivale a catálogo exhaustivo**. El bloque general de eventos/promociones sigue parcial por archivos privados o eliminados, newsletters originales, imágenes de catálogos y contenido de foros no recuperable.

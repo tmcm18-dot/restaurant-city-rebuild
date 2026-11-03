@@ -24,6 +24,12 @@ jobs:
       - name: Build browser beta
         working-directory: reconstruction/client
         run: npm run build
+      - name: Install Chromium for renderer validation
+        working-directory: reconstruction/client
+        run: npx playwright install --with-deps chromium
+      - name: Benchmark Canvas, PixiJS and Phaser renderers
+        working-directory: reconstruction/client
+        run: npm run benchmark
       - name: Run core tests
         working-directory: reconstruction/core
         run: node --test

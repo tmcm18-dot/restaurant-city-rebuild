@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {Pool} from "pg";
 import {resolve,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
-import {parseCsv,PHASE5_CSV_FILES} from "../src/historical-import.mjs";
+import {parseCsv,PHASE5_CSV_FILES,importHistoricalCsvFiles} from "../src/historical-import.mjs";
+const here=dirname(fileURLToPath(import.meta.url));
 
 test("CSV parser preserves quoted commas, newlines and escaped quotes",()=>{
   const parsed=parseCsv('id,name,notes\r\n1,"Tea, hot","line one\nline two"\r\n2,"A ""quoted"" name",ok\r\n');
@@ -23,6 +24,9 @@ test("Phase 5 historical inventory is imported idempotently as traceable evidenc
     const records=await pool.query(
       "SELECT count(*)::int AS imported FROM rc2.data_import_records r JOIN rc2.data_import_batches b ON b.id=r.batch_id WHERE b.batch_key LIKE 'phase5:%' AND r.record_status='imported' AND r.target_entity='evidence_record'");
     assert.equal(records.rows[0].imported,732);
+    const replay=await importHistoricalCsvFiles(pool,{rootDir:resolve(here,"../../..")});
+    assert.equal(replay.length,PHASE5_CSV_FILES.length);
+    assert.ok(replay.every(item=>item.skipped===true));
     const missing=await pool.query(
       "SELECT count(*)::int AS missing FROM rc2.evidence_records e WHERE e.notes LIKE 'CSV record key:%' AND (e.claim IS NULL OR e.source_id IS NULL)");
     assert.equal(missing.rows[0].missing,0);

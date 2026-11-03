@@ -107,3 +107,15 @@ Criterios de aceptación documental:
 - reglas de integridad y pruebas identificadas.
 
 **Pendiente:** integrar con los bloques anteriores, validar dependencias y ejecutar en PostgreSQL. Este bloque no cierra la etapa 2.
+
+
+## Evidencia histórica recuperada (2026-11-03)
+
+Auditoría: [restaurant-layout-construction-audit-2026-11-03.md](../research/restaurant-layout-construction-audit-2026-11-03.md).
+
+Datos estructurados:
+- [Dimensiones interiores por fuente](../../database/construction/interior_dimensions_historical.csv)
+- [Expansiones exteriores por fuente](../../database/construction/outdoor_expansions_historical.csv)
+- [Reglas históricas de construcción y colocación](../../database/construction/construction_placement_rules_historical.csv)
+
+Playfish confirmó tres layouts guardados (slots 2 y 3 en niveles 10 y 20), la acción de guardar todos los objetos al inventario, el tileado exterior desde enero de 2010, stacking de un lote específico y giro del Magical Cupid Statue. Las tablas de tamaño por nivel y expansión exterior siguen en conflicto entre Gamezebo y Wiki. Mantener las huellas, pivotes, colisiones y rotación universal como provisionales.

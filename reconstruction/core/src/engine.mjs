@@ -124,7 +124,7 @@ export function admitCustomer(state, id, customer = {}) {
     n.customers.push({ id:n.nextIds.customer++, externalKey:customer.externalKey ?? null,
       status:"waiting", arrivedAtTick:n.tick, seatKey:null, satisfaction:null,
       patienceRemainingTicks:integer(customer.patienceTicks ?? n.config.customerPatienceTicks,"customer.patienceTicks",1),
-      waitTicks:0, queuePosition:waiting+1,
+      preferences:structuredClone(customer.preferences ?? {}), waitTicks:0, queuePosition:waiting+1,
       position, destination:null, route:[], movementState:"idle", movementFailure:null });
     return true;
   });
@@ -454,6 +454,30 @@ function advanceEmployeeTasks(state) {
   }
 }
 
+
+export function evaluateCustomerRecipePreference(customer, recipe) {
+  const preferences=customer.preferences ?? {};
+  const ingredientKeys=(recipe.ingredients ?? []).map((item)=>String(item.key));
+  const avoided=(preferences.avoidIngredients ?? []).map(String);
+  const conflicts=ingredientKeys.filter((key)=>avoided.includes(key));
+  if (conflicts.length) return {accepted:false,score:-100,conflicts,matchedTags:[]};
+  let score=0;
+  const reasons=[];
+  if (preferences.preferredCuisine && recipe.cuisine) {
+    if (String(preferences.preferredCuisine).toLowerCase()===String(recipe.cuisine).toLowerCase()) {
+      score+=10; reasons.push("preferred_cuisine_match");
+    } else { score-=5; reasons.push("preferred_cuisine_mismatch"); }
+  }
+  const tags=(recipe.tags ?? []).map(String);
+  const matchedTags=(preferences.preferredTags ?? []).map(String).filter((tag)=>tags.includes(tag));
+  score+=matchedTags.length*5;
+  if (matchedTags.length) reasons.push("preferred_tags_match");
+  const dislikedTags=(preferences.dislikedTags ?? []).map(String).filter((tag)=>tags.includes(tag));
+  score-=dislikedTags.length*5;
+  if (dislikedTags.length) reasons.push("disliked_tags_match");
+  return {accepted:true,score,conflicts:[],matchedTags,reasons};
+}
+
 export function createOrder(state, id, customerId, recipe) {
   return command(state, id, (n) => {
     const c=n.customers.find((x)=>x.id===customerId);
@@ -462,7 +486,10 @@ export function createOrder(state, id, customerId, recipe) {
     if (!recipe?.key || !Array.isArray(recipe.ingredients) || recipe.ingredients.length===0) return "recipe_definition_invalid";
     const price=amount(recipe.price,"recipe.price");
     if (price===0) return "recipe_price_must_be_positive";
+    const preferenceEvaluation=evaluateCustomerRecipePreference(c,recipe);
+    if (!preferenceEvaluation.accepted) return "recipe_conflicts_with_customer_preferences";
     n.orders.push({ id:n.nextIds.order++, customerId, recipeKey:recipe.key, stationType:String(recipe.stationType ?? "kitchen"),
+      preferenceEvaluation,
       ingredients:recipe.ingredients.map((e)=>({key:e.key,quantity:amount(e.quantity,"ingredient.quantity")})),
       price,prepTicks:integer(recipe.prepTicks ?? 0,"recipe.prepTicks"),status:"queued",stationFurnitureId:null,queuedForStation:false,queueRequestedAtTick:null,
       startedAtTick:null,readyAtTick:null,servedAtTick:null });

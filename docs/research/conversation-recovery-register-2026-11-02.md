@@ -438,3 +438,12 @@ El catálogo pasó a **146 registros**. Se incorporaron objetos oficiales de Und
 Se corrigieron y enriquecieron los efectos de Chocolate Fountain y Magical Cupid Statue a partir del post oficial del 29 de enero de 2010. Los efectos no publicados permanecen parciales; no se inventaron valores para objetos cuyo post solo muestra imagen o los llama funcionales.
 
 Estado: parcial. La evidencia textual de objetos funcionales está mucho mejor cubierta, pero la transcripción de imágenes y el catálogo completo de tienda/coleccionables siguen sin cobertura demostrable.
+
+
+### Tercera pasada y control de clasificación del catálogo (2026-11-03)
+
+El CSV alcanzó **175 filas**. Se incorporaron Crazy Planets Pinball y Deep Sea Arcade (1 coin por uso), Mirror of Gluttony (1.500/4h y rotura cada 15 usos), Magic Broom (+1 janitor; solo basura; 48h), Magic Staircase (+1 popularidad), Hamster Wheel Arcade, Wurst and Sauerkraut Stall (850/4h) y Frau Drink Dispenser (+5%). Se añadieron artículos funcionales y decorativos de Tuscany y Arabian Nights: Italian Brass Stove (+15%), Pot-Washer (10% más rápido limpiando), Fruit Press Dispenser (+12%), Dazzling Oasis (+1 popularidad), Arabic Stove (+1%) y Well Dispenser (+1%).
+
+Se corrigió una clasificación: la publicación oficial de Arabian Nights dice que Sands of Time y Clothes Line no son funcionales; Sands of Time se cambió a decoración y se evitó convertir texto promocional en efecto de juego. Elephant y Camel se describen como atracciones con posibilidad de paseos, sin efecto numérico. Oyster Farm se consolidó en una sola fila con su ingreso oficial de 400 coins/4h y ventana de tienda hasta el 13 jun. 2010.
+
+El expediente incluye las limitaciones de imágenes no recuperables de 2012 y mantiene el estado global del catálogo como parcial.

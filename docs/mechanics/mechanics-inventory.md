@@ -98,6 +98,7 @@ Estado: parcial. Se separan Awards acumulativos (Wiki comunitaria), progreso por
 
 | Sistema social | vecinos, visitas, regalos, intercambio y comunidad | Parcial: 27 interacciones históricas estructuradas; límites, rankings y detalles por build incompletos; iOS Gourmet Edition separada del cliente Facebook |
 | Avatar e identidad | creación del avatar, ropa, uniformes, empleados-avatar, clientes, fotografías y plataformas | Parcial: 22 hallazgos históricos estructurados; editor Facebook y prendas temáticas documentados; Uniform y clientes-amigos dependen de Wiki; catálogo completo y diferencias por build pendientes |
+| Comunicación y correo | buzón, mensajes de vecinos, intercambios, newsletters, regalos y avisos | Parcial: 23 registros históricos; buzón, contador no leído, mensajes, trade notices y newsletter interna descritos por Gamezebo; Playfish confirma rediseño 2010 y email semanal externo con regalos; faltan emails originales, ventanas y notificaciones técnicas |
 
 
 ## Investigación de avatar, identidad y personalización
@@ -105,3 +106,10 @@ Estado: parcial. Se separan Awards acumulativos (Wiki comunitaria), progreso por
 Expediente: [avatar-identity-personalization-audit-2026-11-03.md](../research/avatar-identity-personalization-audit-2026-11-03.md). Datos: [avatar_personalization_historical.csv](../../database/identity/avatar_personalization_historical.csv).
 
 Estado: parcial. Playfish confirma ropa de avatar desde el lanzamiento, prendas temáticas, disfraces Gourmet King, selección aleatoria de vestuario de clientes a partir de objetos de cambio y mejora de fotos sociales. Gamezebo describe el editor, rotación de vista y cámara; el panel Uniform, vestuario predeterminado y clientes-amigos/NPC se mantienen comunitarios. Gourmet Edition iOS se documenta aparte. No se recuperó el catálogo completo ni el editor ejecutable.
+
+
+## Investigación de comunicación interna, correo y notificaciones
+
+Expediente: [communication-mail-notifications-audit-2026-11-03.md](../research/communication-mail-notifications-audit-2026-11-03.md). Datos: [communication_mail_notifications_historical.csv](../../database/communication/communication_mail_notifications_historical.csv).
+
+Estado: parcial. Se separan el buzón interno (mensajes de vecinos, quiz, solicitudes de intercambio y The Restaurant City Times), la newsletter externa semanal por email de Playfish y las superficies Facebook Requests/Home/feed. Gamezebo documenta sobre con contador no leído, acceso por buzón rojo, lectura/respuesta y limitación de mensajería en fullscreen. Playfish confirma rediseño de newsletters el 2010-02-02 y el uso del email semanal para regalos y datos de Sunday Special. Una copia archivada del anuncio de regalos del 2010-08-11 describe aceptación dentro del juego, deduplicación entre Facebook y el buzón, y ausencia de correo de confirmación al aceptar. No se recuperaron emails originales, cliente ejecutable, centro de notificaciones general ni reglas completas de pop-ups.

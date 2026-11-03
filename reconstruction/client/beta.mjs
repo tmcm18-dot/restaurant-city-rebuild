@@ -41,7 +41,8 @@ $("beta-create").addEventListener("click",()=>act(async()=>{const r=await api.cr
 $("beta-load").addEventListener("click",()=>act(async()=>{const id=Number($("beta-session-id").value);if(!Number.isSafeInteger(id)||id<=0)throw new Error("ID de sesión inválido");const r=await api.getSession(id);sessionId=id;state=r.state;customerId=state.customers.filter(c=>!["departed","rejected"].includes(c.status)).at(-1)?.id??null;orderId=state.orders.filter(o=>!["settled","cancelled"].includes(o.status)).at(-1)?.id??null;draw();say("Sesión recuperada · versión "+r.version);}));
 $("beta-table").addEventListener("click",()=>act(()=>command("PLACE_FURNITURE",{item:{key:"beta-table",width:1,height:1,category:"table",seats:[{key:"seat-a",access:{x:0,y:1}},{key:"seat-b",access:{x:1,y:0}}]},position:selected})));
 $("beta-station").addEventListener("click",()=>act(()=>command("PLACE_FURNITURE",{item:{key:"beta-station",width:1,height:1,category:"station",stationType:"kitchen",stationCapacity:1,workAccess:{x:1,y:0}},position:selected})));
-$("beta-cook").addEventListener("click",()=>act(()=>command("HIRE_EMPLOYEE",{employee:{role:"cook"}})));\n$("beta-exit").addEventListener("click",()=>act(()=>command("CONFIGURE_RESTAURANT_EXIT",{point:{x:size-1,y:size-1}})));
+$("beta-cook").addEventListener("click",()=>act(()=>command("HIRE_EMPLOYEE",{employee:{role:"cook"}})));
+$("beta-exit").addEventListener("click",()=>act(()=>command("CONFIGURE_RESTAURANT_EXIT",{point:{x:size-1,y:size-1}})));
 $("beta-stock").addEventListener("click",()=>act(()=>command("ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:10})));
 $("beta-open").addEventListener("click",()=>act(()=>command("OPEN_RESTAURANT")));
 $("beta-arrive").addEventListener("click",()=>act(async()=>{await command("ADMIT_CUSTOMER",{customer:{externalKey:"beta-customer-"+(serial+1)}});customerId=state.customers.at(-1)?.id??null;}));

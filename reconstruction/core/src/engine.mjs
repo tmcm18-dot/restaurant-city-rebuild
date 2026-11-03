@@ -406,6 +406,7 @@ export function startPreparation(state, id, orderId) {
       if (!station) return "station_busy";
     }
     for (const i of o.ingredients) n.inventory[i.key]-=i.quantity;
+    o.queuedForStation=false;
     if (station) { station.activeOrderIds ??= []; station.activeOrderIds.push(o.id); o.stationFurnitureId=station.id; }
     o.status="preparing"; o.startedAtTick=n.tick; o.readyAtTick=n.tick+o.prepTicks; return true;
   });
@@ -418,6 +419,13 @@ export function queuePreparation(state, id, orderId) {
     if (order.status!=="queued") return "order_not_queued";
     const stations=n.furniture.filter((item)=>item.category==="station" && item.stationType===order.stationType);
     if (!stations.length) return "station_type_unavailable";
+    const reserved={};
+    for (const queued of n.orders.filter((item)=>item.status==="queued" && item.queuedForStation)) {
+      for (const ingredient of queued.ingredients) reserved[ingredient.key]=(reserved[ingredient.key]??0)+ingredient.quantity;
+    }
+    for (const ingredient of order.ingredients) {
+      if ((n.inventory[ingredient.key]??0)-(reserved[ingredient.key]??0)<ingredient.quantity) return "insufficient_ingredient_stock";
+    }
     order.queuedForStation=true; order.queueRequestedAtTick=n.tick;
     return true;
   });

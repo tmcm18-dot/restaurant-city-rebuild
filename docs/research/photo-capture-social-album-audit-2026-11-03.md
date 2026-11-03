@@ -6,7 +6,7 @@
 
 ## Archivos y relación con investigaciones previas
 
-- Datos específicos: `database/media/photo_capture_historical.csv` (13 registros, 13 columnas).
+- Datos específicos: `database/media/photo_capture_historical.csv` (14 registros, 13 columnas).
 - Identidad/avatar: `database/identity/avatar_personalization_historical.csv`, registros AV-003, AV-018 y AV-019.
 - Sistema social: `database/social/social_multiplayer_historical.csv`, registro SOC-022.
 - Esta auditoría profundiza las referencias fotográficas ya existentes; no duplica esos registros en los CSV anteriores.
@@ -18,6 +18,14 @@ El post de Playfish **“Say cheese in Restaurant City!”** anuncia que la func
 Fuente primaria: https://officialrestaurantcity.wordpress.com/2009/06/29/say-cheese-in-restaurant-city/
 
 La publicación confirma el lanzamiento y el propósito social, pero no describe el diálogo de captura, los formatos, las dimensiones, el nombre del álbum, la privacidad ni el mecanismo técnico de publicación.
+
+## Nota cronológica: observación de jugador del 24 de junio de 2009
+
+Un blog de jugador contemporáneo, fechado el 24-06-2009, dice que tras una ventana de mantenimiento apareció una función llamada “Photo Feed”. El autor menciona fotos del restaurante propio, de otros restaurantes y de la pantalla “Dress Yourself” del avatar.
+
+Fuente comunitaria: https://shadowcraze.blogspot.com/2009/06/
+
+Esta fecha antecede en cinco días al anuncio oficial de Playfish del 29-06-2009. No se puede determinar si fue una observación durante un despliegue previo, una diferencia entre disponibilidad y anuncio o una fecha imprecisa. Por eso el 24 de junio se registra como observación comunitaria provisional y el 29 de junio se conserva como fecha del anuncio primario.
 
 ## 2. Captura de restaurante — interfaz descrita por Gamezebo
 
@@ -67,6 +75,7 @@ Fuente de contexto de plataforma: https://sports.yahoo.com/2011-08-25-restaurant
 | Elemento | Evidencia | Estado |
 |---|---|---|
 | Lanzamiento de foto social | Playfish, 29-06-2009 | Confirmado |
+| Observación previa de Photo Feed | Blog de jugador, 24-06-2009; fecha anterior al anuncio oficial | Provisional; no sustituye la fecha primaria |
 | Cámara principal del restaurante | Gamezebo | Corroborado |
 | Captura de habitación completa | Gamezebo + screenshot RC_68 | Corroborado |
 | Captura del viewport/zoom actual | Gamezebo + screenshot RC_69 | Corroborado |
@@ -104,4 +113,4 @@ No se recuperó código ejecutable ni asset original de la función; las imágen
 
 ## Cierre del ciclo
 
-Se cerró la pasada de las fuentes públicas localizadas para el flujo de fotografía del cliente Facebook: anuncio de lanzamiento, guía operativa, capturas del diálogo y anuncio de aumento de tamaño. El sistema queda **PARCIAL**, no completamente especificado. Gourmet Edition iOS permanece **DESCONOCIDO** para este sistema. La falta de documentación sobre detalles técnicos no se convierte en una afirmación de inexistencia.
+Se cerró la pasada de las fuentes públicas localizadas para el flujo de fotografía del cliente Facebook: observación comunitaria del 24-06-2009, anuncio oficial del 29-06-2009, guía operativa, capturas del diálogo y anuncio de aumento de tamaño. El sistema queda **PARCIAL**, no completamente especificado. Gourmet Edition iOS permanece **DESCONOCIDO** para este sistema. La falta de documentación sobre detalles técnicos no se convierte en una afirmación de inexistencia.

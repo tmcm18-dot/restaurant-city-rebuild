@@ -126,3 +126,10 @@ Workflow [41729135247](https://github.com/tmcm18-dot/restaurant-city-rebuild/act
 ### 5.5 — promoción de parámetros de personal y energía
 
 Workflow [41729503216](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729503216) pasó con 34 definiciones de parámetros, 34 valores y 68 vínculos de evidencia. El config set histórico queda `frozen`, namespace `read_only` y versión `draft`, no publicado. Los valores contradictorios de recuperación de energía se conservan por separado y disputados. Ver [hito 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md).
+
+
+## Cierre definitivo del bloque 5.5 — 2026-11-03
+
+**5.5 CERRADO** en el alcance de ingestión reproducible, trazabilidad, evidencia y promoción de los catálogos históricos inventariados. El workflow [41732540447](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732540447) terminó en `success` desde PostgreSQL limpio: 38 CSV, 1.867 filas, 1.867 registros de evidencia, promoción de recetas/ingredientes, objetos, eventos, progresión y 18 catálogos de parámetros/metadatos históricos con reconciliación. Los conjuntos de metadatos permanecen congelados, de solo lectura y en borrador; no se publican como balance runtime. Ver [cierre 5.5](../research/phase-5-block-5.5-closeout-2026-11-03.md).
+
+Este cierre reemplaza los estados parciales anteriores de 5.5 en la cronología de este documento. No demuestra cobertura exhaustiva de recursos/binarios no recuperados ni paridad con una build concreta.

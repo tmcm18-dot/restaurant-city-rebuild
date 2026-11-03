@@ -15,16 +15,32 @@ for(const c of state.customers.filter(c=>!["departed","rejected"].includes(c.sta
 for(const e of state.employees??[]){if(!e.position)continue;const p=point(e.position.x,e.position.y),g=new Graphics();g.rect(p.x-5,p.y-14,10,14).fill(0xc49be8);world.addChild(g);}}
 const mark=new Graphics();diamond(mark,selected.x,selected.y,0x416b77,0xb7f2fa);world.addChild(mark);
 const w=$("beta-stage").clientWidth,h=$("beta-stage").clientHeight,boundsY=size*tile.h+120,scale=Math.min(w/(size*tile.w+40),h/boundsY,1.25);world.scale.set(scale);world.position.set((w-(size*tile.w+40)*scale)/2+size*tile.w/2*scale,Math.max(10,(h-boundsY*scale)/2));updateStats();}
-function updateStats(){$("beta-status").textContent=state?.status==="open"?"Abierto":state?"Cerrado":"—";$("beta-wallet").textContent=(state?.wallet??0)+" "+(state?.config?.currency??"GP");$("beta-customers").textContent=state?.customers?.filter(c=>!["departed","rejected"].includes(c.status)).length??0;$("beta-tick-value").textContent=state?.tick??0;const active=api.isAuthenticated()&&sessionId!==null;for(const id of ["beta-table","beta-station","beta-stock","beta-open","beta-arrive","beta-seat","beta-order","beta-prepare","beta-tick","beta-serve","beta-pay"])$(id).disabled=!active;$("beta-table").disabled=!active||state?.status!=="closed";$("beta-station").disabled=!active||state?.status!=="closed";$("beta-stock").disabled=!active||state?.status!=="closed";$("beta-open").disabled=!active||state?.status!=="closed";}
+function updateStats(){
+  $("beta-status").textContent=state?.status==="open"?"Abierto":state?"Cerrado":"—";
+  $("beta-wallet").textContent=(state?.wallet??0)+" "+(state?.config?.currency??"GP");
+  $("beta-customers").textContent=state?.customers?.filter(c=>!["departed","rejected"].includes(c.status)).length??0;
+  $("beta-tick-value").textContent=state?.tick??0;
+  const active=api.isAuthenticated()&&sessionId!==null,closed=state?.status==="closed",open=state?.status==="open";
+  const customer=state?.customers?.find(c=>c.id===customerId);
+  const order=state?.orders?.find(o=>o.id===orderId);
+  for(const id of ["beta-table","beta-station","beta-cook","beta-exit","beta-stock","beta-open"])$(id).disabled=!active||!closed;
+  $("beta-arrive").disabled=!active||!open;
+  $("beta-seat").disabled=!active||!open||!customer||customer.status!=="waiting";
+  $("beta-order").disabled=!active||!open||!customer||customer.status!=="seated";
+  $("beta-prepare").disabled=!active||!open||!order||order.status!=="queued";
+  $("beta-tick").disabled=!active||!open;
+  $("beta-serve").disabled=!active||!open||!order||order.status!=="ready";
+  $("beta-pay").disabled=!active||!open||!customer||!state.orders.some(o=>o.customerId===customerId&&o.status==="served");
+}
 async function act(fn){try{await fn();}catch(e){say("Error "+(e.status??"")+": "+e.message);}}
 async function command(type,payload={}){if(!sessionId)throw new Error("Primero creá o recuperá una sesión");const r=await api.command(sessionId,{commandId:"beta-"+(++serial),type,payload});if(!r.accepted)throw new Error(r.reason??"command_rejected");state=r.state;draw();say(type+" · versión "+r.version);}
 function authUi(){const yes=api.isAuthenticated();$("beta-auth-state").textContent=yes?"Sesión autenticada":"No autenticado";$("beta-logout").disabled=!yes;$("beta-create").disabled=!yes;$("beta-load").disabled=!yes;updateStats();}
 $("beta-login").addEventListener("submit",e=>{e.preventDefault();act(async()=>{await api.login($("beta-user").value,$("beta-pass").value);authUi();say("Autenticación correcta.");});});
 $("beta-logout").addEventListener("click",()=>act(async()=>{await api.logout();sessionId=null;state=null;customerId=null;orderId=null;$("beta-session-id").value="";authUi();draw();say("Sesión cerrada.");}));
-$("beta-create").addEventListener("click",()=>act(async()=>{const r=await api.createSession({restaurantName:$("beta-restaurant-name").value});sessionId=r.sessionId;state=r.state;$("beta-session-id").value=sessionId;draw();say("Restaurante creado y guardado en PostgreSQL.");}));
-$("beta-load").addEventListener("click",()=>act(async()=>{const id=Number($("beta-session-id").value);if(!Number.isSafeInteger(id)||id<=0)throw new Error("ID de sesión inválido");const r=await api.getSession(id);sessionId=id;state=r.state;draw();say("Sesión recuperada · versión "+r.version);}));
+$("beta-create").addEventListener("click",()=>act(async()=>{const r=await api.createSession({restaurantName:$("beta-restaurant-name").value});sessionId=r.sessionId;state=r.state;customerId=null;orderId=null;$("beta-session-id").value=sessionId;draw();say("Restaurante creado y guardado en PostgreSQL.");}));
+$("beta-load").addEventListener("click",()=>act(async()=>{const id=Number($("beta-session-id").value);if(!Number.isSafeInteger(id)||id<=0)throw new Error("ID de sesión inválido");const r=await api.getSession(id);sessionId=id;state=r.state;customerId=state.customers.filter(c=>!["departed","rejected"].includes(c.status)).at(-1)?.id??null;orderId=state.orders.filter(o=>!["settled","cancelled"].includes(o.status)).at(-1)?.id??null;draw();say("Sesión recuperada · versión "+r.version);}));
 $("beta-table").addEventListener("click",()=>act(()=>command("PLACE_FURNITURE",{item:{key:"beta-table",width:1,height:1,category:"table",seats:[{key:"seat-a",access:{x:0,y:1}},{key:"seat-b",access:{x:1,y:0}}]},position:selected})));
-$("beta-station").addEventListener("click",()=>act(()=>command("PLACE_FURNITURE",{item:{key:"beta-station",width:1,height:1,category:"station",stationType:"kitchen",stationCapacity:1},position:selected})));
+$("beta-station").addEventListener("click",()=>act(()=>command("PLACE_FURNITURE",{item:{key:"beta-station",width:1,height:1,category:"station",stationType:"kitchen",stationCapacity:1,workAccess:{x:1,y:0}},position:selected})));\n$("beta-cook").addEventListener("click",()=>act(()=>command("HIRE_EMPLOYEE",{employee:{role:"cook"}})));\n$("beta-exit").addEventListener("click",()=>act(()=>command("CONFIGURE_RESTAURANT_EXIT",{point:{x:size-1,y:size-1}})));
 $("beta-stock").addEventListener("click",()=>act(()=>command("ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:10})));
 $("beta-open").addEventListener("click",()=>act(()=>command("OPEN_RESTAURANT")));
 $("beta-arrive").addEventListener("click",()=>act(async()=>{await command("ADMIT_CUSTOMER",{customer:{externalKey:"beta-customer-"+(serial+1)}});customerId=state.customers.at(-1)?.id??null;}));

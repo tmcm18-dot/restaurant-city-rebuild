@@ -415,3 +415,10 @@ Se contrastó la FAQ comunitaria española con Gamezebo y la página comunitaria
 Se hizo una última búsqueda pública en AOL, Playfish, Gamezebo, Fandom, newsletters y foros. No apareció corpus verificable de correos ni archivos completos de los FAQs oficiales. Los enlaces a foro Playfish están documentados, pero no se pudieron recuperar.
 
 Ciclo externo cerrado por agotamiento de fuentes públicas recuperables; el bloque global permanece parcial, sin afirmar que el catálogo de regalos/eventos sea exhaustivo.
+
+
+## 31. Primera pasada de catálogo visual, objetos funcionales y recompensas (2026-11-03)
+
+Se creó `database/items/item_catalog_historical.csv` y el expediente `docs/research/item-catalog-visual-assets-audit-2026-11-03.md`. La extracción reúne objetos nombrados en publicaciones oficiales Playfish 2009–2011: estufas y dispensadores con bonificaciones de velocidad, baños, objetos de paciencia/popularidad, estaciones, arcades con ingreso temporizado, decoraciones, regalos y recompensas por recetas/desafíos. Se documentaron fuentes oficiales por fila y se separaron adquisición y función. No se copiaron imágenes protegidas ni se afirmó recuperación de SWF/BIN.
+
+Estado: parcial. La extracción no cubre todos los posts visuales ni todo el catálogo de 2009–2012. El post de despedida de mayo de 2012 contiene imágenes de collectible, vintage items y decoraciones que todavía no fueron transcritas; los nombres de figurines de Mystery Boxes y muchos objetos visibles en imágenes permanecen pendientes.

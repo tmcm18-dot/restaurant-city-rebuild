@@ -16,8 +16,8 @@ BEGIN
   VALUES ('phase4-smoke-restaurant', player_id, 'Phase 4 Smoke Restaurant')
   RETURNING id INTO restaurant_id;
 
-  INSERT INTO rc2.restaurant_sessions(restaurant_id, opened_at, session_status)
-  VALUES (restaurant_id, now(), 'open')
+  INSERT INTO rc2.reconstruction_sessions(player_id, restaurant_id, state_payload)
+  VALUES (player_id, restaurant_id, '{"status":"closed"}'::jsonb)
   RETURNING id INTO v_session_id;
 
   INSERT INTO rc2.runtime_command_receipts(

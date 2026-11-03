@@ -319,3 +319,42 @@ test("forwarded client IP is accepted only from an explicitly trusted proxy peer
   assert.equal(resolveClientIp(request,["10.0.0.9"]),"10.0.0.8");
   assert.equal(resolveClientIp({socket:{remoteAddress:"10.0.0.8"},headers:{}},["10.0.0.8"]),"10.0.0.8");
 });
+
+
+test("concurrent API commands remain serialized and durable under a bounded burst",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const token="api-concurrency-test-token";
+  const playerKey="api-concurrency-"+randomUUID();
+  const server=createRuntimeServer({pool,token,profile});
+  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+  const base="http://127.0.0.1:"+server.address().port;
+  const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":playerKey};
+  const request=async(path,method="GET",body)=>{
+    const response=await fetch(base+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
+    return {status:response.status,body:await response.json()};
+  };
+  try{
+    const created=await request("/v1/sessions","POST",{playerKey,displayName:"Concurrency Test"});
+    assert.equal(created.status,201);
+    const sessionId=created.body.sessionId;
+    const outcomes=await Promise.all(Array.from({length:50},(_,index)=>
+      request("/v1/sessions/"+sessionId+"/commands","POST",{
+        commandId:"burst-"+index,type:"ADD_INGREDIENT_STOCK",
+        payload:{ingredientKey:"tomato",quantity:1}
+      })
+    ));
+    assert.ok(outcomes.every(result=>result.status===200));
+    const snapshot=await request("/v1/sessions/"+sessionId);
+    assert.equal(snapshot.status,200);
+    assert.equal(snapshot.body.state.inventory.tomato,50);
+    assert.equal(snapshot.body.version,51);
+    const counts=await pool.query(
+      "SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",
+      [sessionId]);
+    assert.equal(Number(counts.rows[0].receipts),50);
+    assert.equal(Number(counts.rows[0].events),50);
+  }finally{
+    await new Promise(resolve=>server.close(resolve));
+    await pool.end();
+  }
+});

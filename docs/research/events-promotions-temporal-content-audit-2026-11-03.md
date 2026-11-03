@@ -80,3 +80,40 @@ Se agregaron 14 registros nuevos al CSV tras revisar el archivo por mes y las ca
 ### Cobertura todavía pendiente
 
 No se encontró evidencia oficial suficiente en esta pasada para afirmar una campaña independiente de St Patrick, ni para cerrar el inventario de Navidad 2010/2011, todas las recetas Sunday Special, ni los contenidos completos de cada actualización semanal. El CSV sigue siendo una recopilación parcial, no un catálogo completo.
+
+
+## 14. Segunda ampliación por archivos mensuales y etiquetas (2026-11-03)
+
+Se amplió el CSV de 37 a 61 registros (+24 IDs nuevos), sin duplicar claves. Se recuperaron publicaciones oficiales de enero-junio y septiembre-octubre de 2010, febrero-abril de 2011 y febrero-abril de 2012.
+
+### Hallazgos nuevos
+- Enero-febrero 2010: Pirates update con tres recetas limitadas y fechas de aprendizaje separadas (9, 16 y 23 de febrero); Gangster City cross-promotion y layouts guardables; Year of the Tiger/Valentine preparation con Lovely Steak y Sweet Heart Mousse limitadas.
+- Abril-junio 2010: secuencia japonesa Hanami/Zen/Sushi y Mystery Crates sociales; segunda parte de Alice in Wonderland con Eat Me/High Tea y Pet Cheshire Cat como premio de dominio; llegada de Mystery Boxes y expiración de objetos seleccionados; actualización Hollywood/Glitz and Glamour.
+- Septiembre-octubre 2010: Arabian Nights, Under the Tuscan Sun, Paris/Coffee Bar, Garden Cafe y Oktoberfest; además, Gothic Nightclub como actualización de preparación para Halloween. Se registraron ventanas exactas solo cuando el post las proporciona.
+- Febrero-abril 2011: Venice/Pizzeria launch, Airport Week con fecha límite de dominio de Pizzeria al 12 de abril, y transición de Playfish Cash a monedas específicas por juego el 19 de abril.
+- Febrero-abril 2012: Theatre Gala, Weather Week, Spring Break, Sugar Shack, Geek Week, April Fools, Space Adventure y Trouble Makers. Las recompensas o nombres de recetas que solo aparecen en imágenes no se inventaron.
+
+### Reglas y correcciones de interpretación
+- Se conserva la diferencia entre fecha de publicación, fecha de disponibilidad de tienda y fecha límite para dominar una receta.
+- La actualización de Mystery Boxes de junio de 2010 no recibe una fecha de cierre inventada; sí se anotan los objetos que abandonaban la tienda el 13 o 15 de junio.
+- Mystery Crates: ocho ítems son un snapshot del post, ya que la fuente dice que el contenido podía variar.
+- April Fools se publicó el 26 de marzo; no se fecha el lanzamiento el 1 de abril.
+- Los temas semanales de 2012 se incorporan porque el archivo oficial los presenta como actualizaciones semanales, pero no se les atribuyen recompensas o fechas de expiración que el texto no detalla.
+- La fecha límite Pizzeria del 12 de abril de 2011 se documenta en Airport Week; First Class Meal permanece como Sunday Special separado.
+
+### Fuentes oficiales nuevas
+- Pirates (19 ene. 2010): https://officialrestaurantcity.wordpress.com/2010/01/19/ahoy-mateys-yaargh/
+- Gangster City (26 ene. 2010): https://officialrestaurantcity.wordpress.com/2010/01/26/here%C2%B4s-an-offer-you-can%C2%B4t-refuse/
+- Year of the Tiger (2 feb. 2010): https://officialrestaurantcity.wordpress.com/2010/02/02/it%C2%B4s-the-year-of-the-tiger/
+- Japanese/Sushi and Mystery Crates (21 abr. 2010): https://officialrestaurantcity.wordpress.com/2010/04/21/its-sushi-time/
+- Alice in Wonderland part 2 (10 may. 2010): https://officialrestaurantcity.wordpress.com/2010/05/10/down-the-rabbit-hole/
+- Mystery Boxes / shop clearance (8 jun. 2010): https://officialrestaurantcity.wordpress.com/2010/06/08/oh-the-possibilities/
+- Hollywood update (29 jun. 2010): https://officialrestaurantcity.wordpress.com/2010/06/29/when-i-grow-up-i-wanna-be-famous/
+- Archivo septiembre 2010 (Arabian Nights, Tuscany, Paris, Garden Cafe, Oktoberfest): https://officialrestaurantcity.wordpress.com/2010/09/
+- Halloween tag / Gothic update (6 oct. 2010): https://officialrestaurantcity.wordpress.com/tag/halloween/
+- Venice/Pizzeria, Airport Week y Pets Cafe: https://officialrestaurantcity.wordpress.com/category/weekly-updates/
+- Cambio de moneda (19 abr. 2011): https://officialrestaurantcity.wordpress.com/category/special-features/
+- Archivo principal 2012: https://officialrestaurantcity.wordpress.com/
+
+### Estado de cobertura
+El CSV alcanza 61 registros. La cobertura mensual sigue sin ser demostrablemente exhaustiva: faltan meses completos de 2009, 2010, 2011 y 2012, además de entradas archivadas solo en fan page/foros, imágenes no transcritas, newsletters y algunos Sunday Specials. No se declara el bloque completo.

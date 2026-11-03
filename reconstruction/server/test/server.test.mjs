@@ -306,7 +306,7 @@ test("gameplay write endpoints enforce persistent per-player rate limits",async(
     assert.equal(blocked.body.error,"api_rate_limited");
     assert.ok(Number(blocked.retryAfter)>0);
   }finally{
-    await new Promise(resolve=>server.close(resolve));
+    await Promise.all(servers.map(server=>new Promise(resolve=>server.close(resolve))));
     await pool.end();
   }
 });
@@ -325,12 +325,12 @@ test("concurrent API commands remain serialized and durable under a bounded burs
   const pool=new Pool({connectionString:process.env.DATABASE_URL});
   const token="api-concurrency-test-token";
   const playerKey="api-concurrency-"+randomUUID();
-  const server=createRuntimeServer({pool,token,profile});
-  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
-  const base="http://127.0.0.1:"+server.address().port;
+  const servers=[createRuntimeServer({pool,token,profile}),createRuntimeServer({pool,token,profile})];
+  await Promise.all(servers.map(server=>new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);})));
+  const bases=servers.map(server=>"http://127.0.0.1:"+server.address().port);
   const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":playerKey};
-  const request=async(path,method="GET",body)=>{
-    const response=await fetch(base+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
+  const request=async(path,method="GET",body,instance=0)=>{
+    const response=await fetch(bases[instance]+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
     return {status:response.status,body:await response.json()};
   };
   try{
@@ -341,10 +341,10 @@ test("concurrent API commands remain serialized and durable under a bounded burs
       request("/v1/sessions/"+sessionId+"/commands","POST",{
         commandId:"burst-"+index,type:"ADD_INGREDIENT_STOCK",
         payload:{ingredientKey:"tomato",quantity:1}
-      })
+      },index%2)
     ));
     assert.ok(outcomes.every(result=>result.status===200));
-    const snapshot=await request("/v1/sessions/"+sessionId);
+    const snapshot=await request("/v1/sessions/"+sessionId,"GET",undefined,1);
     assert.equal(snapshot.status,200);
     assert.equal(snapshot.body.state.inventory.tomato,50);
     assert.equal(snapshot.body.version,51);

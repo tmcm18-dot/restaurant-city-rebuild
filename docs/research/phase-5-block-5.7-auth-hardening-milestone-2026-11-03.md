@@ -63,3 +63,11 @@ La tabla `rc2.web_api_rate_limits` se crea de forma idempotente mediante la migr
 - Se añadió `database/ops/cleanup-rate-limit-buckets.sql` y su runner `database/ops/cleanup-rate-limit-buckets.sh`. La limpieza retiene los buckets activos y elimina los vencidos con más de 24 horas; la ejecución periódica debe configurarse en el entorno operativo.
 - [Workflow API/PostgreSQL 41733636169](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733636169): **success**, seis pruebas de integración, cero fallos. Incluye límites de gameplay y resolución de IP confiable.
 - Backup/restore lógico continúa validado en el mismo workflow. PITR, cifrado remoto, RPO/RTO y recuperación de región no están cubiertos.
+
+
+## Quinto hito 5.7 — readiness y concurrencia entre instancias
+
+- `GET /ready` ejecuta `SELECT 1` y devuelve HTTP 200 cuando PostgreSQL está disponible o HTTP 503 cuando no lo está. `GET /health` se mantiene como comprobación de proceso.
+- Se añadieron dos instancias HTTP en una prueba de integración contra la misma base PostgreSQL. Cincuenta comandos concurrentes con claves únicas se distribuyen entre ambas instancias; la prueba verifica 50 respuestas aceptadas, stock final 50, versión 50 y 50 recibos/eventos persistidos.
+- [Workflow API/PostgreSQL 41734414004](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41734414004): **success**, siete pruebas de integración aprobadas, cero fallos, más backup/restore lógico aprobado.
+- Esto demuestra serialización y persistencia entre dos procesos de API en CI; no demuestra alta disponibilidad real, balanceador, failover PostgreSQL ni objetivos RPO/RTO.

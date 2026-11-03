@@ -43,3 +43,19 @@ CREATE TABLE IF NOT EXISTS rc2.web_login_rate_limits (
 );
 CREATE INDEX IF NOT EXISTS web_login_rate_limits_blocked_idx
   ON rc2.web_login_rate_limits(blocked_until) WHERE blocked_until IS NOT NULL;
+
+
+-- Persistent throttling for authenticated gameplay writes.
+-- The scope is part of the key so session creation and commands have separate budgets.
+CREATE TABLE IF NOT EXISTS rc2.web_api_rate_limits (
+  bucket_key_sha256 CHAR(64) NOT NULL,
+  bucket_kind TEXT NOT NULL CHECK (bucket_kind IN ('player','ip')),
+  scope_key TEXT NOT NULL,
+  window_started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  requests INTEGER NOT NULL DEFAULT 0 CHECK (requests >= 0),
+  blocked_until TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (bucket_key_sha256, scope_key)
+);
+CREATE INDEX IF NOT EXISTS web_api_rate_limits_blocked_idx
+  ON rc2.web_api_rate_limits(blocked_until) WHERE blocked_until IS NOT NULL;

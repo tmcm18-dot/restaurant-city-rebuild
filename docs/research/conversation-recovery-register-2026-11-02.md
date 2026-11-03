@@ -260,3 +260,18 @@ Food Quiz: pregunta diaria, tres opciones, diez segundos y un ingrediente aleato
 El anuncio oficial Playfish del 2009-12-01 confirma que Gourmet King es una mecánica social: el descubridor publica el premio en el feed y no reclama su propia publicación; obtiene recompensas al seguir publicaciones de amigos. La frecuencia de aparición y la caducidad exacta de los posts siguen sin fuente primaria.
 
 Estado: CSV e informe creados; falta catálogo fechado completo de preguntas/recompensas y evidencia de spawn/cooldown.
+
+
+## 12. Actualización de consolidación: eventos, promociones y contenido temporal
+
+Se incorporaron:
+- `database/events/events_promotions_historical.csv`
+- `docs/research/events-promotions-temporal-content-audit-2026-11-03.md`
+
+El CSV contiene 22 registros iniciales respaldados por anuncios oficiales de Playfish. Incluye recetas con fecha límite de aprendizaje, objetos estacionales, Easter Hunt, Halloween Mystery Boxes, Good Spirits, Heart Candies, recompensas por dominio, Sunday Specials, concursos externos y promoción de cierre.
+
+Regla histórica importante: varias recetas temporales debían aprenderse al menos a nivel 1 antes de la fecha límite; una vez aprendidas podían mejorarse después. Por tanto, el vencimiento del evento no equivale a eliminar una receta ya aprendida.
+
+Se documentan ventanas confirmadas: Corn on the Cob/Apple Pie (hasta 2009-12-01); recetas navideñas (hasta 2010-01-05); recetas de Pascua 2010 (hasta 2010-04-26); Halloween Mystery Boxes (2010-10-26 a 2010-11-16); Good Spirits (2010-11-04 a 2010-11-09); Heart Candy challenge de San Valentín 2011 (umbrales y cierre desconocidos).
+
+Estado: **parcial**. El archivo no cubre exhaustivamente los eventos 2009–2012. Pendientes: Navidad 2010/2011, San Patricio, Año Nuevo, todos los Sunday Specials, campañas newsletter/fan page y fechas de cierre faltantes. Los concursos externos se mantienen separados de las misiones internas.

@@ -34,3 +34,8 @@ El asterisco clasifica la tabla comunitaria actual, no fecha la disponibilidad e
 3. Consultar páginas individuales para desbloqueos y requisitos de mejora a nivel 10.
 4. Contrastar con SWF/BIN originales si se recuperan, registrando hash, versión y procedencia.
 5. Asignar fechas/builds solo con evidencia primaria o secundaria fechada.
+
+
+## Estaciones especiales
+
+- `../stations/special_stations_unlocks_historical.csv`: índice de nueve estaciones especiales, sus requisitos iniciales, roles, capacidades, cadenas/recompensas y disponibilidad temporal. No reemplaza los CSV por categoría de receta ni convierte datos de Wiki en evidencia oficial.

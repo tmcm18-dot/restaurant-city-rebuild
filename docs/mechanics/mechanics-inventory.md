@@ -23,6 +23,7 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Eventos | contenido temporal y campañas | Parcial: 141 registros; pasadas del blog oficial y fuentes externas recuperables completadas; ciclo externo cerrado por agotamiento de fuentes públicas; faltan newsletters originales, FAQs de foros no recuperables e imágenes no transcritas |
 | Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |
 | Ganancias offline | acumulación, límites y cálculo | Parcial: Playfish anunció tope de hasta 7.000 monedas en febrero 2010 y máquinas offline en mayo 2010; fórmula posterior pendiente |
+| Audio, música e interfaz | sonidos, música ambiental, reproductor, pistas, calidad gráfica, pantalla completa y guardado | Parcial: Gamezebo documenta toggles separados de sonido/música, calidad, fullscreen/ventana y Save; cuatro pistas de pago a 4.000 monedas y reproducción de una pista activa; Playfish confirma cambios UI en enero de 2010 y Music Note sin sonido/DJ Stove +5% en marzo; assets y semántica de guardado pendientes |
 | Cámara/álbum | captura y publicación social | Provisional |
 
 ## Preguntas técnicas por sistema
@@ -113,3 +114,10 @@ Estado: parcial. Playfish confirma ropa de avatar desde el lanzamiento, prendas 
 Expediente: [communication-mail-notifications-audit-2026-11-03.md](../research/communication-mail-notifications-audit-2026-11-03.md). Datos: [communication_mail_notifications_historical.csv](../../database/communication/communication_mail_notifications_historical.csv).
 
 Estado: parcial. Se separan el buzón interno (mensajes de vecinos, quiz, solicitudes de intercambio y The Restaurant City Times), la newsletter externa semanal por email de Playfish y las superficies Facebook Requests/Home/feed. Gamezebo documenta sobre con contador no leído, acceso por buzón rojo, lectura/respuesta y limitación de mensajería en fullscreen. Playfish confirma rediseño de newsletters el 2010-02-02 y el uso del email semanal para regalos y datos de Sunday Special. Una copia archivada del anuncio de regalos del 2010-08-11 describe aceptación dentro del juego, deduplicación entre Facebook y el buzón, y ausencia de correo de confirmación al aceptar. No se recuperaron emails originales, cliente ejecutable, centro de notificaciones general ni reglas completas de pop-ups.
+
+
+## Investigación de audio, música y controles de interfaz
+
+Expediente: [audio-music-interface-controls-audit-2026-11-03.md](../research/audio-music-interface-controls-audit-2026-11-03.md). Datos: [audio_music_interface_historical.csv](../../database/audio/audio_music_interface_historical.csv).
+
+Estado: parcial. Gamezebo documenta los controles de sonidos, música, calidad de imagen, pantalla completa/ventana y Save; el reproductor desde la carpeta azul; música predeterminada gratuita y cuatro pistas de pago de 4.000 monedas, con preview, colección de varias pistas y reproducción de una pista activa. Playfish confirma el 19-01-2010 una interfaz más ancha/baja, botones reubicados y compra de música sin poseer reproductor; el 02-03-2010 Music Note genera notas visuales sin sonido y DJ Stove acelera cocción 5%. No se recuperaron archivos de audio, catálogo completo, presets de calidad, controles de volumen ni semántica técnica del botón Save. Gourmet Edition iOS permanece separada y sin evidencia suficiente de controles de audio.

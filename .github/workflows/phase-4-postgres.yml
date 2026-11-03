@@ -48,9 +48,6 @@ jobs:
       - name: Install API dependency
         working-directory: reconstruction/server
         run: npm install --no-package-lock
-      - name: Import versioned Phase 5 historical evidence CSVs
-        working-directory: reconstruction/server
-        run: node src/historical-import.mjs
       - name: Test authenticated API and durable restart
         working-directory: reconstruction/server
         run: npm test

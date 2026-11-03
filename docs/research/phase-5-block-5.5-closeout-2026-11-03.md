@@ -1,7 +1,7 @@
 # Etapa 5.5 — cierre de importación y promoción histórica
 
 **Fecha:** 2026-11-03  
-**Estado:** <badge color="success">CERRADO EN ALCANCE DE INGESTIÓN, TRAZABILIDAD Y PROMOCIÓN DE CATÁLOGOS</badge>  
+**Estado:** CERRADO EN ALCANCE DE INGESTIÓN, TRAZABILIDAD Y PROMOCIÓN DE CATÁLOGOS  
 **Workflow de validación:** [Phase 3 CSV staging validation — run 41732540447](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732540447)  
 **Commit validado:** `439cd7afbf7346b61b035e4e1624f21a33be3b34`
 

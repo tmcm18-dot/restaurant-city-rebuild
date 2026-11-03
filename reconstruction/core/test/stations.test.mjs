@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createRestaurant, placeFurniture, addIngredientStock, openRestaurant,
-  admitCustomer, seatCustomer, createOrder, startPreparation, advanceSimulation,
+  admitCustomer, seatCustomer, createOrder, startPreparation, queuePreparation, advanceSimulation,
 } from "../src/engine.mjs";
 
 test("station capacity reserves a cooking slot, queues contention and releases on completion", () => {

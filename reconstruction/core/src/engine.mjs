@@ -153,6 +153,7 @@ export function assignCustomerToAvailableTable(state, id, customerId) {
     }));
     for (const other of n.customers) if (other.id !== customerId && other.position &&
       !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    for (const employee of n.employees ?? []) if (employee.position && employee.status!=="departed") blocked.push(employee.position);
     const path = findPath({width:n.config.width,height:n.config.height,start:customer.position,
       goal:chosen.access,blocked});
     if (!path) return "table_access_route_unavailable";
@@ -180,6 +181,7 @@ export function setCustomerDestination(state, id, customerId, destination) {
     if (x>=n.config.width || y>=n.config.height) return "destination_outside_restaurant_bounds";
     const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{const [cx,cy]=cell.split(",").map(Number);return {x:cx,y:cy};}));
     for (const other of n.customers) if (other.id!==customerId && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    for (const employee of n.employees ?? []) if (employee.position && employee.status!=="departed") blocked.push(employee.position);
     const path=findPath({width:n.config.width,height:n.config.height,start:customer.position,goal:{x,y},blocked});
     if (!path) return "route_unavailable";
     customer.destination={x,y}; customer.route=path.slice(1);
@@ -434,6 +436,7 @@ export function settleCustomer(state, id, customerId, satisfaction=null) {
       }));
       for (const other of n.customers) if (other.id!==customerId && other.position &&
         !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+      for (const employee of n.employees ?? []) if (employee.position && employee.status!=="departed") blocked.push(employee.position);
       exitPath=findPath({width:n.config.width,height:n.config.height,start:c.position,goal:exit,blocked});
       if (!exitPath) return "customer_exit_route_unavailable";
     }

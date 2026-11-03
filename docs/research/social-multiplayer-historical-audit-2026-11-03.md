@@ -38,7 +38,7 @@ Fuentes: https://ca.sports.yahoo.com/news/2009-10-10-restaurant-city-update-gift
 ## Feed, mensajes, fotos y foros
 - El feed podía compartir hitos de nivel, awards y primeras acciones; era opcional.
 - Se podían dejar mensajes en el restaurante vecino.
-- La cámara permitía publicar capturas del restaurante en el álbum de Facebook.
+- Playfish anunció el 29-06-2009 la publicación de fotos del restaurante en Facebook; Gamezebo detalla Full Room/Current Screen, captions y el álbum Restaurant City Images. La auditoría específica está en [photo-capture-social-album-audit-2026-11-03.md](photo-capture-social-album-audit-2026-11-03.md).
 - Los foros Playfish y la fan page complementaban el juego, pero no son funciones internas por defecto.
 
 Fuente: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/ ; https://officialrestaurantcity.wordpress.com/category/user-generated-content/

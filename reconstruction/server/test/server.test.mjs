@@ -51,6 +51,7 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const snapshot=(await call("/v1/sessions/"+id)).body.state;
     const customerId=snapshot.customers[0].id;
     assert.equal((await command("assign-table-1","ASSIGN_CUSTOMER_TO_TABLE",{customerId})).status,200);
+    assert.equal((await command("seat-arrival-tick","ADVANCE_SIMULATION",{ticks:1})).status,200);
     assert.equal((await call("/v1/sessions/"+id)).body.state.customers[0].status,"seated");
     assert.equal((await command("order-1","CREATE_ORDER",{customerId,recipe:profile.recipes[0]})).status,200);
     const orderId=(await call("/v1/sessions/"+id)).body.state.orders[0].id;
@@ -77,11 +78,11 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const afterRestart=await call("/v1/sessions/"+id);
     assert.equal(afterRestart.status,200);
     assert.equal(afterRestart.body.state.wallet,profile.recipes[0].price);
-    assert.equal(afterRestart.body.version,18);
+    assert.equal(afterRestart.body.version,19);
     assert.equal(afterRestart.body.status,"closed");
     const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
-    assert.equal(Number(counts.rows[0].receipts),18);
-    assert.equal(Number(counts.rows[0].events),18);
+    assert.equal(Number(counts.rows[0].receipts),19);
+    assert.equal(Number(counts.rows[0].events),19);
   }finally{
     await close(server);
     await pool.end();

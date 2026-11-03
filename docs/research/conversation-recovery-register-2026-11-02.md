@@ -311,3 +311,10 @@ Estado: parcial; no se ha probado cobertura mensual exhaustiva de 2009–2012.
 El CSV pasó de 75 a **80 registros** (+5 IDs únicos). Se añadieron Holiday limited dishes del 1 dic. 2009; Fairy Tale (feb. 2010); New York y sus dos recetas limitadas (mar. 2010); lanzamiento gratuito de Smoothie Station (abr. 2011); y Viking week (ene. 2012). Las fechas de cierre no indicadas se mantienen desconocidas y Bean and Mushroom Noodles continúa separado como Sunday Special.
 
 Estado: parcial; no se ha demostrado cobertura completa de los meses ni de canales externos al blog oficial.
+
+
+## 17. Quinta ampliación de eventos (2026-11-03)
+
+El CSV pasó de 80 a **84 registros** (+4 IDs). Se añadieron Lounge Bar launch y Saturday Night Fever (junio 2010), RC Noir (agosto 2011) y Eco Week (enero 2012, mes aproximado y fecha exacta desconocida). La fila de Bowling Alley existente se amplió con sus dos champion meals y sus desbloqueos, sin duplicar el registro.
+
+Estado: parcial; se preservan explícitamente fechas aproximadas o desconocidas.

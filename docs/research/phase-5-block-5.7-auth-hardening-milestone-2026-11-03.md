@@ -25,7 +25,7 @@ Tres pruebas de integración aprobadas:
 ## Límites
 
 - La IP se obtiene de `req.socket.remoteAddress`; detrás de un reverse proxy todos los usuarios podrían compartir la IP del proxy. La extracción de IP reenviada debe configurarse solo con proxies confiables antes de desplegar.
-- No se ha implementado rate limiting para todos los comandos API, protección de abuso de gameplay ni cuotas por cuenta.
+- Se añadió rate limiting persistente para escrituras de juego: 60 comandos/minuto por jugador y 600 solicitudes/minuto por IP y scope; se aplica a creación de sesiones y comandos, con HTTP 429 + Retry-After. El bucket usa hashes y PostgreSQL atómico. No equivale a WAF ni a cuotas globales por cuenta.
 - No hay proceso de limpieza/retención de buckets expirados.
 - No hay recuperación de cuenta, MFA ni consola administrativa de altas/bajas.
 - El control no sustituye WAF, monitorización ni controles de infraestructura.
@@ -44,3 +44,14 @@ La pipeline PostgreSQL ahora crea una base de restauración aislada, ejecuta `pg
 `BACKUP_RESTORE_PASS counts=1|2|2|26|0|0|0|0|0`
 
 El orden de los conteos es players, restaurants, reconstruction_sessions, runtime_domain_events, web_accounts, web_sessions, evidence_records, sources y restricciones rc2 no validadas. El test demuestra un backup lógico y restauración en PostgreSQL limpio; no prueba PITR, WAL archiving, RPO/RTO, backup remoto cifrado ni recuperación ante pérdida de región.
+
+
+## Tercer hito 5.7 — rate limiting de escrituras de juego
+
+La API ahora aplica buckets persistentes PostgreSQL por jugador y dirección IP a la creación de sesiones y a los comandos de simulación. El presupuesto de comandos es 60 solicitudes por minuto por jugador y 600 por minuto por IP/scope. Las claves se almacenan como SHA-256, los incrementos son atómicos y el bloqueo responde HTTP 429 con `Retry-After`. Los reintentos idempotentes ya procesados se responden antes de consumir presupuesto, para no penalizar retransmisiones de red.
+
+La tabla `rc2.web_api_rate_limits` se crea de forma idempotente mediante la migración de autenticación.
+
+[Workflow API/PostgreSQL 41733120880](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733120880): **success**. Cinco pruebas de integración aprobadas, incluida una que valida 60 comandos aceptados y el rechazo del comando 61 para el mismo jugador.
+
+**Pendiente:** retención/limpieza de buckets, configuración explícita de proxies confiables, recuperación de cuenta/MFA, despliegue HTTPS, backup remoto cifrado/PITR, RPO/RTO, HA, carga y observabilidad.

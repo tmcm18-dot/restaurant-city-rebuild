@@ -81,3 +81,10 @@ Estado: parcial. Extracción selectiva de 219 objetos y recompensas desde public
 Expediente: [`restaurant-layout-construction-audit-2026-11-03.md`](../research/restaurant-layout-construction-audit-2026-11-03.md). Datos estructurados: [`interior_dimensions_historical.csv`](../../database/construction/interior_dimensions_historical.csv), [`outdoor_expansions_historical.csv`](../../database/construction/outdoor_expansions_historical.csv) y [`construction_placement_rules_historical.csv`](../../database/construction/construction_placement_rules_historical.csv).
 
 Estado: parcial. Playfish confirma tres layouts guardados, expansión exterior y tileado posterior, stacking de un lote específico y giro de un objeto concreto. Las dimensiones por nivel y los requisitos/precios de expansión difieren entre Gamezebo y Wiki; huellas, pivotes, colisiones y rotación general siguen pendientes.
+
+
+## Investigación de estaciones especiales y cadenas de desbloqueo
+
+Expediente: [`special-stations-unlock-chains-audit-2026-11-03.md`](../research/special-stations-unlock-chains-audit-2026-11-03.md). Datos: [`special_stations_unlocks_historical.csv`](../../database/stations/special_stations_unlocks_historical.csv). Diseño de reconstrucción: [`phase-2-special-stations-progression.md`](../architecture/phase-2-special-stations-progression.md).
+
+Estado: parcial. Playfish confirma desbloqueos por receta de Sushi Bar, Lounge Bar, Coffee Bar, Bowling Alley y Pizzeria; Smoothie Station y Candy Shop se anunciaron gratuitos. Las cadenas completas de Smoothie, Candy, BBQ y Karaoke dependen en parte de Wiki comunitaria. No se recuperaron los FAQs del foro para Coffee, Karaoke, BBQ, Pizzeria y Smoothie; faltan triggers iniciales de Karaoke y BBQ y verificación de build.

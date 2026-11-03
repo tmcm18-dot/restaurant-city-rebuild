@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant City — Phaser renderer prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    #phaser-stage{position:relative;min-height:560px;background:#17232b;border:1px solid #344a54;border-radius:12px;overflow:hidden}
+    #phaser-stage canvas{display:block;width:100%;height:560px}
+    .metrics{display:flex;gap:18px;flex-wrap:wrap;color:#a9c7d2;font-size:13px;margin:12px 0}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">RENDERER SPIKE · PHASER 4 · WEBGL</p>
+      <h1>Restaurant City — escena isométrica</h1>
+      <p class="sub">Prototipo comparativo de presentación. Placeholders generados por código; sin assets del juego ni simulación autoritativa.</p>
+    </header>
+    <section class="toolbar">
+      <button data-count="500">500 objetos</button>
+      <button data-count="1000">1.000 objetos</button>
+      <button data-count="2000">2.000 objetos</button>
+      <a href="./canvas-prototype.html">Comparar Canvas 2D</a>
+      <a href="./pixi-prototype.html">Comparar PixiJS</a>
+    </section>
+    <div class="metrics">
+      <span id="object-count">Objetos: 500</span>
+      <span id="fps">FPS: —</span>
+      <span id="p95">Frame p95: —</span>
+      <span>Renderer: Phaser / WebGL</span>
+    </div>
+    <div id="phaser-stage" aria-label="Prototipo isométrico Phaser"></div>
+    <p id="message" role="status">Cargando renderer…</p>
+    <footer>Phaser administra escena, ciclo visual e input; no reemplaza el core ni la API. Las mediciones dependen del dispositivo.</footer>
+  </main>
+  <script type="module" src="./phaser-prototype.mjs"></script>
+</body>
+</html>

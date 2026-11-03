@@ -45,4 +45,4 @@ La planificación es una política propuesta para esta reconstrucción, no una a
 
 ## Verificación
 
-El bloque 5.2 inicial se considera terminado únicamente si el workflow de núcleo ejecuta las pruebas nuevas con resultado success y los archivos quedan recuperables desde main.
+El incremento 5.2-A (planificador determinista de rutas) quedó verificado: workflow de núcleo run 41695877982, conclusión success; los cuatro tests de agentes también pasaron en el run 41695870807 y la validación de sintaxis en 41695877982. Los archivos están recuperables desde main. El bloque 5.2 completo sigue abierto: faltan posición persistente, movimiento por ticks, navegación de empleados e integración con el ciclo de simulación.

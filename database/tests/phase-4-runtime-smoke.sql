@@ -30,7 +30,7 @@ BEGIN
 
   -- A retry with the same session/command key must not create a second receipt.
   INSERT INTO rc2.runtime_command_receipts(
-    v_session_id, command_id, command_type, actor_player_id,
+    session_id, command_id, command_type, actor_player_id,
     payload_sha256, command_status
   ) VALUES (
     v_session_id, 'smoke-open-command', 'OPEN_RESTAURANT', player_id,

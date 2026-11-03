@@ -168,3 +168,25 @@ El CSV pasó de 75 a **80 registros** (+5 IDs únicos).
 
 ### Estado de cobertura
 80 registros. La recuperación por meses continúa parcial: se han encontrado meses sin revisión exhaustiva y publicaciones de fan page/foros/newsletters que no están íntegramente preservadas en el blog.
+
+
+## 17. Quinta ampliación: junio de 2010, agosto de 2011 y enero de 2012 (2026-11-03)
+
+El CSV pasó de 80 a **84 registros** (+4 IDs). Además se enriqueció la fila de Bowling Alley con dos recetas de campeonato mencionadas en la actualización Bazaar de agosto de 2010.
+
+### Hallazgos nuevos
+- **14 jun. 2010:** lanzamiento de Lounge Bar. Coco Colada desbloqueaba la estación; Russian Cappuccino, Strawberry Heaven y Tropical Sunrise añadían asiento, empleado y snacks respectivamente.
+- **23 jun. 2010:** Saturday Night Fever, con bebidas que ampliaban las funciones del Lounge Bar, Football Stove, Foosball Table (1.700 monedas/4 h) y ventanas de salida de tienda el 27 o 29 de junio.
+- **31 ago. 2011:** RC Noir, con desafíos vinculados al Lounge Bar, figurines exclusivos, cooking adventure contra Mafia King y Safe Cracking Arcade.
+- **Eco Week (enero 2012):** el post del 18 de enero sobre Viking week recuerda Eco Week como tema anterior. Se añade como registro con mes aproximado y fecha exacta desconocida; no se le atribuyen recompensas no documentadas.
+- **Bowling Alley:** la actualización Bazaar también describe Split Pin Taco Meal y Breakfast Meal Deal como recetas de campeonato que desbloqueaban bolas de campeonato, un empleado adicional, pinos de campeonato y +1 GP por cliente. Se amplió la fila existente, sin crear duplicado.
+
+### Fuentes oficiales nuevas
+- Lounge Bar launch (14 jun. 2010): https://officialrestaurantcity.wordpress.com/2010/06/14/lounging-around/
+- Saturday Night Fever (23 jun. 2010): https://officialrestaurantcity.wordpress.com/2010/06/23/saturday-night-fever/
+- RC Noir (31 ago. 2011): https://officialrestaurantcity.wordpress.com/2011/08/31/
+- Eco Week, citada como tema anterior a Viking week: https://officialrestaurantcity.wordpress.com/author/chorna/
+- Bowling champion meals (24 ago. 2010): https://officialrestaurantcity.wordpress.com/2010/08/24/how-bazaar/
+
+### Estado de cobertura
+84 registros. Se mantiene parcial: faltan fechas precisas de Eco Week y cobertura completa de meses con publicaciones no indexadas o preservadas fuera del blog.

@@ -226,7 +226,7 @@ def main():
                     (SELECT count(*) FROM rc2.ingredients),
                     (SELECT count(*) FROM rc2.ingredient_versions WHERE game_version_id=%s),
                     (SELECT count(*) FROM rc2.recipe_ingredients ri
-                       JOIN rc2.recipe_versions rv USING(recipe_version_id)
+                       JOIN rc2.recipe_versions rv ON rv.id = ri.recipe_version_id
                        WHERE rv.game_version_id=%s)""",
                 (version_id,version_id,version_id)
             )

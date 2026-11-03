@@ -318,3 +318,12 @@ Estado: parcial; no se ha demostrado cobertura completa de los meses ni de canal
 El CSV pasó de 80 a **84 registros** (+4 IDs). Se añadieron Lounge Bar launch y Saturday Night Fever (junio 2010), RC Noir (agosto 2011) y Eco Week (enero 2012, mes aproximado y fecha exacta desconocida). La fila de Bowling Alley existente se amplió con sus dos champion meals y sus desbloqueos, sin duplicar el registro.
 
 Estado: parcial; se preservan explícitamente fechas aproximadas o desconocidas.
+
+
+## 18. Sexta ampliación de eventos (2026-11-03)
+
+Se revisaron directamente los archivos mensuales de julio 2010, mayo-julio 2011 y enero-febrero 2012. Hallazgos: 60s/Magic Boxes y Three Musketeers (2010); Eco Hero, Cooking School, College Life, dos semanas de Grecia, Stars and Stripes, Texas BBQ y Wizard Returns (2011); DIY, Eco Week, Steam Pop, Korean Dynasty, Tailgate Party y Zoo (2012). Se añadieron Sunday Specials Study Sandwich y Witch's Brew como registros separados de 24 horas sin inventar fecha dominical.
+
+La fecha de Eco Week 2012 se corrigió a 12 de enero a partir del archivo oficial, actualizando la fila existente y sin duplicarla.
+
+Estado: parcial; se deben revisar los meses restantes y canales externos al blog.

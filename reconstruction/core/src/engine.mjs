@@ -198,7 +198,7 @@ function advanceCustomerMovement(state) {
     }
     customer.position=route[0]; customer.route=route.slice(1);
     if (customer.position.x===customer.destination.x && customer.position.y===customer.destination.y) {
-      customer.status="waiting"; customer.destination=null; customer.route=[];
+      customer.status=customer.assignedSeatKey ? "seated" : "waiting"; customer.destination=null; customer.route=[];
       customer.movementState="arrived"; customer.movementFailure=null;
     }
   }

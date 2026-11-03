@@ -43,6 +43,8 @@ jobs:
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/staging/phase-3-staging.sql
       - name: Stage every historical CSV
         run: python scripts/phase3_stage_csv.py --commit "$GITHUB_SHA"
+      - name: Register all other staged historical assertions
+        run: python scripts/phase3_promote_staged_evidence.py
       - name: Promote seed recipe catalog into rc2
         run: python scripts/phase3_promote_recipe_seeds.py
       - name: Assert batch, file, row and canonical counts
@@ -82,7 +84,10 @@ jobs:
                 WHERE gv.version_code = 'unknown-historical-build') <> 222 THEN
               RAISE EXCEPTION 'canonical recipe ingredient count is not 222';
             END IF;
-            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; canonical recipes=77 ingredients=61 relations=222',
+            IF (SELECT count(*) FROM rc2.evidence_records) <> 1658 THEN
+              RAISE EXCEPTION 'evidence record count is not 1658';
+            END IF;
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1658; canonical recipes=77 ingredients=61 relations=222',
               source_count, row_count;
           END $$;
           SQL

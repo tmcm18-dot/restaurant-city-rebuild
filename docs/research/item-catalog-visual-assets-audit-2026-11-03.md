@@ -8,7 +8,7 @@ Archivo: `database/items/item_catalog_historical.csv`.
 
 ## Resultado de esta pasada
 
-- **104 filas de objetos**, 11 columnas.
+- **146 filas de objetos**, 11 columnas.
 - **0 filas mal formadas, 0 IDs vacíos, 0 IDs duplicados** en la validación local del contenido recuperado.
 - Fuentes primarias: publicaciones del blog oficial Playfish/Restaurant City, URL por registro.
 - Se distinguen objetos decorativos, funcionales, estaciones, coleccionables, regalos, recompensas de receta y objetos funcionales de ingreso temporizado.
@@ -76,3 +76,16 @@ Referencias de páginas oficiales:
 ## Estado
 
 **PARCIAL — extracción selectiva documentada.** Se cerró la primera pasada de posts seleccionados y se registraron explícitamente los límites de recuperación de imágenes de 2012. El ciclo general de catálogo visual no puede darse por terminado: faltan publicaciones semanales no transcritas, catálogos de imágenes inaccesibles, metadatos de assets y archivos originales.
+
+
+## Ampliación de fuentes funcionales y recompensas (segunda pasada)
+
+Se amplió el CSV hasta 146 registros con evidencia oficial adicional:
+
+- Under The Sea (31 may. 2010): Oyster Farm (400 coins/4h), Pet Sea Horse, Seashell Drink Dispenser (+15%), Mini Rock Geyser, Fish Band, Seashell Sink/Toilet, Hermit Crab y elementos exteriores.
+- Hollywood (29 jun. 2010): Red Marble Toilet (4x duración, 40% más rápido), DJ Arcade Machine (850 coins/4h), Celebration Fireworks Stand, Football Wall TV, Washington Monument (+1 popularidad, no acumulable), Outdoor Fireworks Stand, Bar Drink Mixer (+15% probabilidad de propina de +2 coins) y Bar Tap (+10% velocidad del bartender).
+- Toyshop/Candy Factory (nov.–dic. 2010): Arcadion (1.000/4h), Cooktommus Prime Stove (+25%), Toil O Tron (+20%, doble duración), Vintage Rocket Ride (+1 popularidad), Run Out Arcade (1.800/4h), Candy Maker (1.800/4h), Super Sweet Candy Dispenser (+16%), Bubble Gum Stove (+4%) y Shrink Ray TV (2.000/6h; reduce tamaño de clientes).
+- Valentine/Chinese New Year 2011: Kung Fu Master (100 coins/h), Exquisite Centerpiece Bridge (+3 popularidad máxima y clientes caminan sobre él), Frog Bridge (transforma clientes en ranas animadas), Sleeping Princess (dos estados por dominio de recetas).
+- RC Noir, Haunted House, Spicy Quest y Luxury Mall 2011: Escalator (+20% velocidad de camareros), Vault Door, Safe Cracking Arcade, Detective Tommy (blanco y negro), Victorian Wall Clock (activa objetos click-to-animate), Tragic Rendezvous Gazebo, Haunted Gramophone, Weapon Merchant, Golden Cutlery Display y Kiddy Copter Arcade. Cuando la fuente no declara el efecto exacto, el registro permanece parcial.
+
+Las publicaciones originales indican que algunos nombres y elementos podían cambiar antes de que el build se publicara. Los casos con esta advertencia se mantienen como nombres de publicación, no como certeza del nombre final en cliente.

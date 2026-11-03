@@ -1,0 +1,13 @@
+{
+  "name": "restaurant-city-rebuild-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/engine.mjs && node --check test/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

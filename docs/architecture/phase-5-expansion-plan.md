@@ -23,7 +23,7 @@ Convertir el vertical slice local en una simulación ampliable y conectada, aume
 ## Orden de ejecución
 
 1. **5.1 — contrato de integración y frontera de seguridad.** El API actual usa un token compartido y x-player-key; es desarrollo, no autenticación de producción. El cliente no debe recibir el token del servidor. Antes de conectar el navegador se implementará una sesión de aplicación/BFF con cookie HttpOnly, SameSite y protección CSRF, o mecanismo equivalente validado.
-2. **5.2 — navegación de agentes.** Reutilizar A* existente, convertir el resultado en una política explícita y luego integrar posición/estado de movimiento en el ciclo de simulación.
+2. **5.2 — navegación de agentes.** Incrementos 5.2-A (planificador A*) y 5.2-B (posición, destino y movimiento de clientes por ticks) implementados y validados. El bloque 5.2 sigue abierto hasta integrar mesas, ciclo de visita, empleados y coordinación multiagente. El movimiento de una celda por tick es provisional, no un parámetro histórico confirmado.
 3. **5.3 y 5.4 — estaciones, trabajo y comportamiento.**
 4. **5.5 — catálogo y parámetros históricos.**
 5. **5.6 — renderer definitivo.**
@@ -46,3 +46,10 @@ La planificación es una política propuesta para esta reconstrucción, no una a
 ## Verificación
 
 El incremento 5.2-A (planificador determinista de rutas) quedó verificado: workflow de núcleo run 41695877982, conclusión success; los cuatro tests de agentes también pasaron en el run 41695870807 y la validación de sintaxis en 41695877982. Los archivos están recuperables desde main. El bloque 5.2 completo sigue abierto: faltan posición persistente, movimiento por ticks, navegación de empleados e integración con el ciclo de simulación.
+
+
+## Estado incremental al 2026-11-03
+
+- **5.2-A:** planificador determinista A* de rutas de clientes, validado en CI. Ver [cierre 5.2-A](../research/phase-5-block-5.2A-closeout-2026-11-03.md).
+- **5.2-B:** posición inicial, destino, ruta persistida en estado, movimiento de una celda por tick, bloqueo por mobiliario/otros clientes y llegada al destino. Validado en [workflow 41702127838](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41702127838), 25 pruebas aprobadas. Ver [cierre 5.2-B](../research/phase-5-block-5.2B-closeout-2026-11-03.md).
+- **Siguiente:** 5.2-C, integración del movimiento con selección/asignación de mesas y ciclo de llegada del cliente. Después, navegación de empleados y coordinación multiagente.

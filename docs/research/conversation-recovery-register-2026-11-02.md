@@ -489,3 +489,14 @@ Fuentes oficiales Playfish confirman desbloqueos por receta para Sushi Bar, Loun
 Se conservó el archivo existente `database/recipes/smoothie_station.csv` sin duplicar sus diez recetas. Se añadió una especificación moderna de datos/validación en `phase-2-special-stations-progression.md`.
 
 Estado: pasada de fuentes públicas recuperables cerrada; ciclo **PARCIAL** por FAQs de foros no recuperados, triggers de Karaoke/BBQ sin confirmar, capturas faltantes y cadenas secundarias sin corroboración de build.
+
+
+## Investigación de sistema social y multijugador (2026-11-03)
+
+Expediente: social-multiplayer-historical-audit-2026-11-03.md. Datos: social_multiplayer_historical.csv.
+
+Se documentan 27 interacciones del cliente Facebook: amigos como empleados, visitas y primera visita, marcador New!, ayuda a vecinos, riego, limpieza, intercambio uno-a-uno con secure trade, solicitud de ingrediente por feed, regalos de comida y objetos, mensajes, feed de hitos, Gourmet King compartible, Random Street, Rating Guide, fotos a álbum, Good Spirits y campaña Bounty. Gourmet Edition iOS se mantiene separada: Community Menu público, pero trade/regalos solo con amigos Facebook y hasta cinco ingredientes por trade (preview secundario de 2011).
+
+No se duplicaron recompensas de visitas/ayuda ya registradas en economy_gp_offline_historical.csv. phase-2-social-systems.sql sigue siendo diseño moderno, no evidencia histórica.
+
+Estado: pasada de fuentes públicas recuperables completada; ciclo PARCIAL por FAQs de foro, límites exactos, algoritmos de rating/ranking y diferencias completas entre builds no recuperadas.

@@ -14,6 +14,7 @@ on:
       - "scripts/phase5_promote_employee_energy.py"
       - "scripts/phase5_promote_avatar_features.py"
       - "scripts/phase5_promote_social_communication.py"
+      - "scripts/phase5_promote_economy_customers.py"
       - "scripts/phase5_promote_awards_challenges.py"
       - "database/schema/phase-5-catalog-evidence-links.sql"
       - "database/migrations/phase-5-apply.sh"
@@ -70,6 +71,8 @@ jobs:
         run: python scripts/phase5_promote_avatar_features.py
       - name: Promote social and communication features into draft config
         run: python scripts/phase5_promote_social_communication.py
+      - name: Promote economy and customer service parameters into draft config
+        run: python scripts/phase5_promote_economy_customers.py
       - name: Assert batch, file, row and canonical counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -308,6 +311,40 @@ jobs:
                     JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
                     WHERE cs.config_set_key='historical_communication_mail')) <> 23 THEN
               RAISE EXCEPTION 'communication feature value evidence links are not 23';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='economy_gp_offline') <> 52 THEN
+              RAISE EXCEPTION 'economy parameter definition count is not 52';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_values cv
+                JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                WHERE cs.config_set_key='historical_economy_gp_offline'
+                  AND csv.version_number=1 AND csv.version_status='draft') <> 52 THEN
+              RAISE EXCEPTION 'economy config value count is not 52';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='customers_service_popularity') <> 30 THEN
+              RAISE EXCEPTION 'customer service parameter definition count is not 30';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_values cv
+                JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                WHERE cs.config_set_key='historical_customers_service'
+                  AND csv.version_number=1 AND csv.version_status='draft') <> 30 THEN
+              RAISE EXCEPTION 'customer service config value count is not 30';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-scalar-config:economy_gp_offline:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'economy reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-scalar-config:customers_service_popularity:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'customer service reconciliation did not pass';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_records) <> 1781 THEN
               RAISE EXCEPTION 'evidence record count is not 1781';

@@ -371,3 +371,8 @@ Estado: parcial.
 Se añadió Facebook sixth birthday free Chocolate (5 feb. 2010) y se ampliaron las filas existentes Gangster City, Fairy Tale y Year of the Tiger con recetas limitadas, fechas de unlock y extensión del turno de empleados a cuatro horas. No se creó un tercer plato de Gangster City porque el texto disponible solo permite identificar dos.
 
 Estado: parcial.
+
+
+## 25. Precisión de la secuencia japonesa de 2010 (2026-11-03)
+
+Se enriqueció la fila existente Japanese theme/Mystery Crates con los cinco platos permanentes identificados en los posts de 7 y 21 de abril, los dos clientes simultáneos del Sushi Bar, los ocho Royal Dishes de nivel 10, el unlock gratuito al nivel 10 de Salmon Sashimi y el snapshot variable de ocho objetos de Mystery Crates. No se duplicó la campaña japonesa.

@@ -117,3 +117,33 @@ Se amplió el CSV de 37 a 61 registros (+24 IDs nuevos), sin duplicar claves. Se
 
 ### Estado de cobertura
 El CSV alcanza 61 registros. La cobertura mensual sigue sin ser demostrablemente exhaustiva: faltan meses completos de 2009, 2010, 2011 y 2012, además de entradas archivadas solo en fan page/foros, imágenes no transcritas, newsletters y algunos Sunday Specials. No se declara el bloque completo.
+
+
+## 15. Tercera ampliación por archivos de agosto de 2010 y julio-octubre de 2011 (2026-11-03)
+
+El CSV pasó de 61 a **75 registros** (+14 IDs). Se añadieron contenidos de Under the Sea (2010), Bowling Alley y Bazaar (agosto 2010), la secuencia brasileña/australiana/camping/jungla/mall (julio-agosto 2011), Maggie Show, Cookbooks, Future Past, Candy Shop, Haunted House y Dark Forest (septiembre-octubre 2011).
+
+### Hallazgos destacados
+- **Under the Sea (31 may. 2010):** Seafood Platter y Softshell Crab Roll eran recetas limitadas; Oyster Farm daba 400 monedas cada cuatro horas. La misma publicación documenta la reforma de turnos/energía, ya registrada en su expediente mecánico.
+- **Bowling Alley (10 ago. 2010):** se desbloqueaba gratis al dominar PFC Family Bucket; otras tres recetas abrían funciones adicionales (retorno de entrega, carril extra y estantes). Ingreso anunciado: 500 monedas cada cuatro horas.
+- **Bazaar (24 ago. 2010):** actualización temática del bazar oriental y cambio de interfaz; se conservan las recetas y objetos nombrados sin inferir expiraciones.
+- **Julio-agosto 2011:** Brazilian BBQ, Jungle, Australia, Camping y Luxury Mall. La aventura Camping ofrecía 250.000 monedas; Bacon-Wrapped Asparagus desbloqueaba un Escalator que aceleraba waiters 20%.
+- **Septiembre-octubre 2011:** Maggie Show incluía cámaras coleccionables y una estufa +3% como recompensa de desafío. El 16 de septiembre se lanzó Cookbooks: boosts al servir recetas dominadas y +50% velocidad de camareros al completar un libro. En octubre se lanzó Candy Shop gratis, con progresión por recetas; siguieron Future Past, Haunted House y Dark Forest.
+
+### Criterios
+- El lanzamiento de Cookbooks se separa de Recipe Madness, que ya tenía una fila para el evento de desafíos/rotación diaria.
+- Dark Forest se añade como evento distinto de la fila previa de retorno de Bleu Vampire Steak: registra el contexto semanal y la promoción de Black Forest Cake en fan page.
+- No se asignan fechas exactas de cierre a items descritos como limitados cuando el post no las declara.
+- El registro de Under the Sea no duplica la mecánica de energía: solo la enlaza y registra el contenido temporal/estacional.
+
+### Fuentes oficiales nuevas
+- Under the Sea (31 may. 2010): https://officialrestaurantcity.wordpress.com/2010/05/31/under-the-sea/
+- Bowling tag / Shake Rattle and Bowl (10 ago. 2010): https://officialrestaurantcity.wordpress.com/tag/bowling/
+- How Bazaar (24 ago. 2010): https://officialrestaurantcity.wordpress.com/2010/08/24/how-bazaar/
+- Archive July-August 2011, including Brazilian BBQ, Jungle, Australia, Camping and Luxury Mall: https://officialrestaurantcity.wordpress.com/author/dbolland/page/3/
+- Maggie Show (6 sep. 2011): https://officialrestaurantcity.wordpress.com/2011/09/06/its-the-maggie-show/
+- Cookbooks launch (16 sep. 2011): https://officialrestaurantcity.wordpress.com/2011/09/16/introducing-new-cookbooks-in-restaurant-city-d/
+- October 2011 archive, including Future Past, Candy Shop, Haunted House and Dark Forest: https://officialrestaurantcity.wordpress.com/author/dbolland/page/2/
+
+### Estado de cobertura
+75 registros; bloque todavía parcial. Faltan meses completos de los cuatro años, fan-page/foro/newsletter, y transcripción de imágenes y FAQs. Los anuncios recuperados no demuestran por sí solos un calendario exhaustivo de todas las actualizaciones.

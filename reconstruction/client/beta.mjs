@@ -9,7 +9,7 @@ function say(v){$("beta-message").textContent=v;log.unshift(v);$("beta-log").tex
 function point(x,y){return{x:origin.x+(x-y)*tile.w/2,y:origin.y+(x+y)*tile.h/2};}
 function toTile(px,py){const dx=(px-origin.x)/(tile.w/2),dy=(py-origin.y)/(tile.h/2);return{x:Math.round((dx+dy)/2),y:Math.round((dy-dx)/2)};}
 function diamond(g,x,y,color,stroke=0x506c76){const p=point(x,y);g.poly([p.x,p.y,p.x+tile.w/2,p.y+tile.h/2,p.x,p.y+tile.h,p.x-tile.w/2,p.y+tile.h/2]).fill(color).stroke({color:stroke,width:1});}
-function draw(){world.removeChildren();const grid=new Graphics();for(let sum=0;sum<size*2-1;sum++)for(let x=0;x<size;x++){const y=sum-x;if(y>=0&&y<size)diamond(grid,x,y,(x+y)%2?0x263b43:0x2a414a);}world.addChild(grid);
+function draw(){world.removeChildren().forEach(child=>child.destroy());const grid=new Graphics();for(let sum=0;sum<size*2-1;sum++)for(let x=0;x<size;x++){const y=sum-x;if(y>=0&&y<size)diamond(grid,x,y,(x+y)%2?0x263b43:0x2a414a);}world.addChild(grid);
 if(state){for(const item of [...state.furniture].sort((a,b)=>(a.x+a.y)-(b.x+b.y))){const p=point(item.x,item.y),g=new Graphics();g.roundRect(p.x-15,p.y-15,30,24,5).fill(item.category==="station"?0x8d5c36:0xd38b45).stroke({color:0xf2c17c,width:2});world.addChild(g);}
 for(const c of state.customers.filter(c=>!["departed","rejected"].includes(c.status))){const p=point(c.position?.x??0,c.position?.y??0),g=new Graphics();g.circle(p.x,p.y-7,7).fill(c.status==="seated"?0x86b78c:0x67cadb).stroke({color:0xe6f4f5,width:1});world.addChild(g);}
 for(const e of state.employees??[]){if(!e.position)continue;const p=point(e.position.x,e.position.y),g=new Graphics();g.rect(p.x-5,p.y-14,10,14).fill(0xc49be8);world.addChild(g);}}
@@ -34,6 +34,6 @@ $("beta-prepare").addEventListener("click",()=>act(()=>{if(!orderId)throw new Er
 $("beta-tick").addEventListener("click",()=>act(()=>command("ADVANCE_SIMULATION",{ticks:2})));
 $("beta-serve").addEventListener("click",()=>act(()=>{if(!orderId)throw new Error("No hay pedido");return command("SERVE_ORDER",{orderId});}));
 $("beta-pay").addEventListener("click",()=>act(async()=>{if(!customerId)throw new Error("No hay cliente para cobrar");await command("SETTLE_CUSTOMER",{customerId,satisfaction:80});customerId=null;orderId=null;}));
-app.canvas.addEventListener("pointerdown",event=>{if(!state||state.status!=="closed")return;const rect=app.canvas.getBoundingClientRect(),s=world.scale.x,px=(event.clientX-rect.left-world.position.x)/s-size*tile.w/2,py=(event.clientY-rect.top-world.position.y)/s,next=toTile(px,py);if(next.x>=0&&next.y>=0&&next.x<size&&next.y<size){selected=next;draw();}});
+app.canvas.addEventListener("pointerdown",event=>{if(!state||state.status!=="closed")return;const rect=app.canvas.getBoundingClientRect(),s=world.scale.x,px=(event.clientX-rect.left-world.position.x)/s,py=(event.clientY-rect.top-world.position.y)/s,next=toTile(px,py);if(next.x>=0&&next.y>=0&&next.x<size&&next.y<size){selected=next;draw();}});
 new ResizeObserver(()=>{app.renderer.resize($("beta-stage").clientWidth,$("beta-stage").clientHeight);draw();}).observe($("beta-stage"));
 try{await api.me();authUi();say("Sesión web recuperada. Cargá un restaurante para continuar.");}catch(e){authUi();if(e.status!==401)say("API no disponible: "+e.message);}draw();

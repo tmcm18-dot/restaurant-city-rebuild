@@ -163,6 +163,8 @@ test("browser account uses HttpOnly session cookies, CSRF protection and owner-s
     assert.equal((await request("/auth/me","GET",undefined,{cookie})).status,401);
   }finally{
     await new Promise(resolve=>server.close(resolve));
+    await pool.query("DELETE FROM rc2.reconstruction_sessions WHERE player_id=$1",[playerId]);
+    await pool.query("DELETE FROM rc2.restaurants WHERE owner_player_id=$1",[playerId]);
     await pool.query("DELETE FROM rc2.players WHERE id=$1",[playerId]);
     await pool.end();
   }

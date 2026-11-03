@@ -147,3 +147,24 @@ El CSV pasó de 61 a **75 registros** (+14 IDs). Se añadieron contenidos de Und
 
 ### Estado de cobertura
 75 registros; bloque todavía parcial. Faltan meses completos de los cuatro años, fan-page/foro/newsletter, y transcripción de imágenes y FAQs. Los anuncios recuperados no demuestran por sí solos un calendario exhaustivo de todas las actualizaciones.
+
+
+## 16. Cuarta ampliación: diciembre de 2009, febrero-marzo de 2010 y enero-abril de 2012/2011 (2026-11-03)
+
+El CSV pasó de 75 a **80 registros** (+5 IDs únicos).
+
+### Hallazgos nuevos
+- **1 dic. 2009:** Holiday update con cuatro recetas limitadas (Latkas, Festive Glazed Ham, Mince Pie, Eggnog), ingredientes Raisins/Orange y expansión de espacio exterior. Las recetas debían aprenderse antes del 5 ene. 2010. Es un grupo distinto de las recetas anunciadas el 8 y 22 de diciembre.
+- **16 feb. 2010:** Fairy Tale weekly theme. La publicación confirma la temática y el horario de lanzamiento semanal (miércoles a medianoche GMT); no se transcribieron nombres o expiraciones de objetos no visibles en el texto.
+- **16 mar. 2010:** New York theme con Giant Pretzel y Pastrami Sandwich como limited dishes, sin fecha final explícita; se anunció además la conversión de Playfish Cash a monedas.
+- **28 abr. 2011:** Smoothie Station gratuita al hablar con el visitante Joe; desafíos de limpieza/decoración y Smoked Salmon Platter. Bean and Mushroom Noodles permanece en su registro Sunday Special separado.
+- **18 ene. 2012:** Viking-style week, con recetas auténticas, catálogo y desafíos; no se transcriben premios específicos ausentes del texto.
+
+### Fuentes oficiales nuevas
+- Holiday update (1 dic. 2009): https://officialrestaurantcity.wordpress.com/2009/12/01/let-the-festivities-begin/
+- Fairy Tale (16 feb. 2010): https://officialrestaurantcity.wordpress.com/2010/02/16/its-a-fairy-tale/
+- New York (16 mar. 2010): https://officialrestaurantcity.wordpress.com/2010/03/16/new-york-new-york/
+- Smoothie Station (28 abr. 2011) y Viking week (18 ene. 2012): https://officialrestaurantcity.wordpress.com/author/chorna/
+
+### Estado de cobertura
+80 registros. La recuperación por meses continúa parcial: se han encontrado meses sin revisión exhaustiva y publicaciones de fan page/foros/newsletters que no están íntegramente preservadas en el blog.

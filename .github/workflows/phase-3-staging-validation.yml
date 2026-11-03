@@ -11,6 +11,7 @@ on:
       - "scripts/phase5_promote_item_catalog.py"
       - "scripts/phase5_promote_events.py"
       - "scripts/phase5_promote_awards_challenges.py"
+      - "scripts/phase5_promote_awards_challenges.py"
       - "database/schema/phase-5-catalog-evidence-links.sql"
       - "database/migrations/phase-5-apply.sh"
       - ".github/workflows/phase-3-staging-validation.yml"
@@ -58,6 +59,8 @@ jobs:
         run: python scripts/phase5_promote_item_catalog.py
       - name: Promote historical events and promotions into rc2
         run: python scripts/phase5_promote_events.py
+      - name: Promote historical achievements and challenges into rc2
+        run: python scripts/phase5_promote_awards_challenges.py
       - name: Assert batch, file, row and canonical counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -132,6 +135,42 @@ jobs:
                 WHERE reconciliation_key LIKE 'phase5-event-catalog:%'
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'event catalogue reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.achievement_definitions ad
+                JOIN rc2.game_versions gv ON gv.id=ad.game_version_id
+                WHERE ad.achievement_key LIKE 'RC-ACH:%'
+                  AND gv.version_code='unknown-historical-build') <> 33 THEN
+              RAISE EXCEPTION 'canonical achievement count is not 33';
+            END IF;
+            IF (SELECT count(*) FROM rc2.mission_definitions WHERE mission_key LIKE 'RC-MISSION:%') <> 12 THEN
+              RAISE EXCEPTION 'canonical mission definition count is not 12';
+            END IF;
+            IF (SELECT count(*) FROM rc2.mission_versions mv
+                JOIN rc2.mission_definitions md ON md.id=mv.mission_definition_id
+                JOIN rc2.game_versions gv ON gv.id=mv.game_version_id
+                WHERE md.mission_key LIKE 'RC-MISSION:%'
+                  AND gv.version_code='unknown-historical-build') <> 12 THEN
+              RAISE EXCEPTION 'canonical mission version count is not 12';
+            END IF;
+            IF (SELECT count(*) FROM rc2.mission_objectives mo
+                JOIN rc2.mission_versions mv ON mv.id=mo.mission_version_id
+                JOIN rc2.mission_definitions md ON md.id=mv.mission_definition_id
+                WHERE md.mission_key LIKE 'RC-MISSION:%') <> 12 THEN
+              RAISE EXCEPTION 'canonical mission objective count is not 12';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links WHERE entity_type='achievement' AND relation='supports') <> 33 THEN
+              RAISE EXCEPTION 'achievement evidence link count is not 33';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links WHERE entity_type='mission_version' AND relation='supports') <> 12 THEN
+              RAISE EXCEPTION 'mission evidence link count is not 12';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links WHERE entity_type='mission_objective' AND relation='supports') <> 12 THEN
+              RAISE EXCEPTION 'mission objective evidence link count is not 12';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-awards-challenges:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'awards/challenges reconciliation did not pass';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_records) <> 1658 THEN
               RAISE EXCEPTION 'evidence record count is not 1658';

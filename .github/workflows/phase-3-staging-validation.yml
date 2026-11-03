@@ -40,7 +40,7 @@ jobs:
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/staging/phase-3-staging.sql
       - name: Stage every historical CSV
         run: python scripts/phase3_stage_csv.py --commit "$GITHUB_SHA"
-      - name: Assert batch, file and row counts
+      - name: Promote seed recipe catalog into rc2\n        run: python scripts/phase3_promote_recipe_seeds.py\n      - name: Assert batch, file and row counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $
@@ -60,6 +60,6 @@ jobs:
             IF row_count <> b.imported_rows OR row_count = 0 THEN
               RAISE EXCEPTION 'staging row count mismatch: rows %, recorded %', row_count, b.imported_rows;
             END IF;
-            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %', source_count, row_count;
+            IF (SELECT count(*) FROM rc2.recipe_versions rv JOIN rc2.game_versions gv ON gv.id=rv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 77 THEN\n              RAISE EXCEPTION 'canonical recipe count is not 77';\n            END IF;\n            IF (SELECT count(*) FROM rc2.ingredient_versions iv JOIN rc2.game_versions gv ON gv.id=iv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 61 THEN\n              RAISE EXCEPTION 'canonical ingredient count is not 61';\n            END IF;\n            IF (SELECT count(*) FROM rc2.recipe_ingredients ri JOIN rc2.recipe_versions rv USING(recipe_version_id) JOIN rc2.game_versions gv ON gv.id=rv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 222 THEN\n              RAISE EXCEPTION 'canonical recipe ingredient count is not 222';\n            END IF;\n            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; canonical recipes=77 ingredients=61 relations=222', source_count, row_count;
           END $$;
           SQL

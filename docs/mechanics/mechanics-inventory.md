@@ -6,11 +6,11 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 |---|---|---|
 | Economía | monedas, ingresos, gastos, precios y recompensas | Provisional |
 | Gourmet Points | obtención, progresión y desbloqueos | Provisional |
-| Approval Rating | cálculo, variaciones y efectos | Provisional |
+| Approval Rating | cálculo, variaciones y efectos | Parcial: deltas +/−0,01 y +/−0,1 en conflicto; popularidad y eficiencia separadas; baños/arcades pendientes |
 | Empleados | chef, waiter, janitor, bartender; contratación y asignación | Parcial: contratación, roles principales y cambio de energía 2010 documentados; bartender y parámetros por build pendientes |
 | Energía/turnos | disponibilidad, pausas y recuperación | Parcial: sistema antiguo y eliminación oficial del descanso el 2010-05-31 documentados; tasa 3x/5x y turnos posteriores pendientes |
-| Menú | selección de platos y capacidad de servicio | Provisional |
-| Cocina | tiempos, colas, preparación y calidad | Provisional |
+| Menú | selección de platos y capacidad de servicio | Parcial: flujo de servicio y abandono documentados; capacidad derivada de empleados no normativa |
+| Cocina | tiempos, colas, preparación y calidad | Parcial: mediciones comunitarias 2009 registradas; parámetros de build y límites reales pendientes |
 | Recetas | ingredientes, niveles de mejora y desbloqueos | Provisional |
 | Mercado | compra e intercambio de ingredientes | Provisional |
 | Regalos/vecinos | visitas, interacciones y límites | Provisional |
@@ -31,3 +31,10 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 - ¿Qué reglas cambian entre 2009, 2010, 2011 y 2012?
 - ¿Qué ocurre en desconexión, cierre del juego o visita de vecinos?
 - ¿Qué datos pueden recuperarse de archivos y cuáles solo de evidencia visual?
+
+
+## Investigación de clientes, servicio y popularidad
+
+Expediente: [`customer-service-popularity-audit-2026-11-02.md`](../research/customer-service-popularity-audit-2026-11-02.md). Datos estructurados: [`customers_service_popularity_historical.csv`](../../database/mechanics/customers_service_popularity_historical.csv).
+
+Estado: parcial. Las discrepancias de popularidad (+/-0,01 Gamezebo frente a +/-0,1 Wiki), baños y comportamiento de clientes arcade permanecen abiertas. Los tiempos son mediciones comunitarias fechadas en mayo de 2009, no constantes universales.

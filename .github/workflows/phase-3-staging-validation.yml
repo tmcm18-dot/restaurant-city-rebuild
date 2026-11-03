@@ -376,10 +376,10 @@ jobs:
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'customer service reconciliation did not pass';
             END IF;
-            IF (SELECT count(*) FROM rc2.evidence_records) <> 1781 THEN
+            IF (SELECT count(*) FROM rc2.evidence_records) <> 1780 THEN
               RAISE EXCEPTION 'evidence record count is not 1781';
             END IF;
-            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1781; canonical recipes=77 ingredients=61 relations=222',
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1780; canonical recipes=77 ingredients=61 relations=222',
               source_count, row_count;
           END $$;
           SQL

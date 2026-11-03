@@ -88,6 +88,9 @@ function findSpawnPosition(state) {
   for (const customer of state.customers) {
     if (customer.position && !["departed","rejected"].includes(customer.status)) occupied.add(customer.position.x + "," + customer.position.y);
   }
+  for (const employee of state.employees ?? []) {
+    if (employee.position && employee.status !== "departed") occupied.add(employee.position.x + "," + employee.position.y);
+  }
   for (let y=0; y<state.config.height; y++) {
     for (let x=0; x<state.config.width; x++) if (!occupied.has(x + "," + y)) return {x,y};
   }

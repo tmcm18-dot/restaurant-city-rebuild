@@ -268,7 +268,7 @@ Se incorporaron:
 - `database/events/events_promotions_historical.csv`
 - `docs/research/events-promotions-temporal-content-audit-2026-11-03.md`
 
-El CSV contiene 22 registros iniciales respaldados por anuncios oficiales de Playfish. Incluye recetas con fecha límite de aprendizaje, objetos estacionales, Easter Hunt, Halloween Mystery Boxes, Good Spirits, Heart Candies, recompensas por dominio, Sunday Specials, concursos externos y promoción de cierre.
+El CSV contiene 23 registros iniciales respaldados por anuncios oficiales de Playfish. Incluye recetas con fecha límite de aprendizaje, objetos estacionales, Easter Hunt, Halloween Mystery Boxes, Good Spirits, Heart Candies, recompensas por dominio, Sunday Specials, concursos externos y promoción de cierre.
 
 Regla histórica importante: varias recetas temporales debían aprenderse al menos a nivel 1 antes de la fecha límite; una vez aprendidas podían mejorarse después. Por tanto, el vencimiento del evento no equivale a eliminar una receta ya aprendida.
 

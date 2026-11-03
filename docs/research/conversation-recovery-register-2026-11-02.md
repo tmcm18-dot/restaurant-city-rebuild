@@ -334,3 +334,10 @@ Estado: parcial; se deben revisar los meses restantes y canales externos al blog
 Se amplió el CSV de 101 a **109 registros** (+8 IDs únicos): Valentine functional preview, Vegas Baby/Gourmet King update, Mexican Week, Alice part one, Wedding Week, Under the Sea part two, Ice Bar Lounge y Miami Yacht Party/clearance. La fila Chinese New Year existente se amplió para incluir la primera publicación de las cuatro recetas de Asia el 25 de enero de 2011 y su continuación del 1 de febrero, sin duplicar el conjunto de recetas.
 
 Estado: parcial; faltan meses y canales externos.
+
+
+## 20. Octava ampliación de eventos (2026-11-03)
+
+El CSV pasó de 109 a **111 registros** (+2 IDs): Daily login Mystery Gifts y Love Overload/Valentine's Day. La fila Japanese theme/Mystery Crates se amplió a 7–27 de abril de 2010, respaldada por el post del 27 de abril que dice que Japón llevaba tres semanas.
+
+Estado: parcial.

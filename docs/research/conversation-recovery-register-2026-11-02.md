@@ -348,3 +348,12 @@ Estado: parcial.
 El CSV pasó de 111 a **122 registros** (+11 IDs): Ingredients Feed y Drinks Menu launch (2009); Autumn/Thanksgiving limited dishes (2009); Victorian Christmas y Celebrity New Years (2010); Tutti Frutti (2011); Restaurant of the Year competition, Patisserie Week, Cozy Family Feast, Hearty Lamb Stew Sunday Special e Igloo Land (2011). La fila Halloween 2009 se amplió con la segunda actualización del 28 de octubre, sin duplicar.
 
 Estado: parcial.
+
+
+## 22. Décima ampliación de eventos (2026-11-03)
+
+El CSV pasó de 122 a **126 registros** (+4 IDs): photo sharing feature (jun. 2009), Transylvania Halloween (oct. 2010), Trick or Treat final week (oct. 2010) y School of Wizardry (nov. 2010). También se amplió Gothic Nightclub con los efectos funcionales y recetas descritos por la publicación oficial.
+
+Se mantuvieron separados Gothic, Transylvania, Trick or Treat y Halloween Mystery Boxes para no fusionar actualizaciones distintas dentro de una misma campaña.
+
+Estado: parcial; quedan tags y Sunday Specials por contrastar.

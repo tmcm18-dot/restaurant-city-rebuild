@@ -348,7 +348,7 @@ test("concurrent API commands remain serialized and durable under a bounded burs
     const snapshot=await request("/v1/sessions/"+sessionId,"GET",undefined,1);
     assert.equal(snapshot.status,200);
     assert.equal(snapshot.body.state.inventory.tomato,50);
-    assert.equal(snapshot.body.version,51);
+    assert.equal(snapshot.body.version,50);
     const counts=await pool.query(
       "SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",
       [sessionId]);

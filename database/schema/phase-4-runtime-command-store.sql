@@ -57,3 +57,21 @@ COMMENT ON TABLE rc2.runtime_command_receipts IS
   'Idempotency receipts for commands processed by the independent reconstruction runtime.';
 COMMENT ON TABLE rc2.runtime_domain_events IS
   'Append-only domain event stream for reconstruction sessions; not original Playfish storage.';
+
+
+-- Periodic durable snapshots complement the current session state and append-only event stream.
+CREATE TABLE IF NOT EXISTS rc2.reconstruction_snapshots (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  session_id BIGINT NOT NULL REFERENCES rc2.reconstruction_sessions(id) ON DELETE CASCADE,
+  state_version BIGINT NOT NULL CHECK (state_version >= 0),
+  state_payload JSONB NOT NULL,
+  state_sha256 CHAR(64) NOT NULL CHECK (state_sha256 ~ '^[0-9a-f]{64}$'),
+  snapshot_reason TEXT NOT NULL DEFAULT 'periodic'
+    CHECK (snapshot_reason IN ('initial','periodic')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(session_id,state_version)
+);
+CREATE INDEX IF NOT EXISTS idx_reconstruction_snapshots_session_version
+  ON rc2.reconstruction_snapshots(session_id,state_version DESC);
+COMMENT ON TABLE rc2.reconstruction_snapshots IS
+  'Periodic state checkpoints for the independent reconstruction runtime; not original Playfish persistence.';

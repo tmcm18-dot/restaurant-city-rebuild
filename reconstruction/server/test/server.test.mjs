@@ -273,3 +273,40 @@ test("API persists automatic cook routing and station preparation across service
     await pool.end();
   }
 });
+
+
+test("gameplay write endpoints enforce persistent per-player rate limits",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const token="gameplay-rate-limit-test-token";
+  const playerKey="gameplay-rate-"+randomUUID();
+  const server=createRuntimeServer({pool,token,profile,cookieSecure:false});
+  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+  const base="http://127.0.0.1:"+server.address().port;
+  const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":playerKey};
+  const request=async(path,method="GET",body)=>{
+    const response=await fetch(base+path,{method,headers,body===undefined?undefined:JSON.stringify(body)});
+    return {status:response.status,body:await response.json(),retryAfter:response.headers.get("retry-after")};
+  };
+  try{
+    const created=await request("/v1/sessions","POST",{playerKey,displayName:"Rate Limit Test"});
+    assert.equal(created.status,201);
+    const sessionId=created.body.sessionId;
+    for(let index=0;index<60;index++){
+      const result=await request("/v1/sessions/"+sessionId+"/commands","POST",{
+        commandId:"rate-command-"+index,type:"ADD_INGREDIENT_STOCK",
+        payload:{ingredientKey:"tomato",quantity:1}
+      });
+      assert.equal(result.status,200,"request "+(index+1)+" should remain inside the per-player budget");
+    }
+    const blocked=await request("/v1/sessions/"+sessionId+"/commands","POST",{
+      commandId:"rate-command-61",type:"ADD_INGREDIENT_STOCK",
+      payload:{ingredientKey:"tomato",quantity:1}
+    });
+    assert.equal(blocked.status,429);
+    assert.equal(blocked.body.error,"api_rate_limited");
+    assert.ok(Number(blocked.retryAfter)>0);
+  }finally{
+    await new Promise(resolve=>server.close(resolve));
+    await pool.end();
+  }
+});

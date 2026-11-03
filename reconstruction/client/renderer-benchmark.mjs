@@ -6,7 +6,7 @@ const server=spawn("npm",["run","preview","--","--host","127.0.0.1","--port","41
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function waitForServer(){
   for(let attempt=0;attempt<60;attempt++){
-    try{const response=await fetch(origin);if(response.ok)return;}
+    try{const response=await fetch(origin+"/pixi-prototype.html");if(response.ok)return;}
     catch{}
     await delay(500);
   }

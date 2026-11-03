@@ -170,6 +170,10 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
   try{
    const url=new URL(req.url,"http://localhost");
    if(req.method==="GET"&&url.pathname==="/health")return send(res,200,{ok:true,service:"restaurant-city-rebuild"});
+   if(req.method==="GET"&&url.pathname==="/ready"){
+    try{await pool.query("SELECT 1");return send(res,200,{ok:true,database:"ready"});}
+    catch{return send(res,503,{ok:false,database:"unavailable"});}
+   }
    if(req.method==="POST"&&url.pathname==="/auth/login"){
     if(!originAllowed(req,allowedOrigins))return send(res,403,{error:"origin_not_allowed"});
     const body=await readBody(req);

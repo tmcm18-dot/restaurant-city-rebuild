@@ -7,6 +7,7 @@ on:
       - "database/**/*.csv"
       - "database/staging/**"
       - "scripts/phase3_stage_csv.py"
+      - "scripts/phase3_promote_recipe_seeds.py"
       - ".github/workflows/phase-3-staging-validation.yml"
   workflow_dispatch:
 
@@ -40,19 +41,22 @@ jobs:
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/staging/phase-3-staging.sql
       - name: Stage every historical CSV
         run: python scripts/phase3_stage_csv.py --commit "$GITHUB_SHA"
-      - name: Promote seed recipe catalog into rc2\n        run: python scripts/phase3_promote_recipe_seeds.py\n      - name: Assert batch, file and row counts
+      - name: Promote seed recipe catalog into rc2
+        run: python scripts/phase3_promote_recipe_seeds.py
+      - name: Assert batch, file, row and canonical counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
+          DO $$
           DECLARE
             b RECORD;
             source_count INTEGER;
             row_count BIGINT;
           BEGIN
-            SELECT * INTO b FROM rc2.import_batches
             SELECT * INTO b FROM rc2.import_batches ORDER BY id DESC LIMIT 1;
-            SELECT count(*) INTO source_count FROM rc2.import_sources WHERE batch_id=b.id;
-            SELECT count(*) INTO row_count FROM rc2.import_rows WHERE batch_id=b.id;
+            SELECT count(*) INTO source_count
+              FROM rc2.import_sources WHERE batch_id = b.id;
+            SELECT count(*) INTO row_count
+              FROM rc2.import_rows WHERE batch_id = b.id;
             IF b.batch_status <> 'validated' OR source_count <> 29 OR b.imported_files <> 29 THEN
               RAISE EXCEPTION 'staging batch/file validation failed: status %, sources %, imported %',
                 b.batch_status, source_count, b.imported_files;
@@ -60,6 +64,23 @@ jobs:
             IF row_count <> b.imported_rows OR row_count = 0 THEN
               RAISE EXCEPTION 'staging row count mismatch: rows %, recorded %', row_count, b.imported_rows;
             END IF;
-            IF (SELECT count(*) FROM rc2.recipe_versions rv JOIN rc2.game_versions gv ON gv.id=rv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 77 THEN\n              RAISE EXCEPTION 'canonical recipe count is not 77';\n            END IF;\n            IF (SELECT count(*) FROM rc2.ingredient_versions iv JOIN rc2.game_versions gv ON gv.id=iv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 61 THEN\n              RAISE EXCEPTION 'canonical ingredient count is not 61';\n            END IF;\n            IF (SELECT count(*) FROM rc2.recipe_ingredients ri JOIN rc2.recipe_versions rv USING(recipe_version_id) JOIN rc2.game_versions gv ON gv.id=rv.game_version_id WHERE gv.version_code='unknown-historical-build') <> 222 THEN\n              RAISE EXCEPTION 'canonical recipe ingredient count is not 222';\n            END IF;\n            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; canonical recipes=77 ingredients=61 relations=222', source_count, row_count;
+            IF (SELECT count(*) FROM rc2.recipe_versions rv
+                JOIN rc2.game_versions gv ON gv.id = rv.game_version_id
+                WHERE gv.version_code = 'unknown-historical-build') <> 77 THEN
+              RAISE EXCEPTION 'canonical recipe count is not 77';
+            END IF;
+            IF (SELECT count(*) FROM rc2.ingredient_versions iv
+                JOIN rc2.game_versions gv ON gv.id = iv.game_version_id
+                WHERE gv.version_code = 'unknown-historical-build') <> 61 THEN
+              RAISE EXCEPTION 'canonical ingredient count is not 61';
+            END IF;
+            IF (SELECT count(*) FROM rc2.recipe_ingredients ri
+                JOIN rc2.recipe_versions rv USING (recipe_version_id)
+                JOIN rc2.game_versions gv ON gv.id = rv.game_version_id
+                WHERE gv.version_code = 'unknown-historical-build') <> 222 THEN
+              RAISE EXCEPTION 'canonical recipe ingredient count is not 222';
+            END IF;
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; canonical recipes=77 ingredients=61 relations=222',
+              source_count, row_count;
           END $$;
           SQL

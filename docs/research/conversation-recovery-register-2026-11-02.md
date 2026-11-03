@@ -447,3 +447,8 @@ El CSV alcanzó **175 filas**. Se incorporaron Crazy Planets Pinball y Deep Sea 
 Se corrigió una clasificación: la publicación oficial de Arabian Nights dice que Sands of Time y Clothes Line no son funcionales; Sands of Time se cambió a decoración y se evitó convertir texto promocional en efecto de juego. Elephant y Camel se describen como atracciones con posibilidad de paseos, sin efecto numérico. Oyster Farm se consolidó en una sola fila con su ingreso oficial de 400 coins/4h y ventana de tienda hasta el 13 jun. 2010.
 
 El expediente incluye las limitaciones de imágenes no recuperables de 2012 y mantiene el estado global del catálogo como parcial.
+
+
+### Cuarta pasada: nombres de objetos decorativos (2026-11-03)
+
+El catálogo pasó a **219 registros**. Se transcribieron captions/nombres oficiales de los catálogos Garden Cafe, Paris Bistro y Tuscany: techos/tiles/puertas/ventanas de invernadero, arbustos, árboles, canteros, fuentes, carteles, sillas/mesas, estanterías, mostradores, lámparas, jarrones y figuras. Se corrigió la URL del post Space Adventure 2012 al enlace de archivo que conserva el blog (`/2012/04/10/8433/`). Los registros son metadatos de objetos mencionados; no constituyen recuperación de assets binarios ni de sus IDs internos.

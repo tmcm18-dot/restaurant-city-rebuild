@@ -29,10 +29,15 @@ Durante la ejecución se detectó una fila CSV de estaciones con espacio inváli
 
 **Completado:** staging raw reproducible, checksums, trazabilidad por archivo/fila, evidencia con clasificación y promoción canónica de recetas/ingredientes.
 
+**Promoción canónica adicional validada:** el catálogo de objetos se promovió a `rc2.items` y `rc2.item_versions`: 219 objetos, 219 versiones en `unknown-historical-build`, 219 vínculos de evidencia a versiones y una corrida de reconciliación `passed`. Las familias se asignaron con reglas provisionales explícitas; precio, nivel de desbloqueo, footprint y rotación permanecen NULL cuando la fuente no los documenta. Script: `scripts/phase5_promote_item_catalog.py`.
+
 **Todavía pendiente para cerrar 5.5:**
-- normalizar y promover catálogos de objetos, estaciones, eventos, construcción, expansión, economía, personal, avatar, social, comunicación y audio a sus entidades canónicas;
+- normalizar y promover catálogos de estaciones, eventos, construcción, expansión, economía, personal, avatar, social, comunicación y audio a sus entidades canónicas;
 - reconciliar duplicados y discrepancias entre fuentes/versiones;
 - fijar version scopes concretos cuando la fuente permita hacerlo; `unknown-historical-build` es un contenedor explícito, no una versión real identificada;
 - cerrar huecos de cobertura histórica, especialmente recursos visuales/binarios no recuperados.
 
 No se declara completo el catálogo histórico ni paridad con una build específica.
+
+
+La promoción de objetos se validó en el mismo workflow limpio [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727510306), con salida `PHASE5_ITEM_CATALOG_PASS items=219 versions=219 evidence_links=219 reconciliation=passed`. El workflow final mantuvo también los conteos previos de 29 archivos/1.658 filas y 77/61/222 recetas/ingredientes/relaciones.

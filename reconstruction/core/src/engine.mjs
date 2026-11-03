@@ -129,6 +129,31 @@ export function admitCustomer(state, id, customer = {}) {
     return true;
   });
 }
+
+export function admitCustomerGroup(state, id, group = {}) {
+  return command(state, id, (n) => {
+    if (n.status !== "open") return "restaurant_not_open";
+    const size=integer(group.size ?? 2,"group.size",2);
+    const active=n.customers.filter((customer)=>!["departed","rejected"].includes(customer.status)).length;
+    if (active+size>n.config.capacity) return "restaurant_at_capacity";
+    const waiting=n.customers.filter((customer)=>customer.status==="waiting").length;
+    if (waiting+size>n.config.queueCapacity) return "queue_at_capacity";
+    n.nextIds.group ??= 1;
+    const groupId=n.nextIds.group++;
+    const patience=integer(group.patienceTicks ?? n.config.customerPatienceTicks,"group.patienceTicks",1);
+    for (let index=0;index<size;index++) {
+      const position=findSpawnPosition(n);
+      if (!position) return "no_spawn_cell";
+      n.customers.push({id:n.nextIds.customer++,externalKey:null,groupId,groupIndex:index,
+        partySize:size,preferences:structuredClone(group.preferences ?? {}),
+        status:"waiting",arrivedAtTick:n.tick,seatKey:null,satisfaction:null,
+        patienceRemainingTicks:patience,waitTicks:0,queuePosition:waiting+index+1,
+        position,destination:null,route:[],movementState:"idle",movementFailure:null});
+    }
+    return true;
+  });
+}
+
 export function seatCustomer(state, id, customerId, seatKey) {
   return command(state, id, (n) => {
     const c=n.customers.find((x)=>x.id===customerId);
@@ -178,6 +203,52 @@ export function assignCustomerToAvailableTable(state, id, customerId) {
     customer.movementFailure = null;
     if (path.length === 1) {
       customer.status = "seated"; customer.destination = null; customer.route = [];
+    }
+    return true;
+  });
+}
+
+
+export function assignCustomerGroupToAvailableTable(state, id, groupId) {
+  return command(state, id, (n) => {
+    const members=n.customers.filter((customer)=>customer.groupId===groupId && customer.status==="waiting")
+      .sort((a,b)=>a.groupIndex-b.groupIndex);
+    if (!members.length) return "customer_group_not_waiting";
+    const reserved=new Set(n.customers.filter((customer)=>customer.seatKey &&
+      !["departed","rejected"].includes(customer.status)).map((customer)=>customer.seatKey));
+    const tables=n.furniture.filter((item)=>item.category==="table").sort((a,b)=>a.id-b.id);
+    let chosen=null;
+    for (const table of tables) {
+      const seats=(table.seats ?? []).filter((seat)=>!reserved.has(table.id+":"+seat.key));
+      if (seats.length<members.length) continue;
+      const plans=[],accessReservations=[];
+      let valid=true;
+      for (let index=0;index<members.length;index++) {
+        const member=members[index],seat=seats[index];
+        const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{
+          const [x,y]=cell.split(",").map(Number); return {x,y};
+        }));
+        for (const other of n.customers) if (!members.some((candidate)=>candidate.id===other.id) &&
+          other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+        for (const employee of n.employees ?? []) if (employee.position && employee.status!=="departed") blocked.push(employee.position);
+        blocked.push(...accessReservations);
+        const path=findPath({width:n.config.width,height:n.config.height,start:member.position,goal:seat.access,blocked});
+        if (!path) { valid=false; break; }
+        plans.push({member,seat,path});
+        accessReservations.push(seat.access);
+      }
+      if (valid) { chosen={table,plans}; break; }
+    }
+    if (!chosen) return "no_available_group_table";
+    for (const {member,seat,path} of chosen.plans) {
+      const seatKey=chosen.table.id+":"+seat.key;
+      member.seatKey=seatKey; member.assignedSeatKey=seatKey;
+      member.assignedTableId=chosen.table.id; member.queuePosition=null;
+      member.destination=path.length===1 ? null : {...seat.access};
+      member.route=path.slice(1);
+      member.status=path.length===1 ? "seated" : "walking";
+      member.movementState=path.length===1 ? "arrived" : "walking";
+      member.movementFailure=null;
     }
     return true;
   });

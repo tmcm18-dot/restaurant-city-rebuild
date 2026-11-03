@@ -4,14 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview",
+    "benchmark": "node renderer-benchmark.mjs"
   },
   "dependencies": {
     "pixi.js": "^8.0.0",
     "phaser": "^4.1.0"
   },
   "devDependencies": {
-    "vite": "^6.4.1"
+    "vite": "^6.4.1",
+    "playwright": "^1.56.0"
   },
   "engines": {
     "node": ">=20"

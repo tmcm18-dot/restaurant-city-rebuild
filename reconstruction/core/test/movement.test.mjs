@@ -34,7 +34,11 @@ test("customer routes around furniture and never enters its footprint",()=>{
   s.apply(admitCustomer(s.state,"guest"));
   const id=s.state.customers[0].id;
   s.apply(setCustomerDestination(s.state,"destination",id,{x:3,y:0}));
-  for(let i=0;i<8;i++) s.apply(advanceSimulation(s.state,"tick-"+i,1));
+  for(let i=0;i<8;i++) {
+    s.apply(advanceSimulation(s.state,"tick-"+i,1));
+    const position=s.state.customers[0].position;
+    assert.equal(position.x===1 && position.y<2,false,"customer entered furniture footprint");
+  }
   const customer=s.state.customers[0];
   assert.deepEqual(customer.position,{x:3,y:0});
   assert.equal(customer.movementState,"arrived");

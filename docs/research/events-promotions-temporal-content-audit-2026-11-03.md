@@ -358,3 +358,22 @@ Es wurde die bestehende Zeile EVT-2010-JAPAN-MYSTERY-CRATES präzisiert, ohne ei
 
 Fuente principal: https://officialrestaurantcity.wordpress.com/2010/04/21/its-sushi-time/
 Fuente complementaria: https://officialrestaurantcity.wordpress.com/2010/04/
+
+
+## 26. Decimotercera ampliación: concursos y desafío Fairytale 2011 (2026-11-03)
+
+El CSV pasó de 129 a **132 registros** (+3 IDs únicos).
+
+### Hallazgos nuevos
+- **9 dic. 2009:** Festive Decorating Competition, 20 ganadores; entradas hasta el 23 de diciembre a medianoche GMT; ganadores el 8 de enero de 2010. Premios: iPod Touch 8GB al primer puesto, 500 PFC segundo, 250 PFC tercero, 100 PFC puestos 4–10 y 50 PFC puestos 11–20, además de calendario y merchandising.
+- **Lounge Bar Competition 2010:** anunciada como abierta el 29 de junio; resultados publicados el 26 de julio. Cuatro categorías y premios de 100–300 Playfish Cash más premios por voto comunitario. El cierre de inscripciones no se encuentra en las publicaciones revisadas y queda desconocido.
+- **15 feb. 2011:** Fairytale challenge; puente que transforma clientes en ranas, reto para revertirlo, Apple Tartin desbloquea Sleeping Princess y Princely Fruit Confit la despierta/cambia el objeto. Se separa de la campaña de Valentine Heart Candies del 9 de febrero.
+
+### Fuentes oficiales
+- Festive Decorating Competition: https://officialrestaurantcity.wordpress.com/2009/12/09/introducing-our-festive-decorating-competition/
+- Lounge Bar competition results: https://officialrestaurantcity.wordpress.com/2010/07/26/announcing-the-lounge-bar-competition-results/
+- Lounge Bar competition announced: https://officialrestaurantcity.wordpress.com/2010/06/29/when-i-grow-up-i-wanna-be-famous/
+- Fairytale challenge: https://officialrestaurantcity.wordpress.com/2011/02/15/
+
+### Estado
+132 registros. El blog oficial se ha recorrido por archivos mensuales y etiquetas relevantes, pero las condiciones completas de los concursos y desafíos que remiten a foros no están recuperadas.

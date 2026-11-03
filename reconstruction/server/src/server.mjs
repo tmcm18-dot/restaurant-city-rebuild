@@ -92,15 +92,21 @@ function safeEqualText(a,b) {
 }
 function hashText(value){return createHash("sha256").update(String(value)).digest("hex");}
 
-function loginRateLimitKeys(req,username) {
- const ip=String(req.socket?.remoteAddress??"unknown");
+export function resolveClientIp(req,trustedProxyIps=[]) {
+ const remote=String(req.socket?.remoteAddress??"unknown");
+ if(!trustedProxyIps.includes(remote))return remote;
+ const forwarded=String(req.headers?.["x-real-ip"]??"").trim();
+ return forwarded||remote;
+}
+function loginRateLimitKeys(req,username,trustedProxyIps=[]) {
+ const ip=resolveClientIp(req,trustedProxyIps);
  return [
   {kind:"ip",key:hashText("login-ip:"+ip),limit:30},
   {kind:"username",key:hashText("login-username:"+String(username).trim().toLowerCase()),limit:8}
  ];
 }
-async function loginRateLimitBlocked(pool,req,username) {
- const keys=loginRateLimitKeys(req,username).map(item=>item.key);
+async function loginRateLimitBlocked(pool,req,username,trustedProxyIps=[]) {
+ const keys=loginRateLimitKeys(req,username,trustedProxyIps).map(item=>item.key);
  const result=await pool.query(
   "SELECT max(blocked_until) AS blocked_until FROM rc2.web_login_rate_limits WHERE bucket_key_sha256=ANY($1::char(64)[])",
   [keys]);
@@ -108,9 +114,9 @@ async function loginRateLimitBlocked(pool,req,username) {
  const seconds=blockedUntil?Math.ceil((new Date(blockedUntil).getTime()-Date.now())/1000):0;
  return Math.max(0,seconds);
 }
-async function recordLoginFailure(pool,req,username) {
+async function recordLoginFailure(pool,req,username,trustedProxyIps=[]) {
  let retryAfter=0;
- for(const bucket of loginRateLimitKeys(req,username)){
+ for(const bucket of loginRateLimitKeys(req,username,trustedProxyIps)){
   const result=await pool.query(
    "INSERT INTO rc2.web_login_rate_limits(bucket_key_sha256,bucket_kind,window_started_at,attempts,updated_at) VALUES($1,$2,now(),1,now()) ON CONFLICT(bucket_key_sha256) DO UPDATE SET window_started_at=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN now() ELSE rc2.web_login_rate_limits.window_started_at END,attempts=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN 1 ELSE rc2.web_login_rate_limits.attempts+1 END,blocked_until=CASE WHEN rc2.web_login_rate_limits.window_started_at<now()-interval '15 minutes' THEN NULL WHEN rc2.web_login_rate_limits.attempts+1 >= $3 THEN now()+interval '15 minutes' ELSE rc2.web_login_rate_limits.blocked_until END,updated_at=now() RETURNING blocked_until",
    [bucket.key,bucket.kind,bucket.limit]);
@@ -119,8 +125,8 @@ async function recordLoginFailure(pool,req,username) {
  }
  return Math.max(0,retryAfter);
 }
-async function consumeGameRateLimit(queryable,req,playerId,scope) {
- const ip=String(req.socket?.remoteAddress??"unknown");
+async function consumeGameRateLimit(queryable,req,playerId,scope,trustedProxyIps=[]) {
+ const ip=resolveClientIp(req,trustedProxyIps);
  const buckets=[
   {kind:"player",key:hashText("game-api-player:"+scope+":"+String(playerId)),limit:60},
   {kind:"ip",key:hashText("game-api-ip:"+scope+":"+ip),limit:600}
@@ -157,7 +163,7 @@ function cookieValue(name,value,{httpOnly=false,secure=true,maxAge=0}={}) {
  return name+"="+encodeURIComponent(value)+"; Path=/; SameSite=Strict; Max-Age="+maxAge+
   (httpOnly?"; HttpOnly":"")+(secure?"; Secure":"");
 }
-export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.env.RC_ALLOWED_ORIGINS??"http://localhost:3000").split(",").map(value=>value.trim()).filter(Boolean),cookieSecure=process.env.RC_COOKIE_SECURE!=="false",sessionTtlSeconds=60*60*24*7}){
+export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.env.RC_ALLOWED_ORIGINS??"http://localhost:3000").split(",").map(value=>value.trim()).filter(Boolean),cookieSecure=process.env.RC_COOKIE_SECURE!=="false",sessionTtlSeconds=60*60*24*7,trustedProxyIps=(process.env.RC_TRUSTED_PROXY_IPS??"").split(",").map(value=>value.trim()).filter(Boolean)}){
  if(!pool)throw new TypeError("pool_required");
  if(!token)throw new TypeError("api_token_required");
  return http.createServer(async(req,res)=>{
@@ -169,13 +175,13 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
     const body=await readBody(req);
     if(typeof body.username!=="string"||typeof body.password!=="string")return send(res,400,{error:"username_and_password_required"});
     const username=body.username.trim();
-    const blockedSeconds=await loginRateLimitBlocked(pool,req,username);
+    const blockedSeconds=await loginRateLimitBlocked(pool,req,username,trustedProxyIps);
     if(blockedSeconds>0){res.setHeader("retry-after",String(blockedSeconds));return send(res,429,{error:"login_rate_limited",retryAfterSeconds:blockedSeconds});}
     const account=await pool.query(
      "SELECT wa.id AS account_id,wa.player_id,wa.password_hash,p.public_key,p.display_name FROM rc2.web_accounts wa JOIN rc2.players p ON p.id=wa.player_id WHERE lower(wa.username)=lower($1) AND wa.account_status='active' AND p.account_status='active'",
      [username]);
     if(!account.rowCount||!verifyPassword(body.password,account.rows[0].password_hash)){
-     const retryAfter=await recordLoginFailure(pool,req,username);
+     const retryAfter=await recordLoginFailure(pool,req,username,trustedProxyIps);
      if(retryAfter>0){res.setHeader("retry-after",String(retryAfter));return send(res,429,{error:"login_rate_limited",retryAfterSeconds:retryAfter});}
      return send(res,401,{error:"invalid_credentials"});
     }
@@ -231,7 +237,7 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
        [body.playerKey.trim(),String(body.displayName??body.playerKey).slice(0,120)]);
       playerId=player.rows[0].id;playerKey=player.rows[0].public_key;displayName=player.rows[0].display_name;
      }
-     const createRetry=await consumeGameRateLimit(client,req,playerId,"session_create");
+     const createRetry=await consumeGameRateLimit(client,req,playerId,"session_create",trustedProxyIps);
      if(createRetry>0){await client.query("ROLLBACK");res.setHeader("retry-after",String(createRetry));return send(res,429,{error:"api_rate_limited",retryAfterSeconds:createRetry});}
      const restaurant=await client.query("INSERT INTO rc2.restaurants(public_key,owner_player_id,display_name) VALUES($1,$2,$3) RETURNING id",
        ["rc-"+randomUUID(),playerId,String(body.restaurantName??"My Restaurant").slice(0,120)]);
@@ -274,7 +280,7 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
       if(prior.rows[0].payload_sha256.trim()!==payloadHash)return send(res,409,{error:"idempotency_key_reused_with_different_payload"});
       return send(res,prior.rows[0].command_status==="accepted"?200:422,{...prior.rows[0].result_payload,duplicate:true});
      }
-     const commandRetry=await consumeGameRateLimit(client,req,row.player_id,"command_write");
+     const commandRetry=await consumeGameRateLimit(client,req,row.player_id,"command_write",trustedProxyIps);
      if(commandRetry>0){await client.query("ROLLBACK");res.setHeader("retry-after",String(commandRetry));return send(res,429,{error:"api_rate_limited",retryAfterSeconds:commandRetry});}
      if(row.session_status!=="active"){await client.query("ROLLBACK");return send(res,409,{error:"session_not_active"});}
      const outcome=applyCommand(row.state_payload,type,payload,commandId);

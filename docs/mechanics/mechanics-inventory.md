@@ -141,3 +141,6 @@ Estado: parcial. Gamezebo documenta averías de arcade tras seis usos y pinball 
 Expediente: [functional-item-effects-audit-2026-11-03.md](../research/functional-item-effects-audit-2026-11-03.md). Datos: [item_functional_effects_historical.csv](../../database/items/item_functional_effects_historical.csv).
 
 Estado: parcial. Anuncios oficiales documentan modificadores concretos de velocidad de cocina/bebidas, paciencia, capacidad, popularidad, ingresos periódicos, entretenimiento, sanitarios y automatización limitada. Cambio clave de 31-05-2010: arcade con capacidad/tiempo de llenado y generación offline; camas pasan a aumentar velocidad de personal 0,5%/1% sin acumulación. Los datos de arcade por uso de 2009 se mantienen separados. No es catálogo exhaustivo de los 219 objetos ni se trasladan efectos a iOS.
+
+
+| Estaciones funcionales | Sushi Bar, Lounge Bar, Bowling Alley, Coffee Bar, Karaoke Bar, Smoothie Station, Gourmet BBQ Grill, Candy Shop y Pizzeria | Parcial: auditoría por estación y progresión de recetas en special_stations_historical.csv; faltan FAQs de foros, condiciones de acceso de Pizzeria/BBQ y cadenas completas de varias estaciones. |

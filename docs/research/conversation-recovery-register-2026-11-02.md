@@ -500,3 +500,16 @@ Se documentan 27 interacciones del cliente Facebook: amigos como empleados, visi
 No se duplicaron recompensas de visitas/ayuda ya registradas en economy_gp_offline_historical.csv. phase-2-social-systems.sql sigue siendo diseño moderno, no evidencia histórica.
 
 Estado: pasada de fuentes públicas recuperables completada; ciclo PARCIAL por FAQs de foro, límites exactos, algoritmos de rating/ranking y diferencias completas entre builds no recuperadas.
+
+
+## Investigación de avatar, identidad y personalización (2026-11-03)
+
+Se creó database/identity/avatar_personalization_historical.csv con 22 registros y el expediente docs/research/avatar-identity-personalization-audit-2026-11-03.md.
+
+La fuente primaria de lanzamiento de Playfish (28-04-2009) confirma compra de ropa para el avatar y posibilidades amplias de personalización. Gamezebo describe la creación inicial (piel, cabello, atuendo), rotación de vista, captura del avatar al álbum de Facebook y cámara de restaurante. Playfish documentó prendas temáticas Bellboy (marzo 2010), New York (marzo 2010), Prankster Tiki Mask mediante Gourmet King y Bowling/PFC/Hawaiian (agosto 2010). Una noticia contemporánea registra RC Polo Shirt a 2.300 monedas o gratis al completar un turno (junio 2010).
+
+Se distinguieron avatar del jugador, empleado-amigo, uniforme, rol funcional, cliente y NPC. Playfish confirmó el 30-03-2010 que la ropa de los clientes podía seleccionarse aleatoriamente entre disfraces asociados a objetos de cambio de vestuario colocados en el restaurante. El panel Uniform, vestuario predeterminado por género y clientes que pueden ser avatares de amigos/NPC se conservan como datos comunitarios de Wiki. Una reseña iOS de agosto 2011 observó pocas plantillas y ausencia de editor completo; se separa del cliente Facebook.
+
+Fuentes principales: https://playfish.wordpress.com/2009/04/28/cook-up-a-storm-with-restaurant-city/ ; https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/ ; https://officialrestaurantcity.wordpress.com/2010/03/30/do-you-need-an-eggsplanation/ ; https://officialrestaurantcity.wordpress.com/2010/03/16/new-york-new-york/ ; https://officialrestaurantcity.wordpress.com/tag/bowling/ ; https://ca.sports.yahoo.com/news/2010-06-03-restaurant-city-celebrates-new-hours-with-a-limited-edition-rc-p.html ; https://sports.yahoo.com/2011-08-25-restaurant-city-gourmet-edition-ios-preview.html ; https://restaurantcity.fandom.com/wiki/Employee ; https://restaurantcity.fandom.com/wiki/Customers .
+
+Estado: pasada de fuentes públicas recuperables cerrada; ciclo PARCIAL. Faltan catálogo completo de ropa/peinados/accesorios, precios y ventanas de todos los artículos, reglas exactas de uniformes, build ejecutable tardía, IDs/capas de assets y evolución por versión. No implementar un editor supuestamente exacto a partir de campos no documentados.

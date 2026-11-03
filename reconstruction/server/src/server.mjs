@@ -248,6 +248,8 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
      const state=createRestaurant(profile.restaurant);
      const session=await client.query("INSERT INTO rc2.reconstruction_sessions(player_id,restaurant_id,state_payload) VALUES($1,$2,$3::jsonb) RETURNING id,state_version",
        [playerId,restaurant.rows[0].id,JSON.stringify(state)]);
+     await client.query("INSERT INTO rc2.reconstruction_snapshots(session_id,state_version,state_payload,state_sha256,snapshot_reason) VALUES($1,$2,$3::jsonb,$4,'initial')",
+       [session.rows[0].id,Number(session.rows[0].state_version),JSON.stringify(state),digest(state)]);
      await client.query("COMMIT");
      return send(res,201,{sessionId:session.rows[0].id,version:Number(session.rows[0].state_version),state,player:{playerKey,displayName}});
     }catch(error){await client.query("ROLLBACK");throw error;}finally{client.release();}
@@ -300,6 +302,10 @@ export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.
        [sessionId,JSON.stringify(outcome.state),nextVersion,nextStatus]);
      await client.query("UPDATE rc2.restaurants SET restaurant_status=$2,updated_at=now() WHERE id=$1",
        [row.restaurant_id,outcome.state.status]);
+     if(nextVersion%50===0){
+      await client.query("INSERT INTO rc2.reconstruction_snapshots(session_id,state_version,state_payload,state_sha256,snapshot_reason) VALUES($1,$2,$3::jsonb,$4,'periodic') ON CONFLICT(session_id,state_version) DO NOTHING",
+       [sessionId,nextVersion,JSON.stringify(outcome.state),digest(outcome.state)]);
+     }
      const resultPayload={accepted:true,version:nextVersion,state:outcome.state};
      await client.query("INSERT INTO rc2.runtime_command_receipts(session_id,command_id,command_type,actor_player_id,payload_sha256,command_status,result_payload,completed_at) VALUES($1,$2,$3,$4,$5,'accepted',$6::jsonb,now())",
        [sessionId,commandId,type,row.player_id,payloadHash,JSON.stringify(resultPayload)]);

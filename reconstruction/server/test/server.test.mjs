@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {Pool} from "pg";
-import {createRuntimeServer} from "../src/server.mjs";
+import {createRuntimeServer,hashPassword} from "../src/server.mjs";
+import {randomUUID} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {dirname,resolve} from "node:path";
@@ -109,6 +110,60 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     assert.ok(seatedGroup.every(customer=>customer.preferences.preferredCuisine==="Italian"));
   }finally{
     await close(server);
+    await pool.end();
+  }
+});
+
+
+test("browser account uses HttpOnly session cookies, CSRF protection and owner-scoped API access",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const token="browser-auth-test-service-token";
+  const publicKey="browser-auth-"+randomUUID();
+  const player=await pool.query(
+    "INSERT INTO rc2.players(public_key,display_name) VALUES($1,$2) RETURNING id",
+    [publicKey,"Browser Auth Test"]);
+  const playerId=player.rows[0].id;
+  const username="browser-"+randomUUID();
+  await pool.query(
+    "INSERT INTO rc2.web_accounts(player_id,username,password_hash) VALUES($1,$2,$3)",
+    [playerId,username,hashPassword("test-password-long-enough")]);
+  const server=createRuntimeServer({pool,token,profile,allowedOrigins:["http://127.0.0.1"],cookieSecure:false});
+  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+  const base="http://127.0.0.1:"+server.address().port;
+  const request=async(path,method="GET",body,headers={})=>{
+    const response=await fetch(base+path,{method,headers:{"content-type":"application/json",...headers},
+      ...(body===undefined?{}:{body:JSON.stringify(body)})});
+    return {status:response.status,body:await response.json(),headers:response.headers};
+  };
+  try{
+    assert.equal((await request("/auth/login","POST",{username,password:"incorrect-password"},{"origin":"http://127.0.0.1"})).status,401);
+    const login=await request("/auth/login","POST",{username,password:"test-password-long-enough"},{"origin":"http://127.0.0.1"});
+    assert.equal(login.status,200);
+    assert.equal(login.body.authenticated,true);
+    const setCookie=login.headers.get("set-cookie")??"";
+    const sessionCookie=setCookie.match(/rc_session=([^;,]+)/)?.[0];
+    const csrfCookie=setCookie.match(/rc_csrf=([^;,]+)/)?.[0];
+    assert.ok(sessionCookie);
+    assert.ok(csrfCookie);
+    assert.match(setCookie,/HttpOnly/);
+    const cookie=sessionCookie+"; "+csrfCookie;
+    const csrf=login.body.csrfToken;
+    assert.equal((await request("/auth/me","GET",undefined,{cookie})).body.authenticated,true);
+    assert.equal((await request("/v1/sessions","POST",{restaurantName:"Browser Test"},{cookie,origin:"http://127.0.0.1"})).status,403);
+    const created=await request("/v1/sessions","POST",{restaurantName:"Browser Test"},{cookie,origin:"http://127.0.0.1","x-csrf-token":csrf});
+    assert.equal(created.status,201);
+    const sessionId=created.body.sessionId;
+    assert.equal((await request("/v1/sessions/"+sessionId,"GET",undefined,{cookie})).status,200);
+    const opened=await request("/v1/sessions/"+sessionId+"/commands","POST",
+      {commandId:"browser-open-1",type:"OPEN_RESTAURANT",payload:{}},{cookie,origin:"http://127.0.0.1","x-csrf-token":csrf});
+    assert.equal(opened.status,200);
+    assert.equal(opened.body.state.status,"open");
+    const logout=await request("/auth/logout","POST",{}, {cookie,origin:"http://127.0.0.1","x-csrf-token":csrf});
+    assert.equal(logout.status,200);
+    assert.equal((await request("/auth/me","GET",undefined,{cookie})).status,401);
+  }finally{
+    await new Promise(resolve=>server.close(resolve));
+    await pool.query("DELETE FROM rc2.players WHERE id=$1",[playerId]);
     await pool.end();
   }
 });

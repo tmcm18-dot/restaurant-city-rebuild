@@ -243,3 +243,21 @@ El CSV pasó de 101 a **109 registros** (+8 IDs únicos), y se amplió el regist
 
 ### Estado
 109 registros. Cobertura todavía parcial: faltan meses del blog y canales de distribución externos, y algunos artículos solo se describen mediante imágenes.
+
+
+## 20. Octava ampliación: Valentine, Mystery Gifts y cobertura de Japón 2010 (2026-11-03)
+
+El CSV pasó de 109 a **111 registros** (+2 IDs). También se amplió el rango de la fila Japanese theme/Mystery Crates desde el 7 al 27 de abril, ya que el archivo oficial del 27 de abril afirma que Japón llevaba tres semanas en el juego antes de Mexican Week.
+
+### Hallazgos nuevos
+- **8 feb. 2010:** promoción de dos Mystery Gifts para quienes jugaran cada día durante esa semana. La publicación no identifica los regalos ni detalla la forma exacta de reclamarlos; se conserva esa incertidumbre.
+- **10 feb. 2010:** Love Overload/Valentine's Day. Valentine Cake debía aprenderse antes del 1 de marzo; Love Potion antes del 9 de marzo. La misma publicación eleva el máximo de ingresos offline a 7.000 monedas y modifica el pool de Gourmet King; se separan conceptualmente estas mecánicas de la disponibilidad de recetas.
+- **Japón abril 2010:** Hanami empieza el 7 de abril; el post del 27 de abril dice que el tema japonés había durado tres semanas. La fila existente se amplió, sin crear un segundo registro del mismo ciclo.
+
+### Fuentes oficiales
+- Mystery Gifts, Love Overload y Fairy Tale: https://officialrestaurantcity.wordpress.com/2010/02/
+- Hanami/Japanese theme: https://officialrestaurantcity.wordpress.com/2010/04/
+- Mexican Week confirma tres semanas previas de Japón: https://officialrestaurantcity.wordpress.com/2010/04/
+
+### Estado
+111 registros. Cobertura mensual todavía parcial; faltan entradas de meses y publicaciones no preservadas o solo accesibles por foros/newsletters.

@@ -406,3 +406,12 @@ El CSV pasó de 135 a **141 registros** (+6 IDs). Se añadieron promociones cont
 Se documentó el newsletter semanal The Restaurant City Times, la evidencia oficial de ingredientes Sunday Special enviados por email, la Heart Candy gratis de Valentine y la FAQ española comunitaria. Los enlaces a foros oficiales existen en posts de Playfish pero no se recuperan actualmente; la FAQ comunitaria no se trata como fuente primaria.
 
 Estado: parcial; no hay corpus de newsletters ni archivo completo de FAQs/challenges.
+
+
+## 30. Cierre del ciclo de recuperación externa (2026-11-03)
+
+Se contrastó la FAQ comunitaria española con Gamezebo y la página comunitaria Wiki Ingredients. Esta última preserva un snapshot al 8 abr. 2012 (101 ingredientes) y enumera fan page, freebies del foro, regalos de vecinos, crates y demás vías de obtención. Su racha de hasta cinco ingredientes y frecuencia de freebies son datos de ese snapshot comunitario; no se generalizan a builds anteriores y se mantiene la discrepancia con guías antiguas de tres ingredientes.
+
+Se hizo una última búsqueda pública en AOL, Playfish, Gamezebo, Fandom, newsletters y foros. No apareció corpus verificable de correos ni archivos completos de los FAQs oficiales. Los enlaces a foro Playfish están documentados, pero no se pudieron recuperar.
+
+Ciclo externo cerrado por agotamiento de fuentes públicas recuperables; el bloque global permanece parcial, sin afirmar que el catálogo de regalos/eventos sea exhaustivo.

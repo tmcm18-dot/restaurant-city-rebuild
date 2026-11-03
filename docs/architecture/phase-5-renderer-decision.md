@@ -48,3 +48,12 @@ No se declara todavía selección definitiva. La decisión se confirma únicamen
 - Phaser/PixiJS son decisiones modernas de reconstrucción, no atribuciones al juego original.
 - No se ha realizado aún benchmark ejecutable; no publicar cifras de rendimiento.
 - La compatibilidad de WebGPU y el soporte de Canvas en PixiJS deben verificarse contra la versión concreta fijada en el prototipo.
+
+
+## Estado del spike — 2026-11-03
+
+- PixiJS: `reconstruction/client/pixi-prototype.html` y `pixi-prototype.mjs`.
+- Baseline Canvas 2D equivalente: `reconstruction/client/canvas-prototype.html` y `canvas-prototype.mjs`.
+- Ambos ofrecen cargas de 500, 1.000 y 2.000 placeholders, misma grilla y coordenadas de escena, FPS aproximado y frame p95.
+- Vite produce builds multipágina de cliente remoto, PixiJS y Canvas. No se registran números de benchmark en CI porque el rendimiento debe medirse en el mismo navegador/dispositivo de referencia.
+- Phaser permanece como candidato documental, sin tercer prototipo ejecutable todavía.

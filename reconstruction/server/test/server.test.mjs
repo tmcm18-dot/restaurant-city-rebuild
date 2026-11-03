@@ -306,7 +306,7 @@ test("gameplay write endpoints enforce persistent per-player rate limits",async(
     assert.equal(blocked.body.error,"api_rate_limited");
     assert.ok(Number(blocked.retryAfter)>0);
   }finally{
-    await Promise.all(servers.map(server=>new Promise(resolve=>server.close(resolve))));
+    await new Promise(resolve=>server.close(resolve));
     await pool.end();
   }
 });
@@ -354,7 +354,7 @@ test("concurrent API commands remain serialized and durable under a bounded burs
     assert.equal(Number(counts.rows[0].receipts),50);
     assert.equal(Number(counts.rows[0].events),50);
   }finally{
-    await new Promise(resolve=>server.close(resolve));
+    await Promise.all(servers.map(server=>new Promise(resolve=>server.close(resolve))));
     await pool.end();
   }
 });

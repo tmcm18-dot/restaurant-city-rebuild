@@ -15,8 +15,8 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Mercado | compra e intercambio de ingredientes | Parcial: tres ingredientes diarios y rangos de precios divergentes; intercambio 1:1 y regalos separados |
 | Regalos/vecinos | visitas, interacciones y límites | Parcial: visitas, ayuda a catástrofes, primera visita con ingrediente, intercambio, regalos, solicitudes y cajas documentados; límites/versiones pendientes |
 | Jardín | parcelas, cultivo, cosecha e ingredientes | Parcial: 9 parcelas por niveles, semilla de 2.000 monedas, 48 horas regadas, sequía pausa crecimiento y cosecha aleatoria; riego por clic y pools por versión pendientes |
-| Food Quiz | preguntas, respuestas y recompensas | Provisional |
-| Gourmet King | competencia, puntuación y premios | Provisional |
+| Food Quiz | preguntas, respuestas y recompensas | Parcial: CSV e informe creados; pregunta diaria, 3 opciones, 10 segundos y 1 ingrediente por acierto; banco comunitario no equivale a dump histórico. |
+| Gourmet King | aparición, selección de premio y publicación social | Parcial: anuncio oficial del 2009-12-01 confirma publicación compartida y que el descubridor no reclama su propio post; frecuencia y expiración pendientes. |
 | Decoración | colocación, rotación, espacio y efectos | Provisional |
 | Premios | logros, hitos y recompensas | Provisional |
 | Eventos | contenido temporal y campañas | Pendiente de versionado |
@@ -52,3 +52,10 @@ Estado: parcial. Las tablas GP de Gamezebo y Wiki no coinciden; se mantienen amb
 Expediente: [`gardens-ingredients-audit-2026-11-02.md`](../research/gardens-ingredients-audit-2026-11-02.md). Datos estructurados: [`gardens_ingredients_historical.csv`](../../database/mechanics/gardens_ingredients_historical.csv).
 
 Estado: parcial. El jardín tiene nueve desbloqueos por nivel, semilla de 2.000 monedas y 48 horas de crecimiento efectivo regado. La pausa por sequía está corroborada por varias guías; la cantidad de horas añadidas por clic y la evolución del pool de ingredientes requieren verificación por build. Las recompensas diarias y del mercado difieren entre snapshots.
+
+
+## Investigación de Food Quiz y Gourmet King
+
+Expediente: [`food-quiz-gourmet-king-audit-2026-11-02.md`](../research/food-quiz-gourmet-king-audit-2026-11-02.md). Datos estructurados: [`food_quiz_gourmet_king_historical.csv`](../../database/mechanics/food_quiz_gourmet_king_historical.csv).
+
+Estado: parcial. Food Quiz: pregunta diaria, tres opciones, diez segundos y un ingrediente aleatorio por acierto, según Gamezebo y Wiki. Gourmet King: Playfish confirma en diciembre de 2009 que el descubridor comparte el premio y no puede reclamar su propia publicación. Spawn rate, cooldown, caducidad de publicaciones y catálogo completo por fecha siguen pendientes.

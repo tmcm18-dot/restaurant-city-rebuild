@@ -261,7 +261,8 @@ export function settleCustomer(state, id, customerId, satisfaction=null) {
     const total=orders.reduce((sum,o)=>sum+o.price,0);
     n.wallet=Number((n.wallet+total).toFixed(2));
     n.ledger.push({id:n.nextIds.ledger++,type:"customer_payment",customerId,amount:total,currency:n.config.currency,idempotencyKey:id,tick:n.tick});
-    c.status="departed"; if (satisfaction!==null) c.satisfaction=satisfaction; return true;
+    c.status="departed"; c.seatKey=null; c.assignedSeatKey=null; c.assignedTableId=null;
+    if (satisfaction!==null) c.satisfaction=satisfaction; return true;
   });
 }
 export function inspectRestaurant(state) {

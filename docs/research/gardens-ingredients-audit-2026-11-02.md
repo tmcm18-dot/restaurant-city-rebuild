@@ -123,6 +123,14 @@ No se encontró en el texto de la fuente el premio exacto de cada logro. Se regi
 - Confirmar si había límites de cosecha/inventario o bloqueos por capacidad.
 - Identificar el algoritmo de selección aleatoria y probabilidades por ingrediente/rareza.
 
+## 11A. Evidencia fechada de evolución del pool
+
+El archivo oficial de Playfish publicó el 28 de septiembre de 2011 que Lemon pasaba a poder cultivarse en el jardín como característica permanente. Esto permite fechar al menos una ampliación concreta del conjunto de cultivos: Lemon no debe incluirse automáticamente en una lista atribuida a la primera versión del jardín de 2009. La publicación también explica el mecanismo práctico de plantar una semilla comprada con monedas y esperar a ver si crece un limón.
+
+Fuente: Playfish, archivo de autoría del blog oficial, entrada “Colors, colors, EVERYWHERE!”, 2011-09-28, https://officialrestaurantcity.wordpress.com/author/dbolland/page/2/ (líneas 232–247 de la página archivada).
+
+La publicación oficial es evidencia primaria para la fecha de incorporación de Lemon, pero no demuestra por sí sola la fecha de incorporación de Raspberry o Blackberry ni la composición completa del pool de cosecha en cada build.
+
 ## 12. Fuentes
 
 1. Gamezebo, Restaurant City Walkthrough: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/

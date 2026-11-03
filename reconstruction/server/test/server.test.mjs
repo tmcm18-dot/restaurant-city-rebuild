@@ -210,3 +210,66 @@ test("browser login throttles repeated failures and emits Retry-After",async()=>
     await pool.end();
   }
 });
+
+
+test("API persists automatic cook routing and station preparation across service restart",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const token="phase5-cook-api-token";
+  const playerKey="phase5-cook-"+randomUUID();
+  let server=createRuntimeServer({pool,token,profile});
+  const listen=async(s)=>{await new Promise((resolve,reject)=>{s.once("error",reject);s.listen(0,"127.0.0.1",resolve);});return "http://127.0.0.1:"+s.address().port;};
+  const close=async(s)=>await new Promise(resolve=>s.close(resolve));
+  let base=await listen(server);
+  const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":playerKey};
+  const call=async(path,method="GET",body=null)=>{
+    const response=await fetch(base+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});
+    return {status:response.status,body:await response.json()};
+  };
+  let sessionId=null,playerId=null;
+  try{
+    const created=await call("/v1/sessions","POST",{playerKey,displayName:"Cook API Test",restaurantName:"Cook API Restaurant"});
+    assert.equal(created.status,201);sessionId=created.body.sessionId;
+    const command=async(commandId,type,payload)=>call("/v1/sessions/"+sessionId+"/commands","POST",{commandId,type,payload});
+    assert.equal((await command("cook-hire","HIRE_EMPLOYEE",{employee:{role:"cook"}})).status,200);
+    assert.equal((await command("cook-station","PLACE_FURNITURE",{item:{
+      key:"test-kitchen",category:"station",stationType:"kitchen",stationCapacity:1,
+      width:1,height:1,workAccess:{x:0,y:-1}},position:{x:5,y:5}})).status,200);
+    assert.equal((await command("cook-stock","ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:1})).status,200);
+    assert.equal((await command("cook-open","OPEN_RESTAURANT",{})).status,200);
+    assert.equal((await command("cook-arrival","ADMIT_CUSTOMER",{})).status,200);
+    let state=(await call("/v1/sessions/"+sessionId)).body.state;
+    const customerId=state.customers[0].id;
+    assert.equal((await command("cook-seat","SEAT_CUSTOMER",{customerId,seatKey:"cook-test-seat"})).status,200);
+    assert.equal((await command("cook-order","CREATE_ORDER",{customerId,recipe:{
+      key:"cook-api-recipe",stationType:"kitchen",price:10,prepTicks:2,
+      ingredients:[{key:"tomato",quantity:1}]}})).status,200);
+    const orderId=(await call("/v1/sessions/"+sessionId)).body.state.orders[0].id;
+    assert.equal((await command("cook-queue","QUEUE_PREPARATION",{orderId})).status,200);
+    assert.equal((await command("cook-dispatch","ADVANCE_SIMULATION",{ticks:1})).status,200);
+    state=(await call("/v1/sessions/"+sessionId)).body.state;
+    assert.equal(state.orders[0].status,"awaiting_cook");
+    assert.equal(state.orders[0].assignedCookId,state.employees[0].id);
+    assert.equal((await command("cook-finish","ADVANCE_SIMULATION",{ticks:20})).status,200);
+    state=(await call("/v1/sessions/"+sessionId)).body.state;
+    assert.equal(state.orders[0].status,"ready");
+    assert.equal(state.orders[0].cookStatus,"completed");
+    assert.equal(state.employees[0].status,"idle");
+    assert.deepEqual(state.furniture[0].activeOrderIds,[]);
+    await close(server);
+    server=createRuntimeServer({pool,token,profile});base=await listen(server);
+    const restored=await call("/v1/sessions/"+sessionId);
+    assert.equal(restored.status,200);
+    assert.equal(restored.body.state.orders[0].status,"ready");
+    assert.equal(restored.body.state.employees[0].assignedOrderId,null);
+    const player=await pool.query("SELECT id FROM rc2.players WHERE public_key=$1",[playerKey]);
+    playerId=player.rows[0]?.id;
+  }finally{
+    await close(server);
+    if(playerId){
+      await pool.query("DELETE FROM rc2.reconstruction_sessions WHERE player_id=$1",[playerId]);
+      await pool.query("DELETE FROM rc2.restaurants WHERE owner_player_id=$1",[playerId]);
+      await pool.query("DELETE FROM rc2.players WHERE id=$1",[playerId]);
+    }
+    await pool.end();
+  }
+});

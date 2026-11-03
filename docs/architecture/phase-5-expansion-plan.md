@@ -51,5 +51,6 @@ El incremento 5.2-A (planificador determinista de rutas) quedó verificado: work
 ## Estado incremental al 2026-11-03
 
 - **5.2-A:** planificador determinista A* de rutas de clientes, validado en CI. Ver [cierre 5.2-A](../research/phase-5-block-5.2A-closeout-2026-11-03.md).
-- **5.2-B:** posición inicial, destino, ruta persistida en estado, movimiento de una celda por tick, bloqueo por mobiliario/otros clientes y llegada al destino. Validado en [workflow 41702127838](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41702127838), 25 pruebas aprobadas. Ver [cierre 5.2-B](../research/phase-5-block-5.2B-closeout-2026-11-03.md).
-- **Siguiente:** 5.2-C, integración del movimiento con selección/asignación de mesas y ciclo de llegada del cliente. Después, navegación de empleados y coordinación multiagente.
+- **5.2-B:** posición inicial, destino, ruta persistida en estado, movimiento por ticks y bloqueo por mobiliario/otros clientes. Validado en [workflow 41702127838](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41702127838), 25 pruebas aprobadas. Ver [cierre 5.2-B](../research/phase-5-block-5.2B-closeout-2026-11-03.md).
+- **5.2-C:** mesas con asientos/accesos declarados, reserva determinista, ruta al asiento, transición a sentado y liberación tras pago. Validado en [workflow 41706028142](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41706028142), 28 pruebas aprobadas. Ver [cierre 5.2-C](../research/phase-5-block-5.2C-closeout-2026-11-03.md).
+- **Siguiente:** navegación de empleados y coordinación multiagente (5.2-D). El bloque 5.2 permanece abierto hasta integrar esas capacidades y el ciclo físico de salida.

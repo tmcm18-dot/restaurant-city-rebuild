@@ -37,4 +37,5 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 - **Etapa 1 — recopilación de recetas:** cerrada documentalmente con reservas de cobertura histórica.
 - **Etapa 2 — arquitectura y modelo de datos:** completada y cerrada el 2026-11-03; 36 archivos SQL aplicados y validados en PostgreSQL 16.15. Ver [informe de cierre](docs/research/phase-2-closeout-2026-11-03.md) y [ejecución de PostgreSQL](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41640405528).
-- **Siguiente alcance:** importación histórica de datos e implementación funcional/runtime; no se consideran terminadas por el cierre de la Etapa 2.
+- **Etapa 3 — importación y normalización histórica:** iniciada el 2026-11-03. Bloque 1 (inventario inicial de fuentes y datos) documentado; aún no se ejecutaron importaciones. Ver [inventario de fuentes](docs/research/phase-3-source-inventory-2026-11-03.md).
+- **Alcance posterior:** implementación funcional/runtime, separada de la importación y normalización de datos.

@@ -357,3 +357,10 @@ El CSV pasó de 122 a **126 registros** (+4 IDs): photo sharing feature (jun. 20
 Se mantuvieron separados Gothic, Transylvania, Trick or Treat y Halloween Mystery Boxes para no fusionar actualizaciones distintas dentro de una misma campaña.
 
 Estado: parcial; quedan tags y Sunday Specials por contrastar.
+
+
+## 23. Undécima ampliación de eventos (2026-11-03)
+
+Se amplió el CSV de 126 a **128 registros** (+2 IDs): segunda tanda de recetas navideñas (15 dic. 2009) y Outer Space week (23 mar. 2010). La fila Easter 2010 se enriqueció con la promoción cruzada Hotel City. Los plazos distintos de las tres recetas espaciales y la expiración de Ray Gun Stove/UFO Grill quedaron diferenciados.
+
+Estado: parcial.

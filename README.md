@@ -33,3 +33,8 @@ Este repositorio prioriza documentación, metadatos, análisis y código origina
 ## Calidad de la investigación
 
 Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y estado: confirmado, corroborado, provisional o pendiente.
+## Estado de etapas
+
+- **Etapa 1 — recopilación de recetas:** cerrada documentalmente con reservas de cobertura histórica.
+- **Etapa 2 — arquitectura y modelo de datos:** completada y cerrada el 2026-11-03; 36 archivos SQL aplicados y validados en PostgreSQL 16.15. Ver [informe de cierre](docs/research/phase-2-closeout-2026-11-03.md) y [ejecución de PostgreSQL](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41640405528).
+- **Siguiente alcance:** importación histórica de datos e implementación funcional/runtime; no se consideran terminadas por el cierre de la Etapa 2.

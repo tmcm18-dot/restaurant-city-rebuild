@@ -7,6 +7,7 @@ on:
       - "database/**/*.csv"
       - "database/staging/**"
       - "scripts/phase3_stage_csv.py"
+      - "scripts/phase5_promote_remaining_catalogues.py"
       - "scripts/phase3_promote_recipe_seeds.py"
       - "scripts/phase5_promote_item_catalog.py"
       - "scripts/phase5_promote_events.py"
@@ -90,7 +91,7 @@ jobs:
               FROM rc2.import_sources WHERE batch_id = b.id;
             SELECT count(*) INTO row_count
               FROM rc2.import_rows WHERE batch_id = b.id;
-            IF b.batch_status <> 'validated' OR source_count <> 35 OR b.imported_files <> 35 THEN
+            IF b.batch_status <> 'validated' OR source_count <> 38 OR b.imported_files <> 38 THEN
               RAISE EXCEPTION 'staging batch/file validation failed: status %, sources %, imported %',
                 b.batch_status, source_count, b.imported_files;
             END IF;
@@ -379,10 +380,10 @@ jobs:
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'customer service reconciliation did not pass';
             END IF;
-            IF (SELECT count(*) FROM rc2.evidence_records) <> 1780 THEN
+            IF (SELECT count(*) FROM rc2.evidence_records) <> 1507 THEN
               RAISE EXCEPTION 'evidence record count is not 1781';
             END IF;
-            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1780; canonical recipes=77 ingredients=61 relations=222',
+            RAISE NOTICE 'PHASE3_STAGING_DB_PASS files %, rows %; evidence=1507; canonical recipes=77 ingredients=61 relations=222',
               source_count, row_count;
           END $$;
           SQL

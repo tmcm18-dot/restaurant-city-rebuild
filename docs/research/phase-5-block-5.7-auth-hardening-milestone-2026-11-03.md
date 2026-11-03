@@ -33,3 +33,14 @@ Tres pruebas de integración aprobadas:
 ## Siguiente
 
 Validar backup/restore de PostgreSQL en CI, definir restauración operativa y después ejecutar pruebas de carga/concurrencia y observabilidad. Este hito no cierra 5.7.
+
+
+## Segundo hito 5.7 — backup lógico y restauración
+
+La pipeline PostgreSQL ahora crea una base de restauración aislada, ejecuta `pg_dump` en formato custom y restaura con `pg_restore --clean --if-exists --no-owner --no-acl`. Después compara conteos de tablas de dominio y restricciones no validadas entre origen y destino.
+
+[Workflow API/PostgreSQL 41726428468](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41726428468): **success**. Resultado:
+
+`BACKUP_RESTORE_PASS counts=1|2|2|26|0|0|0|0|0`
+
+El orden de los conteos es players, restaurants, reconstruction_sessions, runtime_domain_events, web_accounts, web_sessions, evidence_records, sources y restricciones rc2 no validadas. El test demuestra un backup lógico y restauración en PostgreSQL limpio; no prueba PITR, WAL archiving, RPO/RTO, backup remoto cifrado ni recuperación ante pérdida de región.

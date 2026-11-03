@@ -116,3 +116,8 @@ El workflow [41728149586](https://github.com/tmcm18-dot/restaurant-city-rebuild/
 ### 5.1 — escena isométrica Beta 0 conectada
 
 La página `reconstruction/client/beta.html` usa PixiJS y `api-client.mjs` para iniciar sesión, crear/recuperar una sesión, editar el restaurante y ejecutar el ciclo básico de cliente/pedido/cocina/cobro contra el servidor. Se añadieron contratación de cocinero y configuración de salida. Build Beta [41728604884](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604884) y build/core [41728604926](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728604926) pasaron; el ciclo API de cocinero persistido y reinicio pasó en [41727849440](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727849440). Falta QA manual en navegador/dispositivos, integración de assets y validación UX.
+
+
+### 5.5 — promoción canónica de progresión
+
+Workflow [41729135247](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729135247) pasó con 33 logros, 12 desafíos, 12 versiones de misión, 12 objetivos y 57 vínculos de evidencia, reconciliación `passed`. Los desafíos quedan como `draft`; no se infiere repetibilidad ni fechas. Ver [hito 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md).

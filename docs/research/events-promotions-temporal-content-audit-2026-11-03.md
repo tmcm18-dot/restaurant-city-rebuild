@@ -326,3 +326,22 @@ El CSV pasó de 126 a **128 registros** (+2 IDs únicos). Se amplió también la
 
 ### Estado
 128 registros; el bloque sigue parcial hasta cerrar la conciliación de los Sunday Specials, tags y referencias comunitarias.
+
+
+## 24. Duodécima ampliación: corrección de recetas limitadas y regalo Facebook 2010 (2026-11-03)
+
+El CSV pasó de 128 a **129 registros** (+1 ID). Se ampliaron tres filas existentes con detalles de recetas y plazos, sin duplicar las semanas.
+
+### Correcciones y hallazgos
+- **Gangster City (26 ene. 2010):** Ham and Cheese Sandwich debía aprenderse antes del 2 de marzo y Pad Thai antes del 9 de marzo. La fuente dice que hubo tres nuevos platos, pero en el texto disponible solo se identifican dos nombres; no se inventa el tercero.
+- **Fairy Tale (16 feb. 2010):** Cosmic Bacon Orb debía aprenderse antes del 19 de febrero; Magic Potion antes del 5 de marzo; Rainbow Soup era permanente. Los artículos del tema se liberaban el 17 de febrero a medianoche GMT.
+- **Year of the Tiger (2 feb. 2010):** Sweet Heart Mousse vence el 16 de febrero; Lovely Steak el 23 de febrero; Sweet Rice Cake no tiene fecha límite explícita. La actualización también extiende la jornada de los empleados de tres a cuatro horas.
+- **5 feb. 2010:** regalo de Chocolate para fans de la página oficial por el sexto cumpleaños de Facebook.
+
+### Fuente oficial
+- Archivo febrero 2010: https://officialrestaurantcity.wordpress.com/2010/02/
+- Gangster City post: https://officialrestaurantcity.wordpress.com/2010/01/26/here%C2%B4s-an-offer-you-can%C2%B4t-refuse/
+- Fairy Tale post: https://officialrestaurantcity.wordpress.com/2010/02/16/its-a-fairy-tale/
+
+### Estado
+129 registros. Se sigue contrastando el texto de cada publicación con las filas ya existentes; las listas que solo sobreviven en imágenes se mantienen incompletas.

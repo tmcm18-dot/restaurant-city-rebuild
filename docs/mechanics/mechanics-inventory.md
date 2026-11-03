@@ -121,3 +121,9 @@ Estado: parcial. Se separan el buzón interno (mensajes de vecinos, quiz, solici
 Expediente: [audio-music-interface-controls-audit-2026-11-03.md](../research/audio-music-interface-controls-audit-2026-11-03.md). Datos: [audio_music_interface_historical.csv](../../database/audio/audio_music_interface_historical.csv).
 
 Estado: parcial. Gamezebo documenta los controles de sonidos, música, calidad de imagen, pantalla completa/ventana y Save; el reproductor desde la carpeta azul; música predeterminada gratuita y cuatro pistas de pago de 4.000 monedas, con preview, colección de varias pistas y reproducción de una pista activa. Playfish confirma el 19-01-2010 una interfaz más ancha/baja, botones reubicados y compra de música sin poseer reproductor; el 02-03-2010 Music Note genera notas visuales sin sonido y DJ Stove acelera cocción 5%. No se recuperaron archivos de audio, catálogo completo, presets de calidad, controles de volumen ni semántica técnica del botón Save. Gourmet Edition iOS permanece separada y sin evidencia suficiente de controles de audio.
+
+## Investigación de cámara, fotografías y álbum social
+
+Expediente: [photo-capture-social-album-audit-2026-11-03.md](../research/photo-capture-social-album-audit-2026-11-03.md). Datos: [photo_capture_historical.csv](../../database/media/photo_capture_historical.csv).
+
+Estado: parcial. Playfish confirma el lanzamiento del 29-06-2009 y la actualización del 30-03-2010 que aumenta el tamaño por encima de 720×720 px sin publicar la nueva dimensión. Gamezebo detalla cámara, Full Room/Current Screen, caption, perfil/álbum Facebook, gestión de fotos y capturas desde avatar/calle. La casilla “Add caption link” no tiene función conocida. Gourmet Edition iOS permanece desconocido para este flujo; no importar las reglas del cliente Facebook.

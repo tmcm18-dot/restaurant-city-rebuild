@@ -213,6 +213,8 @@ export function hireEmployee(state, id, employee = {}) {
     if (!["waiter","cook","cleaner"].includes(employee.role)) return "employee_role_invalid";
     const position = findSpawnPosition(n);
     if (!position) return "no_spawn_cell";
+    n.employees ??= [];
+    n.nextIds.employee ??= n.employees.length + 1;
     n.employees.push({id:n.nextIds.employee++, role:employee.role, status:"idle",
       position, destination:null, route:[], movementState:"idle", movementFailure:null});
     return true;
@@ -242,7 +244,8 @@ export function setEmployeeDestination(state, id, employeeId, destination) {
   });
 }
 function advanceEmployeeMovement(state) {
-  const moving=state.employees.filter((employee)=>employee.status==="walking" && employee.destination)
+  const employees=state.employees ?? [];
+  const moving=employees.filter((employee)=>employee.status==="walking" && employee.destination)
     .sort((a,b)=>a.id-b.id);
   for (const employee of moving) {
     const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{
@@ -343,6 +346,6 @@ export function inspectRestaurant(state) {
   return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
     furnitureCount:state.furniture.length,
     customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure})=>({id,status,seatKey,position,destination,movementState,movementFailure})),
-    employees:state.employees.map(({id,role,status,position,destination,movementState,movementFailure})=>({id,role,status,position,destination,movementState,movementFailure})),
+    employees:(state.employees ?? []).map(({id,role,status,position,destination,movementState,movementFailure})=>({id,role,status,position,destination,movementState,movementFailure})),
     orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
 }

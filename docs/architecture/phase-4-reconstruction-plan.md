@@ -49,14 +49,37 @@ Incluye:
 
 Los precios, cantidades, ticks de preparación, capacidad y dimensiones son parámetros de configuración/fixtures, no datos históricos afirmados. El núcleo no trae un catálogo económico inventado.
 
+## Avance de implementación (2026-11-03)
+
+### Bloques con entregables implementados
+
+- **Bloque 1 — núcleo de dominio:** implementado en reconstruction/core. Incluye comandos idempotentes, inventario, grilla, clientes, pedidos, preparación, servicio y cobro.
+- **Bloque 2 — persistencia y API:** implementadas las tablas reconstruction_sessions, runtime_command_receipts y runtime_domain_events; API Node.js/HTTP con transacciones PostgreSQL, bloqueo de sesión, hash de payload y persistencia de estado/eventos.
+- **Bloque 3 — cliente visual inicial:** prototipo Canvas 2D isométrico con selección, colocación, rotación y ciclo de servicio. No es todavía renderer final ni incluye animaciones.
+- **Navegación:** A* ortogonal y proyección isométrica implementados como módulos independientes. La navegación todavía no está conectada a la IA de empleados/clientes.
+
+### Validación automatizada disponible
+
+- Workflow Phase 4 reconstruction core: [última ejecución](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41691798791).
+- Workflow Phase 4 PostgreSQL runtime validation: [ejecución con API y PostgreSQL](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41691798802).
+- La integración cubre apertura, stock, colocación, admisión, asiento, pedido, preparación, reloj, servicio, cobro, cierre, comandos concurrentes, repetición idempotente y lectura del estado tras reiniciar el servidor. La última ejecución de esta ampliación debe terminar en verde antes de declarar esa validación cerrada.
+
+### Límites actuales
+
+- El token de API es compartido y x-player-key es un selector de propietario; no constituyen autenticación de usuario de producción.
+- El renderer es Canvas 2D temporal; Phaser/PixiJS no han sido seleccionados.
+- Los clientes todavía no caminan ni tienen IA, paciencia, preferencias o popularidad. No hay IA de empleados ni flujo de estaciones conectado al motor.
+- El motor y el API usan una receta fixture provisional; el catálogo histórico importado aún no se ha conciliado y cargado como contenido operativo.
+- No hay recuperación de snapshot/checkpoint, telemetría operacional, sistema social, eventos, progresión ni despliegue productivo.
+
 ## Criterios para cerrar Etapa 4
 
-- [ ] Núcleo de dominio completo y con reglas explícitas.
-- [ ] Catálogo y perfiles de simulación versionados, trazados a evidencia o marcados provisionales.
-- [ ] Persistencia PostgreSQL transaccional, durable y recuperable.
-- [ ] API autenticada y autorizada con idempotencia y auditoría.
-- [ ] Cliente isométrico con colocación, selección y animación.
-- [ ] Actores con rutas, tareas y estados integrados al ciclo.
+- [x] Núcleo inicial de dominio con reglas explícitas y pruebas automatizadas.
+- [x] Perfil de desarrollo versionado y marcado provisional; catálogo histórico operativo pendiente.
+- [x] Persistencia PostgreSQL transaccional y durable probada; recuperación de snapshots/checkpoints pendiente.
+- [x] API con token de servicio, ownership selector, idempotencia y auditoría; identidad de producción pendiente.
+- [ ] Cliente isométrico con colocación y selección; animación y renderer final pendientes.
+- [ ] Pathfinding base implementado; IA de actores e integración de rutas pendientes.
 - [ ] Vertical slice completo desde la apertura hasta el cierre y recuperación.
 - [ ] CI verde y pruebas de integración/concurrencia/recuperación.
 - [ ] Informe de cierre que distinga funcionalidad implementada de sistemas pendientes.

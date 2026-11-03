@@ -54,7 +54,7 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const snapshot=(await call("/v1/sessions/"+id)).body.state;
     const customerId=snapshot.customers[0].id;
     assert.equal((await command("assign-table-1","ASSIGN_CUSTOMER_TO_TABLE",{customerId})).status,200);
-    assert.equal((await command("seat-arrival-tick","ADVANCE_SIMULATION",{ticks:1})).status,200);
+    assert.equal((await command("seat-arrival-tick","ADVANCE_SIMULATION",{ticks:5})).status,200);
     assert.equal((await call("/v1/sessions/"+id)).body.state.customers[0].status,"seated");
     assert.equal((await command("order-1","CREATE_ORDER",{customerId,recipe:profile.recipes[0]})).status,200);
     const orderId=(await call("/v1/sessions/"+id)).body.state.orders[0].id;

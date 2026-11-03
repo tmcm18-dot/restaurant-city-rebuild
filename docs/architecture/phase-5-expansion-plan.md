@@ -55,4 +55,12 @@ El incremento 5.2-A (planificador determinista de rutas) quedó verificado: work
 - **5.2-C:** mesas con asientos/accesos declarados, reserva determinista, ruta al asiento, transición a sentado y liberación tras pago. Validado en [workflow 41706028142](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41706028142), 28 pruebas aprobadas. Ver [cierre 5.2-C](../research/phase-5-block-5.2C-closeout-2026-11-03.md).
 - **5.2-D:** contratación provisional de empleados, spawn sin solapamientos, navegación A* y movimiento por ticks con obstáculos de mobiliario, clientes y otros empleados. Validado en [workflow 41706568349](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41706568349), 31 pruebas aprobadas. Ver [cierre 5.2-D](../research/phase-5-block-5.2D-closeout-2026-11-03.md).
 - **5.2-E:** cola de tareas, despacho determinista por rol/prioridad, reserva de destinos, navegación, ejecución por ticks y liberación del empleado. Validado en [workflow 41706963312](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41706963312), 33 pruebas aprobadas. Ver [cierre 5.2-E](../research/phase-5-block-5.2E-closeout-2026-11-03.md).
-- **Siguiente:** 5.2-F, entrada/salida física de clientes y cierre completo de visita. El bloque 5.2 permanece abierto hasta integrar el ciclo completo y verificarlo en API persistente.
+- **5.2-F:** salida física del cliente, liberación de mesa, bloqueo del cierre mientras existan clientes saliendo y ciclo completo persistido en API/PostgreSQL. Core validado en [workflow 41707451987](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41707451987), API/PostgreSQL en [workflow 41708213066](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41708213066). Ver [cierre 5.2-F](../research/phase-5-block-5.2F-closeout-2026-11-03.md).
+- **5.2 — CERRADO en alcance de agentes y ciclo de visita MVP.** No equivale a paridad histórica; el cliente visual aún no consume todos los comandos de la API.
+- **Siguiente:** 5.3, estaciones de cocina con capacidad limitada, asignación de órdenes y liberación de estaciones por ticks.
+
+
+## Estado de Etapa 5 — 2026-11-03
+
+- **5.2 — cerrado en alcance MVP:** planificación/movimiento de clientes, mesas y asientos, navegación de empleados, despacho multiagente de tareas y salida física; persistencia API/PostgreSQL verificada. Los bloques 5.1 y 5.3–5.7 siguen pendientes o en curso.
+- **5.3 — iniciado:** primera implementación de estaciones con tipo/capacidad, reserva durante preparación y liberación al completar; pendiente de suite final y conexión de órdenes/empleados.

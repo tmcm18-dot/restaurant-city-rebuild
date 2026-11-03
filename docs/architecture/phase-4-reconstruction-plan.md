@@ -72,22 +72,21 @@ Los precios, cantidades, ticks de preparación, capacidad y dimensiones son par�
 - El motor y el API usan una receta fixture provisional; el catálogo histórico importado aún no se ha conciliado y cargado como contenido operativo.
 - No hay recuperación de snapshot/checkpoint, telemetría operacional, sistema social, eventos, progresión ni despliegue productivo.
 
-## Criterios para cerrar Etapa 4
+## Criterios de cierre del MVP de Etapa 4
 
-- [x] Núcleo inicial de dominio con reglas explícitas y pruebas automatizadas.
-- [x] Perfil de desarrollo versionado y marcado provisional; catálogo histórico operativo pendiente.
-- [x] Persistencia PostgreSQL transaccional y durable probada; recuperación de snapshots/checkpoints pendiente.
-- [x] API con token de servicio, ownership selector, idempotencia y auditoría; identidad de producción pendiente.
-- [ ] Cliente isométrico con colocación y selección; animación y renderer final pendientes.
-- [ ] Pathfinding base implementado; IA de actores e integración de rutas pendientes.
-- [ ] Vertical slice completo desde la apertura hasta el cierre y recuperación.
-- [ ] CI verde y pruebas de integración/concurrencia/recuperación.
-- [ ] Informe de cierre que distinga funcionalidad implementada de sistemas pendientes.
+- [x] Núcleo determinista con ciclo de visita completo.
+- [x] Perfil de desarrollo versionado y marcado provisional.
+- [x] Persistencia PostgreSQL transaccional y durable.
+- [x] API de comandos con recibos, eventos, idempotencia y bloqueo de sesión.
+- [x] Cliente visual isométrico inicial con selección y colocación.
+- [x] Pruebas de dominio, navegación y geometría isométrica.
+- [x] Integración API/PostgreSQL de apertura a cierre, concurrencia y reinicio.
+- [x] Informe de cierre y límites de implementación documentados.
 
-## Lo que todavía no existe
+## Funcionalidad diferida a Etapa 5
 
-La primera entrega no es aún un juego completo ni una réplica visual. No contiene persistencia de runtime, backend HTTP, autenticación, cliente gráfico, pathfinding, IA de empleados/clientes, progresión, vecinos, regalos, eventos activos ni sincronización multiusuario. Se incorporarán por bloques y se cerrarán solo después de probarlos.
+Autenticación de producción, conexión del cliente visual al API remoto, renderer final y animaciones, IA integrada de clientes/empleados, catálogo histórico operativo completo, estaciones y tareas, popularidad y paciencia, progresión, economía completa, eventos, social, snapshots/checkpoints, recuperación/backup y despliegue productivo.
 
 ## Evidencia histórica
 
-La documentación disponible acredita ActionScript 3 y Away3D en una build temprana 0.9.143a y arquitectura Java/Jetty/HAProxy/MySQL en el contexto general de Playfish. No se fuerza esa tecnología en el remake. Phaser/PixiJS se elegirán mediante prototipo de rendimiento y legibilidad, no por una suposición sobre el motor original.
+La documentación disponible acredita ActionScript 3 y Away3D en una build temprana 0.9.143a y arquitectura Java/Jetty/HAProxy/MySQL en el contexto general de Playfish. No se fuerza esa tecnología en el remake. La escena Canvas 2D es un prototipo de interacción, no una decisión final entre Phaser y PixiJS.

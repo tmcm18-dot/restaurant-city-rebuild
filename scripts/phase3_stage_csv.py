@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -49,7 +50,7 @@ def digest(data: bytes) -> str:
 def read_csv(path: Path):
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    reader = csv.DictReader(text.splitlines())
+    reader = csv.DictReader(io.StringIO(text, newline=""))
     if not reader.fieldnames:
         raise ValueError(f"{path}: missing header")
     if len(set(reader.fieldnames)) != len(reader.fieldnames):

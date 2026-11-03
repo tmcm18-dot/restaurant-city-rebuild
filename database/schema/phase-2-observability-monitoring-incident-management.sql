@@ -2,7 +2,10 @@
 -- Phase 2 / Block 19: operational monitoring, telemetry and observability.
 -- Reconstruction design. Reuses API audit, client sessions, simulation tasks,
 -- runtime profiles, performance tests, security signals and recovery incidents.
--- This schema stores operational metadata; collection/export/alerting run in services.
+-- Shared metric definitions and alert rules are canonical in
+-- phase-2-observability-monitoring-diagnostics.sql. This file adds service-scoped samples,
+-- health checks and incident workflows without redefining those shared tables.
+-- Collection/export/alerting run in services.
 
 CREATE TABLE rc2.observability_services (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -54,20 +57,8 @@ CREATE INDEX idx_observability_events_fingerprint
   ON rc2.observability_event_records(fingerprint_sha256, occurred_at DESC)
   WHERE fingerprint_sha256 IS NOT NULL;
 
-CREATE TABLE rc2.observability_metric_definitions (
-  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  metric_key TEXT NOT NULL UNIQUE,
-  metric_name TEXT NOT NULL,
-  metric_kind TEXT NOT NULL
-    CHECK (metric_kind IN ('counter','gauge','histogram','summary')),
-  unit TEXT NOT NULL,
-  description TEXT,
-  allowed_dimensions TEXT[] NOT NULL DEFAULT '{}',
-  metric_status TEXT NOT NULL DEFAULT 'active'
-    CHECK (metric_status IN ('draft','active','deprecated','retired'))
-);
 
-CREATE TABLE rc2.observability_metric_samples (
+CREATE TABLE rc2.observability_service_metric_samples (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   service_id BIGINT NOT NULL REFERENCES rc2.observability_services(id) ON DELETE RESTRICT,
   metric_definition_id BIGINT NOT NULL REFERENCES rc2.observability_metric_definitions(id) ON DELETE RESTRICT,
@@ -79,8 +70,12 @@ CREATE TABLE rc2.observability_metric_samples (
   CHECK (jsonb_typeof(dimensions) = 'object')
 );
 
-CREATE INDEX idx_observability_metric_samples_lookup
-  ON rc2.observability_metric_samples(metric_definition_id, service_id, sampled_at DESC);
+CREATE INDEX idx_observability_service_metric_samples_lookup
+  ON rc2.observability_service_metric_samples(metric_definition_id, service_id, sampled_at DESC);
+
+-- Shared observability_metric_definitions and observability_alert_rules are provided by
+-- phase-2-observability-monitoring-diagnostics.sql; incident evaluations and incidents
+-- reference those canonical definitions/rules.
 
 CREATE TABLE rc2.observability_health_checks (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -99,23 +94,6 @@ CREATE TABLE rc2.observability_health_checks (
 CREATE INDEX idx_observability_health_latest
   ON rc2.observability_health_checks(service_id, checked_at DESC);
 
-CREATE TABLE rc2.observability_alert_rules (
-  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  rule_key TEXT NOT NULL UNIQUE,
-  service_id BIGINT REFERENCES rc2.observability_services(id) ON DELETE CASCADE,
-  metric_definition_id BIGINT REFERENCES rc2.observability_metric_definitions(id) ON DELETE SET NULL,
-  event_key TEXT,
-  severity TEXT NOT NULL
-    CHECK (severity IN ('warning','error','critical')),
-  condition_definition JSONB NOT NULL,
-  evaluation_window_seconds INTEGER CHECK (evaluation_window_seconds IS NULL OR evaluation_window_seconds > 0),
-  minimum_sample_count INTEGER CHECK (minimum_sample_count IS NULL OR minimum_sample_count > 0),
-  cooldown_seconds INTEGER NOT NULL DEFAULT 300 CHECK (cooldown_seconds >= 0),
-  rule_status TEXT NOT NULL DEFAULT 'draft'
-    CHECK (rule_status IN ('draft','active','paused','retired')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  CHECK (metric_definition_id IS NOT NULL OR event_key IS NOT NULL)
-);
 
 CREATE TABLE rc2.observability_alert_evaluations (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant City — PixiJS renderer prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    #pixi-stage{position:relative;min-height:560px;background:#17232b;border:1px solid #344a54;border-radius:12px;overflow:hidden}
+    #pixi-stage canvas{display:block;width:100%;height:560px}
+    .metrics{display:flex;gap:18px;flex-wrap:wrap;color:#a9c7d2;font-size:13px;margin:12px 0}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">RENDERER SPIKE · PIXIJS 8 · WEBGL2</p>
+      <h1>Restaurant City — escena isométrica</h1>
+      <p class="sub">Prototipo de presentación. Los objetos son placeholders generados por código; no usa assets del juego ni ejecuta reglas de simulación.</p>
+    </header>
+    <section class="toolbar">
+      <button data-count="500">500 objetos</button>
+      <button data-count="1000">1.000 objetos</button>
+      <button data-count="2000">2.000 objetos</button>
+      <a href="./remote.html">Cliente remoto</a>
+    </section>
+    <div class="metrics">
+      <span id="object-count">Objetos: 500</span>
+      <span id="fps">FPS: —</span>
+      <span id="p95">Frame p95: —</span>
+      <span id="renderer">Renderer: WebGL</span>
+    </div>
+    <div id="pixi-stage" aria-label="Prototipo isométrico PixiJS"></div>
+    <p id="message" role="status">Cargando renderer…</p>
+    <footer>PixiJS solo representa el estado; la simulación permanece en el core/API. Medidas de rendimiento dependen del dispositivo y no son comparables entre equipos.</footer>
+  </main>
+  <script type="module" src="./pixi-prototype.mjs"></script>
+</body>
+</html>

@@ -61,3 +61,6 @@ Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversati
 
 
 - **Catálogo funcional y efectos de objetos:** auditoría [functional-item-effects-audit-2026-11-03.md](functional-item-effects-audit-2026-11-03.md), datos [item_functional_effects_historical.csv](../../database/items/item_functional_effects_historical.csv). Estado parcial: efectos individuales y cambio de economía de máquinas en mayo de 2010 documentados por Playfish; falta cobertura exhaustiva y validación por build.
+
+
+- **Estaciones funcionales y progresión por recetas:** auditoría [special-stations-audit-2026-11-03.md](special-stations-audit-2026-11-03.md), datos [special_stations_historical.csv](../../database/items/special_stations_historical.csv). Fuentes oficiales confirman desbloqueos y mejoras de varias estaciones; Pizzeria y algunas cadenas de recetas permanecen parciales. Datos comunitarios de Candy Shop no se elevan a oficiales.

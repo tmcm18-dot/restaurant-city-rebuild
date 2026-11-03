@@ -52,3 +52,6 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 
 - **Investigación histórica — catálogo funcional y efectos de objetos:** 42 registros normalizados de efectos con fuentes oficiales Playfish/EA, incluyendo cocina, bebidas, paciencia, popularidad, ingresos, mantenimiento y automatización limitada. Se documenta el cambio de mayo de 2010 a máquinas con capacidad/tiempo y generación offline. Datos: [item_functional_effects_historical.csv](database/items/item_functional_effects_historical.csv); [auditoría](docs/research/functional-item-effects-audit-2026-11-03.md). Estado parcial, no exhaustivo.
+
+
+- **Investigación histórica — estaciones funcionales y progresión por recetas:** Sushi Bar, Lounge Bar, Bowling Alley, Coffee Bar, Karaoke Bar, Smoothie Station, Gourmet BBQ Grill, Candy Shop y Pizzeria. Se registran desbloqueos, capacidad, empleados, mejoras y recompensas por recetas. Datos: [special_stations_historical.csv](database/items/special_stations_historical.csv); [auditoría](docs/research/special-stations-audit-2026-11-03.md). Estado parcial por FAQs no recuperadas y estaciones con cadenas incompletas. La beta continúa pausada.

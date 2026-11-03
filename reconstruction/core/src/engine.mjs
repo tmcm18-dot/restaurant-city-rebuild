@@ -14,8 +14,8 @@ export function createRestaurant(config = {}) {
       evidenceStatus: config.evidenceStatus ?? "provisional", width, height, capacity,
       currency: config.currency ?? "GP" },
     tick: 0, status: "closed", wallet: 0, inventory: {}, furniture: [],
-    customers: [], orders: [], ledger: [], processedCommands: [],
-    nextIds: { furniture: 1, customer: 1, order: 1, ledger: 1 },
+    customers: [], employees: [], orders: [], ledger: [], processedCommands: [],
+    nextIds: { furniture: 1, customer: 1, employee: 1, order: 1, ledger: 1 },
   };
 }
 function integer(value, name, min = 0) {
@@ -203,6 +203,76 @@ function advanceCustomerMovement(state) {
     }
   }
 }
+
+export function hireEmployee(state, id, employee = {}) {
+  return command(state, id, (n) => {
+    if (n.status !== "closed") return "employee_hiring_requires_closed_restaurant";
+    if (!["waiter","cook","cleaner"].includes(employee.role)) return "employee_role_invalid";
+    const position = findSpawnPosition(n);
+    if (!position) return "no_spawn_cell";
+    n.employees.push({id:n.nextIds.employee++, role:employee.role, status:"idle",
+      position, destination:null, route:[], movementState:"idle", movementFailure:null});
+    return true;
+  });
+}
+export function setEmployeeDestination(state, id, employeeId, destination) {
+  return command(state, id, (n) => {
+    const employee=n.employees.find((item)=>item.id===employeeId);
+    if (!employee) return "employee_not_found";
+    if (!["idle","walking","blocked"].includes(employee.status)) return "employee_not_available_for_movement";
+    const x=integer(destination?.x,"destination.x"), y=integer(destination?.y,"destination.y");
+    if (x>=n.config.width || y>=n.config.height) return "destination_outside_restaurant_bounds";
+    const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{
+      const [cx,cy]=cell.split(",").map(Number); return {x:cx,y:cy};
+    }));
+    for (const customer of n.customers) if (customer.position &&
+      !["departed","rejected"].includes(customer.status)) blocked.push(customer.position);
+    for (const other of n.employees) if (other.id!==employeeId && other.position &&
+      other.status!=="departed") blocked.push(other.position);
+    const path=findPath({width:n.config.width,height:n.config.height,start:employee.position,goal:{x,y},blocked});
+    if (!path) return "route_unavailable";
+    employee.destination={x,y}; employee.route=path.slice(1);
+    employee.status=path.length===1 ? "idle" : "walking";
+    employee.movementState=path.length===1 ? "arrived" : "walking";
+    employee.movementFailure=null;
+    return true;
+  });
+}
+function advanceEmployeeMovement(state) {
+  const moving=state.employees.filter((employee)=>employee.status==="walking" && employee.destination)
+    .sort((a,b)=>a.id-b.id);
+  for (const employee of moving) {
+    const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{
+      const [x,y]=cell.split(",").map(Number); return {x,y};
+    }));
+    for (const customer of state.customers) if (customer.position &&
+      !["departed","rejected"].includes(customer.status)) blocked.push(customer.position);
+    for (const other of state.employees) if (other.id!==employee.id && other.position &&
+      other.status!=="departed") blocked.push(other.position);
+    let route=Array.isArray(employee.route) ? employee.route : [];
+    if (!route[0] || blocked.some((cell)=>cell.x===route[0].x && cell.y===route[0].y)) {
+      const path=findPath({width:state.config.width,height:state.config.height,start:employee.position,
+        goal:employee.destination,blocked});
+      if (!path) {
+        employee.status="blocked"; employee.destination=null; employee.route=[];
+        employee.movementState="blocked"; employee.movementFailure="route_unavailable";
+        continue;
+      }
+      route=path.slice(1);
+    }
+    if (!route.length) {
+      employee.status="idle"; employee.destination=null; employee.route=[];
+      employee.movementState="arrived"; employee.movementFailure=null;
+      continue;
+    }
+    employee.position=route[0]; employee.route=route.slice(1);
+    if (employee.position.x===employee.destination.x && employee.position.y===employee.destination.y) {
+      employee.status="idle"; employee.destination=null; employee.route=[];
+      employee.movementState="arrived"; employee.movementFailure=null;
+    }
+  }
+}
+
 export function createOrder(state, id, customerId, recipe) {
   return command(state, id, (n) => {
     const c=n.customers.find((x)=>x.id===customerId);
@@ -236,6 +306,7 @@ export function advanceSimulation(state, id, ticks=1) {
       n.tick++;
       for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
       advanceCustomerMovement(n);
+      advanceEmployeeMovement(n);
     }
     return true;
   });
@@ -269,5 +340,6 @@ export function inspectRestaurant(state) {
   return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
     furnitureCount:state.furniture.length,
     customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure})=>({id,status,seatKey,position,destination,movementState,movementFailure})),
+    employees:state.employees.map(({id,role,status,position,destination,movementState,movementFailure})=>({id,role,status,position,destination,movementState,movementFailure})),
     orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
 }

@@ -295,3 +295,12 @@ Se actualizó el expediente de eventos de 37 a 61 registros (+24 IDs), sin dupli
 Las fechas de expiración, disponibilidad o unlock solo se fijaron cuando el post las declara. Las fechas calculadas por semana o calendario están señaladas. Las recompensas presentes únicamente en imágenes o páginas externas no transcritas permanecen sin especificar.
 
 Estado: parcial. El archivo oficial aún no fue revisado de forma exhaustiva mes por mes para todos los años, y las campañas de fan page, newsletters, foros y posts con imágenes no transcritas siguen pendientes.
+
+
+## 15. Tercera ampliación de eventos y contenido temporal (2026-11-03)
+
+El CSV de eventos se amplió de 61 a **75 registros** (+14 IDs únicos). Nuevos datos: Under the Sea y recetas limitadas (2010); Bowling Alley con desbloqueo por dominio e ingreso cada cuatro horas; Bazaar; semanas Brazilian BBQ, Jungle, Australia, Camping y Luxury Mall (2011); Maggie Show; lanzamiento de Cookbooks; Future Past; lanzamiento de Candy Shop; Haunted House y Dark Forest.
+
+Se mantuvieron separados el lanzamiento de Cookbooks y Recipe Madness; la semana Dark Forest y el retorno de Bleu Vampire Steak; y la mecánica de energía del contenido temporal de Under the Sea. Las fechas de cierre no se inventaron cuando la fuente no las declara.
+
+Estado: parcial; no se ha probado cobertura mensual exhaustiva de 2009–2012.

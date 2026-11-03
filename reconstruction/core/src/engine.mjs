@@ -59,7 +59,17 @@ export function placeFurniture(state, id, item, pos) {
     for (let dx=0; dx<fw; dx++) for (let dy=0; dy<fh; dy++) cells.push((x+dx)+","+(y+dy));
     const occupied = new Set(n.furniture.flatMap((p) => p.cells));
     if (cells.some((cell) => occupied.has(cell))) return "footprint_collision";
-    n.furniture.push({ id:n.nextIds.furniture++, itemKey:item.key, x,y,rotation,width:fw,height:fh,cells,category:item.category ?? "unknown" });
+    const seats = (item.seats ?? []).map((seat, index) => {
+      if (!seat?.key || !seat.access || !Number.isSafeInteger(seat.access.x) || !Number.isSafeInteger(seat.access.y)) {
+        throw new TypeError("table seats require key and integer access offsets");
+      }
+      const access = { x: x + seat.access.x, y: y + seat.access.y };
+      if (access.x < 0 || access.y < 0 || access.x >= n.config.width || access.y >= n.config.height ||
+          cells.includes(access.x + "," + access.y)) throw new TypeError("seat access must be a free in-bounds cell");
+      return { key: String(seat.key), access, index };
+    });
+    if (new Set(seats.map((seat) => seat.key)).size !== seats.length) return "duplicate_seat_key";
+    n.furniture.push({ id:n.nextIds.furniture++, itemKey:item.key, x,y,rotation,width:fw,height:fh,cells,category:item.category ?? "unknown", seats });
     return true;
   });
 }
@@ -103,9 +113,49 @@ export function seatCustomer(state, id, customerId, seatKey) {
     if (c.status!=="waiting") return "customer_not_waiting";
     if (!seatKey) return "seat_key_required";
     if (n.customers.some((x)=>x.seatKey===seatKey && x.status==="seated")) return "seat_occupied";
-    c.status="seated"; c.seatKey=seatKey; return true;
+    c.status="seated"; c.seatKey=seatKey; c.assignedSeatKey=seatKey; return true;
   });
 }
+
+/**
+ * Reserve a configured table seat and route the customer to its access cell.
+ * Seat offsets are supplied by the item definition; no historical layout is inferred.
+ */
+export function assignCustomerToAvailableTable(state, id, customerId) {
+  return command(state, id, (n) => {
+    const customer = n.customers.find((item) => item.id === customerId);
+    if (!customer) return "customer_not_found";
+    if (customer.status !== "waiting") return "customer_not_waiting";
+    const reserved = new Set(n.customers.filter((item) => item.id !== customerId &&
+      item.seatKey && !["departed", "rejected"].includes(item.status)).map((item) => item.seatKey));
+    const candidates = n.furniture.filter((item) => item.category === "table")
+      .sort((a,b) => a.id-b.id)
+      .flatMap((table) => (table.seats ?? []).map((seat) => ({
+        seatKey: table.id + ":" + seat.key, access: seat.access, tableId: table.id
+      })));
+    const chosen = candidates.find((seat) => !reserved.has(seat.seatKey));
+    if (!chosen) return "no_available_table_seat";
+    const blocked = n.furniture.flatMap((item) => item.cells.map((cell) => {
+      const [x,y] = cell.split(",").map(Number); return {x,y};
+    }));
+    for (const other of n.customers) if (other.id !== customerId && other.position &&
+      !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    const path = findPath({width:n.config.width,height:n.config.height,start:customer.position,
+      goal:chosen.access,blocked});
+    if (!path) return "table_access_route_unavailable";
+    customer.seatKey = chosen.seatKey;
+    customer.assignedSeatKey = chosen.seatKey;
+    customer.assignedTableId = chosen.tableId;
+    customer.destination = {...chosen.access};
+    customer.route = path.slice(1);
+    customer.status = "walking";
+    customer.movementState = path.length === 1 ? "arrived" : "walking";
+    customer.movementFailure = null;
+    if (path.length === 1) customer.status = "seated";
+    return true;
+  });
+}
+
 export function setCustomerDestination(state, id, customerId, destination) {
   return command(state, id, (n) => {
     const customer=n.customers.find((item)=>item.id===customerId);
@@ -139,7 +189,7 @@ function advanceCustomerMovement(state) {
       route=path.slice(1);
     }
     if (route.length===0) {
-      customer.status="waiting"; customer.destination=null; customer.route=[];
+      customer.status=customer.assignedSeatKey ? "seated" : "waiting"; customer.destination=null; customer.route=[];
       customer.movementState="arrived"; customer.movementFailure=null;
       continue;
     }

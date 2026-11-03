@@ -58,3 +58,6 @@ Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversati
 
 
 - **Mantenimiento, averías y reparaciones:** auditoría [maintenance-repairs-audit-2026-11-03.md](maintenance-repairs-audit-2026-11-03.md), datos [maintenance_repairs_historical.csv](../../database/mechanics/maintenance_repairs_historical.csv). Estado parcial: EA confirma Bounty roll y Janitor 30% más rápido (2011); Gamezebo describe reparaciones, baños y umbrales arcade/pinball; discrepancia de 6/10 usos para arcade sigue abierta.
+
+
+- **Catálogo funcional y efectos de objetos:** auditoría [functional-item-effects-audit-2026-11-03.md](functional-item-effects-audit-2026-11-03.md), datos [item_functional_effects_historical.csv](../../database/items/item_functional_effects_historical.csv). Estado parcial: efectos individuales y cambio de economía de máquinas en mayo de 2010 documentados por Playfish; falta cobertura exhaustiva y validación por build.

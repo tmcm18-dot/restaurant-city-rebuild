@@ -48,9 +48,9 @@ La existencia de un esquema SQL no demuestra que las reglas históricas del jueg
 | REC-06 | Economía social | Visitas a vecinos, recompensas, riego de jardines ajenos, recolección de basura, intercambios, regalos y cajas misteriosas. | Registrado; pendiente de fuentes y CSV |
 | REC-07 | Empleados y energía | Contratación, máximo reportado de empleados, roles Chef/Waiter/Janitor, estados de energía, alimentos, descanso y regalos de energía. | Informe y CSV creados; pendiente ampliar regalos de energía y verificar parámetros por build |
 | REC-08 | Descanso y camas | Gamezebo registra recuperación 3x; Wiki Worker Energy aproximadamente 5 segundos recuperados por segundo; Playfish anunció la eliminación del descanso el 2010-05-31 y redefinió las camas como bonificaciones de velocidad de trabajo. | Informe y CSV creados; diferencia 3x/5x sigue abierta para el sistema anterior |
-| REC-09 | Clientes y servicio | Llegada, selección de asiento, pedido, cocina, entrega, consumo, retiro de platos, abandono, baños y arcades durante la espera. | Registrado; pendiente de fuentes y CSV |
-| REC-10 | Tiempos de servicio | Mediciones comunitarias de 2009: cocinar 16 s, comer 27 s, espera 11 s, acciones de camarero y desplazamiento. | Provisional; requiere identificar metodología y build |
-| REC-11 | Popularidad | Diferencia entre +/−0,01 y +/−0,1 por cliente; cambios mientras el jugador está conectado; límite reportado de 50 y objeto especial que podría ampliarlo. | Discrepancia registrada; pendiente de fuentes |
+| REC-09 | Clientes y servicio | Llegada, selección de asiento, pedido, cocina, entrega, consumo, retiro de platos, abandono, baños y arcades durante la espera. | Informe y CSV creados; discrepancias de arcade y baños abiertas |
+| REC-10 | Tiempos de servicio | Mediciones comunitarias de 2009: cocinar 16 s, comer 27 s, espera 11 s, acciones de camarero y desplazamiento. | Informe y CSV creados; medidas identificadas como experimento comunitario de 2009, build exacta pendiente |
+| REC-11 | Popularidad | Diferencia entre +/−0,01 y +/−0,1 por cliente; cambios mientras el jugador está conectado; límite reportado de 50 y objeto especial que podría ampliarlo. | Informe y CSV creados; +/−0,01 Gamezebo frente a +/−0,1 Wiki, aún disputado |
 | REC-12 | Economía y Gourmet Points | 2 monedas por plato completado y retirado; GP por nivel de plato; GP por dominio; progresión del restaurante; ingresos offline. | Registrado; pendiente de reconciliación de tablas |
 | REC-13 | Progresión de GP | Wiki y Gamezebo muestran escalas distintas de GP por nivel de plato y por mejora de receta. | Discrepancia registrada; pendiente de CSV por fuente |
 | REC-14 | Ingresos offline | Se reporta acumulación de ingresos durante desconexión, pero no hay fórmula confirmada, límites ni reglas de energía verificadas. | Provisional; pendiente de fuentes y pruebas |
@@ -192,3 +192,20 @@ Se incorporaron y verificaron en `main`:
 El anuncio oficial Playfish del 2010-05-31 resuelve la aparente contradicción temporal: elimina el descanso y la alimentación, introduce aperturas de hasta 24 horas y convierte las camas en bonificaciones de velocidad de trabajo (cama roja +0,5%, cama de jengibre +1%, no acumulables). La discrepancia entre la tasa antigua 3x (Gamezebo) y aproximadamente 5x (Wiki) permanece abierta.
 
 El CSV separa el sistema anterior del cambio de 2010 y mantiene provisionales los valores de guías secundarias/comunitarias. No se ha declarado el bloque completamente cerrado: faltan capturas o prueba de cliente para resolver la tasa 3x/5x, verificar el cambio posterior de turnos y ampliar la evidencia sobre regalos de energía.
+
+
+## 9. Actualización de consolidación: clientes, servicio y popularidad
+
+Se incorporaron y verificaron en `main`:
+
+- `database/mechanics/customers_service_popularity_historical.csv`
+- `docs/research/customer-service-popularity-audit-2026-11-02.md`
+
+El CSV conserva 30 hallazgos, cada uno con URL, tipo de fuente, alcance temporal y estado. Se documentaron las discrepancias:
+- popularidad +/−0,01 (Gamezebo) frente a +/−0,1 (Wiki);
+- recompensa/penalización asociada a uso de baños;
+- clientes que usan arcades y luego esperan asiento frente a clientes que abandonan sin comer ni puntuar.
+
+Los tiempos de 16 s cocina, 27 s consumo, 11 s espera sentado, 2 s servicio, 2 s limpieza y 3 s por cuatro pasos se atribuyen expresamente a pruebas comunitarias publicadas el 2009-05-08. Las capacidades de 3 mesas por cocinero y 6 por camarero son cálculos derivados, no límites rígidos.
+
+El bloque queda **parcialmente consolidado**, no cerrado. Faltan prueba de cliente o capturas comparables, historial de revisiones Wiki y evidencia primaria para resolver los deltas de popularidad, baños y arcades.

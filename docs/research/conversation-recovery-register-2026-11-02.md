@@ -268,10 +268,21 @@ Se incorporaron:
 - `database/events/events_promotions_historical.csv`
 - `docs/research/events-promotions-temporal-content-audit-2026-11-03.md`
 
-El CSV contiene 23 registros iniciales respaldados por anuncios oficiales de Playfish. Incluye recetas con fecha límite de aprendizaje, objetos estacionales, Easter Hunt, Halloween Mystery Boxes, Good Spirits, Heart Candies, recompensas por dominio, Sunday Specials, concursos externos y promoción de cierre.
+El CSV contiene 37 registros respaldados por anuncios oficiales de Playfish. Incluye recetas con fecha límite de aprendizaje, objetos estacionales, Easter Hunt, Halloween Mystery Boxes, Good Spirits, Heart Candies, recompensas por dominio, Sunday Specials, concursos externos y promoción de cierre.
 
 Regla histórica importante: varias recetas temporales debían aprenderse al menos a nivel 1 antes de la fecha límite; una vez aprendidas podían mejorarse después. Por tanto, el vencimiento del evento no equivale a eliminar una receta ya aprendida.
 
 Se documentan ventanas confirmadas: Corn on the Cob/Apple Pie (hasta 2009-12-01); recetas navideñas (hasta 2010-01-05); recetas de Pascua 2010 (hasta 2010-04-26); Halloween Mystery Boxes (2010-10-26 a 2010-11-16); Good Spirits (2010-11-04 a 2010-11-09); Heart Candy challenge de San Valentín 2011 (umbrales y cierre desconocidos).
 
 Estado: **parcial**. El archivo no cubre exhaustivamente los eventos 2009–2012. Pendientes: Navidad 2010/2011, San Patricio, Año Nuevo, todos los Sunday Specials, campañas newsletter/fan page y fechas de cierre faltantes. Los concursos externos se mantienen separados de las misiones internas.
+
+
+## 13. Ampliación de eventos por mes y etiquetas (2026-11-03)
+
+Se amplió `database/events/events_promotions_historical.csv` de 23 a **37 registros** con 14 IDs nuevos. Se revisaron etiquetas y archivos oficiales de Playfish para noviembre/diciembre 2010, enero/marzo/abril 2011, septiembre–noviembre 2011 y diciembre 2011.
+
+Nuevos temas estructurados: Candy Factory, Christmas Toyshop, Winter Wonderland/Karaoke, desafío Miami Resort de Lt Sugar Cane, Ireland Euro Trip, aniversario de dos años, Garden of Hope (campaña solidaria Japón), Amsterdam tokens/Euro Mystery Box, Recipe Madness y rotación diaria de boutique, Spicy Quest, Swiss Holiday Getaway, Countdown to 2012 y tres Sunday Specials con nombre (Pomegranate Juice, First Class Meal, Bean and Mushroom Noodles).
+
+No se encontró confirmación de que Ireland week fuera un evento St Patrick; no se le asignó esa etiqueta. Las fechas de First Class Meal y Bean and Mushroom Noodles se derivan del domingo de la semana anunciada y están marcadas como calculadas.
+
+El estado del bloque sigue **parcial**: faltan campañas y recetas temporales por recuperar y no se ha demostrado cobertura exhaustiva de 2009–2012.

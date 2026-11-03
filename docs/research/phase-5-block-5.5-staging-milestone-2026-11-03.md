@@ -31,8 +31,10 @@ Durante la ejecución se detectó una fila CSV de estaciones con espacio inváli
 
 **Promoción canónica adicional validada:** el catálogo de objetos se promovió a `rc2.items` y `rc2.item_versions`: 219 objetos, 219 versiones en `unknown-historical-build`, 219 vínculos de evidencia a versiones y una corrida de reconciliación `passed`. Las familias se asignaron con reglas provisionales explícitas; precio, nivel de desbloqueo, footprint y rotación permanecen NULL cuando la fuente no los documenta. Script: `scripts/phase5_promote_item_catalog.py`.
 
+**Promoción canónica adicional validada:** el catálogo de eventos/promociones se promovió a `rc2.events` y `rc2.event_versions`: 141 eventos, 141 versiones, 141 vínculos de evidencia a versiones y reconciliación `passed`. Los intervalos originales se conservan como texto; `starts_at` y `ends_at` quedan NULL cuando no hay hora/zona horaria explícita. `game_version_id` queda NULL y el scope original se conserva en la descripción JSON, sin atribuir build no verificada. Script: `scripts/phase5_promote_events.py`.
+
 **Todavía pendiente para cerrar 5.5:**
-- normalizar y promover catálogos de estaciones, eventos, construcción, expansión, economía, personal, avatar, social, comunicación y audio a sus entidades canónicas;
+- normalizar y promover catálogos de estaciones, construcción, expansión, economía, personal, avatar, social, comunicación y audio a sus entidades canónicas;
 - reconciliar duplicados y discrepancias entre fuentes/versiones;
 - fijar version scopes concretos cuando la fuente permita hacerlo; `unknown-historical-build` es un contenedor explícito, no una versión real identificada;
 - cerrar huecos de cobertura histórica, especialmente recursos visuales/binarios no recuperados.
@@ -41,3 +43,6 @@ No se declara completo el catálogo histórico ni paridad con una build específ
 
 
 La promoción de objetos se validó en el mismo workflow limpio [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727510306), con salida `PHASE5_ITEM_CATALOG_PASS items=219 versions=219 evidence_links=219 reconciliation=passed`. El workflow final mantuvo también los conteos previos de 29 archivos/1.658 filas y 77/61/222 recetas/ingredientes/relaciones.
+
+
+La promoción de eventos quedó validada en [workflow 41728149586](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41728149586): `PHASE5_EVENT_CATALOG_PASS events=141 versions=141 evidence_links=141 reconciliation=passed`. El mismo run mantuvo los resultados de recetas, objetos y staging de 29 archivos.

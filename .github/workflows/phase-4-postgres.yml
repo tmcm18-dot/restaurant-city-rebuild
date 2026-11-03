@@ -7,6 +7,7 @@ on:
       - "database/schema/phase-4-runtime-command-store.sql"
       - "database/migrations/phase-4-apply.sh"
       - "database/tests/phase-4-runtime-smoke.sql"
+      - "reconstruction/server/**"
       - ".github/workflows/phase-4-postgres.yml"
   workflow_dispatch:
 
@@ -29,11 +30,21 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_test
+      RC_API_TOKEN: phase4-integration-secret
     steps:
       - uses: actions/checkout@v4
       - name: Apply validated Phase 2 schema
         run: bash database/migrations/phase-2-apply.sh
       - name: Apply Phase 4 runtime migration
         run: bash database/migrations/phase-4-apply.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install API dependency
+        working-directory: reconstruction/server
+        run: npm install --no-package-lock
+      - name: Test authenticated API and durable restart
+        working-directory: reconstruction/server
+        run: npm test
       - name: Verify durable command idempotency and event append
         run: psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/tests/phase-4-runtime-smoke.sql

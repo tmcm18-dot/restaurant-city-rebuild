@@ -327,3 +327,10 @@ Se revisaron directamente los archivos mensuales de julio 2010, mayo-julio 2011 
 La fecha de Eco Week 2012 se corrigió a 12 de enero a partir del archivo oficial, actualizando la fila existente y sin duplicarla.
 
 Estado: parcial; se deben revisar los meses restantes y canales externos al blog.
+
+
+## 19. Séptima ampliación de eventos (2026-11-03)
+
+Se amplió el CSV de 101 a **109 registros** (+8 IDs únicos): Valentine functional preview, Vegas Baby/Gourmet King update, Mexican Week, Alice part one, Wedding Week, Under the Sea part two, Ice Bar Lounge y Miami Yacht Party/clearance. La fila Chinese New Year existente se amplió para incluir la primera publicación de las cuatro recetas de Asia el 25 de enero de 2011 y su continuación del 1 de febrero, sin duplicar el conjunto de recetas.
+
+Estado: parcial; faltan meses y canales externos.

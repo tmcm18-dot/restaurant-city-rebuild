@@ -377,3 +377,17 @@ El CSV pasó de 129 a **132 registros** (+3 IDs únicos).
 
 ### Estado
 132 registros. El blog oficial se ha recorrido por archivos mensuales y etiquetas relevantes, pero las condiciones completas de los concursos y desafíos que remiten a foros no están recuperadas.
+
+
+## 27. Decimocuarta ampliación: Italy week y Sunday Specials de marzo 2011 (2026-11-03)
+
+El CSV pasó de 132 a **135 registros** (+3 IDs únicos).
+
+### Hallazgos
+- **22 mar. 2011:** Italy Euro Trip week, continuación de Venice, Ireland y Amsterdam, con catálogo para completar Pizzeria y dos nuevos objetos exclusivos semanales en Euro Mystery Boxes (Plum Brother Linguini y red sports car).
+- **Dutch Apple Berry Pie:** la publicación del 22 de marzo lo identifica como Sunday Special de la semana anterior; el domingo se registra como 20 de marzo, fecha derivada del calendario.
+- **Spaghetti Aglio e Olio:** la misma publicación lo identifica como el Sunday Special de esa semana; el domingo se registra como 27 de marzo, fecha derivada del calendario.
+- Se mantienen los dos platos de 24 horas como filas propias, sin confundirlos con el contenido semanal de Pizzeria.
+
+### Fuente oficial
+https://officialrestaurantcity.wordpress.com/2011/03/22/italy-you-stole-my-heart/

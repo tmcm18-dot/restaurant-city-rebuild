@@ -5,7 +5,7 @@ import {
   createRestaurant,openRestaurant,closeRestaurant,placeFurniture,addIngredientStock,
   admitCustomer,seatCustomer,assignCustomerToAvailableTable,configureRestaurantExit,
   hireEmployee,queueEmployeeTask,dispatchEmployeeTasks,setEmployeeDestination,
-  createOrder,startPreparation,advanceSimulation,serveOrder,settleCustomer
+  createOrder,startPreparation,queuePreparation,advanceSimulation,serveOrder,settleCustomer
 } from "../../core/src/engine.mjs";
 const {Pool}=pg;
 const MAX_BODY=64*1024;
@@ -16,7 +16,7 @@ START_PREPARATION:"order.preparation_started",ADVANCE_SIMULATION:"simulation.adv
 SERVE_ORDER:"order.served",SETTLE_CUSTOMER:"customer.settled",
 CONFIGURE_RESTAURANT_EXIT:"restaurant.exit_configured",ASSIGN_CUSTOMER_TO_TABLE:"customer.table_assigned",
 HIRE_EMPLOYEE:"employee.hired",SET_EMPLOYEE_DESTINATION:"employee.destination_set",
-QUEUE_EMPLOYEE_TASK:"employee.task_queued",DISPATCH_EMPLOYEE_TASKS:"employee.tasks_dispatched"};
+QUEUE_EMPLOYEE_TASK:"employee.task_queued",DISPATCH_EMPLOYEE_TASKS:"employee.tasks_dispatched",QUEUE_PREPARATION:"order.queued_for_station"};
 function send(res,status,payload){
  const body=JSON.stringify(payload);
  res.writeHead(status,{"content-type":"application/json; charset=utf-8","content-length":Buffer.byteLength(body),"cache-control":"no-store"});
@@ -55,6 +55,7 @@ function applyCommand(state,type,payload,commandId){
  case "DISPATCH_EMPLOYEE_TASKS":return dispatchEmployeeTasks(state,commandId);
  case "CREATE_ORDER":return createOrder(state,commandId,payload.customerId,payload.recipe);
  case "START_PREPARATION":return startPreparation(state,commandId,payload.orderId);
+ case "QUEUE_PREPARATION":return queuePreparation(state,commandId,payload.orderId);
  case "ADVANCE_SIMULATION":return advanceSimulation(state,commandId,payload.ticks??1);
  case "SERVE_ORDER":return serveOrder(state,commandId,payload.orderId);
  case "SETTLE_CUSTOMER":return settleCustomer(state,commandId,payload.customerId,payload.satisfaction??null);

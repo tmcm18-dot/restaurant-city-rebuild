@@ -1,6 +1,6 @@
 # Etapa 5 — Bloque 5.2-B: movimiento de clientes por ticks
 
-**Estado:** implementación del incremento completada; validación final de CI en curso al redactar este archivo.
+**Estado:** implementación y validación automatizada completadas.
 
 ## Alcance implementado
 
@@ -31,8 +31,10 @@ El avance de una celda por tick, el punto de aparición y el orden de actualizac
 
 ## Validación
 
-- Workflow de núcleo: [run 41701995543](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41701995543) — `success` para la implementación completa y 25 pruebas.
-- Se agregó una aserción por tick para comprobar que el cliente nunca atraviesa el footprint del mobiliario; su ejecución final se registra en el workflow asociado al commit de este cierre.
+- Workflow final de núcleo: [run 41702127838](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41702127838) — `success`.
+- Validación de sintaxis: `success`.
+- Suite completa: 25 pruebas aprobadas, 0 fallos; incluye la aserción por tick de que el cliente nunca atraviesa el footprint del mobiliario.
+- Workflow previo de implementación: [run 41701995543](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41701995543) — `success`.
 
 ## Archivos principales
 

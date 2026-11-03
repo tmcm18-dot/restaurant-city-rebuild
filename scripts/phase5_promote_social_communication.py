@@ -10,14 +10,26 @@ import psycopg
 
 ROOT=Path(__file__).resolve().parents[1]
 DATASETS=[
- {"path":"database/social/social_multiplayer_historical.csv","expected":27,
+ {"path":"database/social/social_multiplayer_historical.csv","expected":27,"key_field":"feature_key","display_field":"feature_key",
   "namespace":"social_multiplayer","namespace_name":"Social and multiplayer feature catalogue",
   "set_key":"historical_social_multiplayer","set_name":"Historical social and multiplayer features",
   "description":"Evidence-backed social identity, neighbor, gift, visit, and multiplayer feature descriptions."},
- {"path":"database/communication/communication_mail_notifications_historical.csv","expected":23,
+ {"path":"database/communication/communication_mail_notifications_historical.csv","expected":23,"key_field":"feature_key","display_field":"feature_key",
   "namespace":"communication_mail","namespace_name":"Communication and mailbox feature catalogue",
   "set_key":"historical_communication_mail","set_name":"Historical communication and mailbox features",
-  "description":"Evidence-backed mailbox, notification, and communication feature descriptions."}
+  "description":"Evidence-backed mailbox, notification, and communication feature descriptions."},
+ {"path":"database/audio/audio_music_interface_historical.csv","expected":21,"key_field":"feature","display_field":"feature",
+  "namespace":"audio_music_interface","namespace_name":"Audio and music interface feature catalogue",
+  "set_key":"historical_audio_music","set_name":"Historical audio and music features",
+  "description":"Evidence-backed audio, music, and interface feature descriptions."},
+ {"path":"database/mechanics/maintenance_repairs_historical.csv","expected":15,"key_field":"object_or_action","display_field":"object_or_action",
+  "namespace":"maintenance_repairs","namespace_name":"Maintenance and repair feature catalogue",
+  "set_key":"historical_maintenance_repairs","set_name":"Historical maintenance and repair features",
+  "description":"Evidence-backed maintenance triggers, repairs, and staff behavior descriptions."},
+ {"path":"database/media/photo_capture_historical.csv","expected":14,"key_field":"feature_key","display_field":"feature_key",
+  "namespace":"photo_capture","namespace_name":"Photo capture feature catalogue",
+  "set_key":"historical_photo_capture","set_name":"Historical photo capture features",
+  "description":"Evidence-backed photo capture, snapshot, and sharing feature descriptions."}
 ]
 
 def promote(cur,version_id,dataset):
@@ -78,7 +90,7 @@ def promote(cur,version_id,dataset):
     links=0
     for row_number,row in enumerate(rows,start=2):
         record_id=(row.get("record_id") or "").strip()
-        feature_key=(row.get("feature_key") or "").strip()
+        key_field=dataset.get("key_field","feature_key")\n        display_field=dataset.get("display_field",key_field)\n        feature_key=(row.get(key_field) or "").strip()
         if not record_id or not feature_key:raise RuntimeError(f"missing_feature_identity_{dataset['path']}_row_{row_number}")
         parameter_key=f"{feature_key}__{record_id.lower()}"
         locator=f"{dataset['path']}#row={row_number}"
@@ -89,7 +101,7 @@ def promote(cur,version_id,dataset):
         metadata=dict(row)
         metadata["classification"]="historical_feature_description_not_runtime_flag"
         metadata["source_record_id"]=record_id
-        metadata["version_scope_preserved"]=row.get("date_or_version")
+        metadata["version_scope_preserved"]=row.get("date_or_version") or row.get("version_scope")
         cur.execute(
             """INSERT INTO rc2.config_parameter_definitions
                (namespace_id,parameter_key,display_name,description,value_type,default_value,

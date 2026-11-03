@@ -66,8 +66,6 @@ CREATE INDEX idx_analytics_preferences_player
 CREATE TABLE rc2.analytics_sessions (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  subject_key CHAR(64) NOT NULL,
- player_id BIGINT REFERENCES rc2.players(id) ON DELETE SET NULL,
- client_session_id BIGINT REFERENCES rc2.player_client_sessions(id) ON DELETE SET NULL,
  game_version_id BIGINT REFERENCES rc2.game_versions(id) ON DELETE SET NULL,
  client_build_id BIGINT REFERENCES rc2.client_build_registrations(id) ON DELETE SET NULL,
  platform_key TEXT,
@@ -102,7 +100,6 @@ CREATE TABLE rc2.analytics_events (
  analytics_session_id BIGINT REFERENCES rc2.analytics_sessions(id) ON DELETE SET NULL,
  batch_id BIGINT REFERENCES rc2.analytics_event_batches(id) ON DELETE SET NULL,
  subject_key CHAR(64),
- player_id BIGINT REFERENCES rc2.players(id) ON DELETE SET NULL,
  game_version_id BIGINT REFERENCES rc2.game_versions(id) ON DELETE SET NULL,
  occurred_at TIMESTAMPTZ NOT NULL,
  received_at TIMESTAMPTZ NOT NULL DEFAULT now(),

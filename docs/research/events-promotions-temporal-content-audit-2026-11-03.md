@@ -218,3 +218,28 @@ La fila existente EVT-2012-ECO-WEEK se corrigió de mes aproximado a fecha exact
 
 ### Estado
 101 registros únicos. Cobertura sigue parcial porque faltan otros meses y canales.
+
+
+## 19. Séptima ampliación: enero-mayo de 2010 y enero de 2011 (2026-11-03)
+
+El CSV pasó de 101 a **109 registros** (+8 IDs únicos), y se amplió el registro existente de Chinese New Year para reflejar la primera publicación de las recetas de Asia el 25 de enero de 2011.
+
+### Hallazgos nuevos
+- **29 ene. 2010:** adelanto de San Valentín con Magical Cupid Statue y Chocolate Fountain, ambos funcionales y generadores de corazones.
+- **23 feb. 2010:** Las Vegas week; Chocolate Dream y Lobster Salad son permanentes; Roulette Stove era limitado hasta el 6 de abril (+15% cocina). El post fija el cambio del horario de actualización a jueves 00:00 GMT y un límite de cinco reclamaciones diarias de Gourmet King. También retira Corn on the Cob, Roast Turkey, Gold Heart y Red Heart del pool de Gourmet King, no del menú general.
+- **27 abr. 2010:** Mexican week/Cinco de Mayo; Mexican Flan y Tostadas limitadas, Beef Enchiladas permanente; Tortilla Stove (+12%) y Cactus Dispenser (+10% bebidas).
+- **5 may. 2010:** Alice in Wonderland part one; Tea Cakes Selection limitada; Drink Me permanente y con efecto de encoger clientes al nivel 10; Pocketwatch Stove +22%.
+- **18 may. 2010:** Wedding Week; Canapes y Slice of Happiness limitadas; regalo de Sugar a amigos durante siete días desde el 18 de mayo.
+- **25 may. 2010:** Under the Sea part two, con Tasty Chili Crabs permanente y premio de Special Collection; Garlic and Butter Prawns descrita como disponible “por un tiempo”; Treasure Chest para seguir premios de colección.
+- **Enero 2011:** Ice Bar Lounge (5 ene.) y Miami Yacht Party/clearance (11 ene.). La oferta Captain's Super Stove llegaba a +28% combinando tres partes, con ventana jueves-sábado; la liquidación afectaba a más de 400 artículos.
+- **Reconciliación Asia/CNY 2011:** la publicación del 25 de enero inicia la progresión de Stinky Tofu, Tom Yun Kung, Nasi Lemak y Chicken Adobe; el post del 1 de febrero la presenta dentro del tema Chinese New Year. Se conserva una sola fila de evento con rango 25 ene.–1 feb., sin duplicar las mismas cuatro recetas.
+
+### Fuentes oficiales nuevas
+- Enero 2010: https://officialrestaurantcity.wordpress.com/2010/01/
+- Febrero 2010: https://officialrestaurantcity.wordpress.com/2010/02/
+- Abril 2010: https://officialrestaurantcity.wordpress.com/2010/04/
+- Mayo 2010: https://officialrestaurantcity.wordpress.com/2010/05/
+- Enero 2011: https://officialrestaurantcity.wordpress.com/2011/01/
+
+### Estado
+109 registros. Cobertura todavía parcial: faltan meses del blog y canales de distribución externos, y algunos artículos solo se describen mediante imágenes.

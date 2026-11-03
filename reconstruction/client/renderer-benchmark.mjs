@@ -25,17 +25,19 @@ try{
   const results=[];
   try{
     for(const route of ["canvas-prototype.html","pixi-prototype.html","phaser-prototype.html"]){
-      const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});
-      const failures=[];
-      page.on("pageerror",error=>failures.push(error.message));
-      const start=Date.now();
-      await page.goto(origin+"/"+route,{waitUntil:"domcontentloaded"});
-      await page.waitForFunction(()=>document.querySelector("#object-count")?.textContent?.includes("500"));
-      await page.waitForTimeout(1200);
       for(const count of [500,1000,2000]){
-        await page.locator('[data-count="'+count+'"]').click();
-        await page.waitForFunction(value=>document.querySelector("#object-count")?.textContent?.includes(String(value)),count);
-        await page.waitForTimeout(1100);
+        const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});
+        page.setDefaultTimeout(10000);
+        const failures=[];
+        page.on("pageerror",error=>failures.push(error.message));
+        await page.goto(origin+"/"+route,{waitUntil:"domcontentloaded"});
+        await page.waitForFunction(()=>document.querySelector("#object-count")?.textContent?.includes("500"),null,{timeout:10000});
+        if(count!==500){
+          await page.locator('[data-count="'+count+'"]').click();
+          await page.waitForFunction(value=>document.querySelector("#object-count")?.textContent?.includes(String(value)),count,{timeout:10000});
+        }
+        // Each load is isolated so frame samples from the previous object count cannot leak into this measurement.
+        await page.waitForTimeout(1800);
         const sample=await page.evaluate(()=>{
           const navigation=performance.getEntriesByType("navigation")[0];
           return {
@@ -50,17 +52,17 @@ try{
         const fps=numeric(sample.fps),p95=numeric(sample.p95);
         if(!fps||!p95||sample.canvasWidth<=0)throw new Error(route+" failed metrics at "+count+": "+JSON.stringify(sample));
         results.push({renderer:route,objects:count,fpsApprox:fps,frameP95Ms:p95,heapBytes:sample.heapBytes,loadMs:sample.loadMs});
+        await page.setViewportSize({width:390,height:844});
+        await page.waitForTimeout(250);
+        const resized=await page.locator("canvas").evaluate(el=>el.getBoundingClientRect().width);
+        if(resized<=0)throw new Error(route+" failed responsive resize");
+        if(route==="phaser-prototype.html"){
+          await page.locator("canvas").click({position:{x:80,y:80}});
+          await page.waitForFunction(()=>document.querySelector("#message")?.textContent?.includes("Input Phaser activo"),null,{timeout:5000});
+        }
+        if(failures.length)throw new Error(route+" browser errors: "+failures.join("; "));
+        await page.close();
       }
-      await page.setViewportSize({width:390,height:844});
-      await page.waitForTimeout(250);
-      const resized=await page.locator("canvas").evaluate(el=>el.getBoundingClientRect().width);
-      if(resized<=0)throw new Error(route+" failed responsive resize");
-      if(failures.length)throw new Error(route+" browser errors: "+failures.join("; "));
-      if(route==="phaser-prototype.html"){
-        await page.locator("canvas").click({position:{x:80,y:80}});
-        await page.waitForFunction(()=>document.querySelector("#message")?.textContent?.includes("Input Phaser activo"));
-      }
-      await page.close();
     }
   }finally{await browser.close();}
   console.log("RENDERER_BENCHMARK_PASS "+JSON.stringify({environment:"GitHub Actions Ubuntu Chromium headless + SwiftShader",results}));

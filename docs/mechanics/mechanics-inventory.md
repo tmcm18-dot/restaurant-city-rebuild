@@ -95,3 +95,5 @@ Estado: parcial. Playfish confirma desbloqueos por receta de Sushi Bar, Lounge B
 Expediente: [`player-awards-challenges-progression-audit-2026-11-03.md`](../research/player-awards-challenges-progression-audit-2026-11-03.md). Datos: [`player_awards_challenges_historical.csv`](../../database/progression/player_awards_challenges_historical.csv).
 
 Estado: parcial. Se separan Awards acumulativos (Wiki comunitaria), progreso por Gourmet Points, desafíos temporales oficiales y concursos comunitarios. Playfish confirmó cambios en GP en mayo de 2010; las curvas de Gamezebo y Wiki no se mezclan. Las FAQs del foro enlazadas desde los anuncios no se recuperaron, por lo que faltan contadores exactos de desafíos y el catálogo completo de premios. El esquema SQL de misiones/logros continúa siendo diseño moderno y no evidencia del sistema original.
+
+| Sistema social | vecinos, visitas, regalos, intercambio y comunidad | Parcial: 27 interacciones históricas estructuradas; límites, rankings y detalles por build incompletos; iOS Gourmet Edition separada del cliente Facebook |

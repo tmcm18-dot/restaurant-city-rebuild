@@ -90,7 +90,9 @@ def promote(cur,version_id,dataset):
     links=0
     for row_number,row in enumerate(rows,start=2):
         record_id=(row.get("record_id") or "").strip()
-        key_field=dataset.get("key_field","feature_key")\n        display_field=dataset.get("display_field",key_field)\n        feature_key=(row.get(key_field) or "").strip()
+        key_field=dataset.get("key_field","feature_key")
+        display_field=dataset.get("display_field",key_field)
+        feature_key=(row.get(key_field) or "").strip()
         if not record_id or not feature_key:raise RuntimeError(f"missing_feature_identity_{dataset['path']}_row_{row_number}")
         parameter_key=f"{feature_key}__{record_id.lower()}"
         locator=f"{dataset['path']}#row={row_number}"

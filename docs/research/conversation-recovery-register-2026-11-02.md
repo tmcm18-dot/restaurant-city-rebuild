@@ -429,3 +429,12 @@ Estado: parcial. La extracción no cubre todos los posts visuales ni todo el cat
 El catálogo se amplió con objetos de Mystery Boxes de junio de 2010 y un catálogo de Halloween 2010 con muebles Ghost Train, Ghost Train Stove (+22%), Spooky Organ (1.500 coins/6h), Halloween Arcade Machine (750 coins/6h; un día), Halloween Banquet Table (seis asientos y +1 segundo de paciencia), decoraciones, regalos y elementos funcionales. Se incorporaron también objetos de la publicación del 8 de junio de 2010: Dark Magic Water Tile, artículos retirados de tienda y exclusividades de cajas. El CSV quedó en 104 filas, 11 columnas, 0 filas mal formadas, 0 IDs vacíos y 0 duplicados.
 
 Se intentaron recuperar las láminas visuales de Goodbye Party (2012), Trouble Makers (2012) y Space Adventure (2012). Las imágenes redirigen a una ruta WordPress inaccesible (error 500) y no pudieron descargarse; por tanto se documentó la existencia de las láminas, sin inferir sus nombres ni adjuntar assets. El catálogo visual general sigue parcial.
+
+
+### Segunda ampliación del catálogo visual y funcional (2026-11-03)
+
+El catálogo pasó a **146 registros**. Se incorporaron objetos oficiales de Under The Sea (Oyster Farm, Pet Sea Horse, Seashell Drink Dispenser, Mini Rock Geyser, Fish Band, etc.), Hollywood (Red Marble Toilet, DJ Arcade Machine, Fireworks Stand, Football Wall TV, Washington Monument y upgrades del Lounge Bar), Toyshop/Candy Factory (Arcadion, Cooktommus Prime Stove, Toil O Tron, Vintage Rocket Ride, Run Out Arcade, Candy Maker, Super Sweet Candy Dispenser, Bubble Gum Stove, Shrink Ray TV), Valentine/Chinese New Year (Kung Fu Master, Exquisite Centerpiece Bridge, Frog Bridge, Sleeping Princess) y 2011 (Escalator, Vault Door, Safe Cracking Arcade, Detective Tommy, Victorian Wall Clock, Tragic Rendezvous Gazebo, Haunted Gramophone, Weapon Merchant, Golden Cutlery Display y Kiddy Copter Arcade).
+
+Se corrigieron y enriquecieron los efectos de Chocolate Fountain y Magical Cupid Statue a partir del post oficial del 29 de enero de 2010. Los efectos no publicados permanecen parciales; no se inventaron valores para objetos cuyo post solo muestra imagen o los llama funcionales.
+
+Estado: parcial. La evidencia textual de objetos funcionales está mucho mejor cubierta, pero la transcripción de imágenes y el catálogo completo de tienda/coleccionables siguen sin cobertura demostrable.

@@ -89,6 +89,24 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
     assert.equal(Number(counts.rows[0].receipts),22);
     assert.equal(Number(counts.rows[0].events),21);
+
+    const groupSession=await call("/v1/sessions","POST",{playerKey:"phase4-api-player",restaurantName:"Group API Test"});
+    assert.equal(groupSession.status,201);
+    const groupSessionId=groupSession.body.sessionId;
+    const groupCommand=async(commandId,type,payload)=>call("/v1/sessions/"+groupSessionId+"/commands","POST",{commandId,type,payload});
+    assert.equal((await groupCommand("group-table","PLACE_FURNITURE",{item:{key:"party-table",category:"table",width:1,height:1,
+      seats:[{key:"north",access:{x:0,y:-1}},{key:"east",access:{x:1,y:0}}]},position:{x:4,y:4}})).status,200);
+    assert.equal((await groupCommand("group-open","OPEN_RESTAURANT",{})).status,200);
+    assert.equal((await groupCommand("group-arrival","ADMIT_CUSTOMER_GROUP",{group:{size:2,preferences:{preferredCuisine:"Italian"}}})).status,200);
+    const groupSnapshot=(await call("/v1/sessions/"+groupSessionId)).body.state;
+    const groupId=groupSnapshot.customers[0].groupId;
+    assert.equal(groupSnapshot.customers.length,2);
+    assert.equal((await groupCommand("group-assign","ASSIGN_CUSTOMER_GROUP_TO_TABLE",{groupId})).status,200);
+    assert.equal((await groupCommand("group-walk","ADVANCE_SIMULATION",{ticks:16})).status,200);
+    const seatedGroup=(await call("/v1/sessions/"+groupSessionId)).body.state.customers;
+    assert.ok(seatedGroup.every(customer=>customer.status==="seated"));
+    assert.equal(new Set(seatedGroup.map(customer=>customer.seatKey)).size,2);
+    assert.ok(seatedGroup.every(customer=>customer.preferences.preferredCuisine==="Italian"));
   }finally{
     await close(server);
     await pool.end();

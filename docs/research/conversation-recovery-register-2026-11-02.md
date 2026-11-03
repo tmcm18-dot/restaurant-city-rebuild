@@ -40,7 +40,7 @@ La existencia de un esquema SQL no demuestra que las reglas históricas del jueg
 
 | ID | Bloque | Hallazgos conservados en la conversación | Estado |
 |---|---|---|---|
-| REC-01 | Mejoras y niveles de recetas | Requisitos de nivel 10 para varias recetas; diferencias entre páginas individuales; cantidades globales que no deben asignarse a una receta; niveles intermedios no documentados. | Registrado; pendiente de fuentes y CSV |
+| REC-01 | Mejoras y niveles de recetas | Requisitos de nivel 10 por receta, discrepancias GP, prerequisitos, boosts de dominio y Cookbooks. | CSV e informe creados; requisitos individuales parciales; GP por fuente disputados |
 | REC-02 | Estaciones especiales | Sushi Bar, Gourmet BBQ Grill, Pizzeria, Coffee Bar, Lounge Bar, Smoothie Station, Candy Shop, Karaoke Bar y Bowling Alley; desbloqueos, cadenas de recetas y recompensas. | Registrado; pendiente de fuentes y CSV |
 | REC-03 | Objetos funcionales | Máquinas expendedoras, escaleras mecánicas, estufas, arcades, objetos de evento y bonificaciones de velocidad, popularidad o ingresos. | Registrado; pendiente de fuentes y CSV |
 | REC-04 | Ingresos pasivos de objetos | Retro Arcade, Crazy Planets Pinball, Arcadion, Run Out Arcade, Trick or Treat Monster House, Dr Pepper Vending Machine y mediciones comunitarias de tragamonedas y otros objetos. | Consolidación inicial en CSV/informe; pendiente ampliar inventario objeto por objeto y vigencias |
@@ -586,3 +586,8 @@ Estado: pasada de fuentes públicas oficiales recuperables cerrada; ciclo **PARC
 ## 34. Estaciones funcionales y progresión por recetas (2026-11-03)
 
 Se consolidó la auditoría docs/research/special-stations-audit-2026-11-03.md y el CSV database/items/special_stations_historical.csv (18 registros). Fuentes primarias Playfish confirman reglas específicas de Sushi Bar, Lounge Bar, Bowling Alley, Coffee Bar, Karaoke Bar, Smoothie Station, Gourmet BBQ Grill y Candy Shop; Pizzeria queda parcial. Se documentan desbloqueos por recetas, capacidad, empleados, paciencia, propinas, minijuegos y recompensas. No se completa por inferencia lo que dependía de FAQs del foro no recuperadas. El pago 900 monedas/10h de Candy Shop se conserva como dato comunitario, no oficial. Estado: fuentes públicas recuperables revisadas; catálogo global parcial.
+
+
+## 35. Niveles de recetas, requisitos de ingredientes y recompensas de dominio (2026-11-03)
+
+Se consolidó la auditoría docs/research/recipe-mastery-progression-audit-2026-11-03.md y database/recipes/recipe_mastery_progression_historical.csv (27 registros). Playfish confirma oficialmente Cookbooks (2011-09-16): cada receta dominada asigna un boost de monedas, GP o popularidad al servirla y completar un libro aumenta 50% la velocidad de los camareros. Playfish también confirma el Escalator por Bacon-Wrapped Asparagus (+20% waiter speed) y boosts de Candy Shop. 21 páginas individuales de Wiki registran requisitos de nivel 10 y efectos por receta; siguen siendo evidencia comunitaria. Gamezebo y Wiki publican escalas incompatibles de GP por plato y GP de mejora; se mantienen separadas y disputadas. No se infieren costes de niveles 2–9 ni se declara exhaustivo el catálogo. recipe_ingredients.csv sigue representando slots de aprendizaje, no costes de mejora.

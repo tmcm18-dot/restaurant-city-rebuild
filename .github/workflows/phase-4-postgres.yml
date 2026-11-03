@@ -1,0 +1,39 @@
+name: Phase 4 PostgreSQL runtime validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/schema/phase-4-runtime-command-store.sql"
+      - "database/migrations/phase-4-apply.sh"
+      - "database/tests/phase-4-runtime-smoke.sql"
+      - ".github/workflows/phase-4-postgres.yml"
+  workflow_dispatch:
+
+jobs:
+  runtime-schema:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rc
+          POSTGRES_PASSWORD: rc_test
+          POSTGRES_DB: restaurant_city_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rc -d restaurant_city_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply validated Phase 2 schema
+        run: bash database/migrations/phase-2-apply.sh
+      - name: Apply Phase 4 runtime migration
+        run: bash database/migrations/phase-4-apply.sh
+      - name: Verify durable command idempotency and event append
+        run: psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/tests/phase-4-runtime-smoke.sql

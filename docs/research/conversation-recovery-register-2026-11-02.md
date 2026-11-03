@@ -383,3 +383,10 @@ Se enriqueció la fila existente Japanese theme/Mystery Crates con los cinco pla
 Se añadieron Festive Decorating Competition (2009), Lounge Bar Competition (2010; cierre de inscripción desconocido) y Fairytale challenge/frog bridge (15 feb. 2011). Se mantuvieron diferenciados los concursos externos de las promociones de tienda y de las campañas de recetas.
 
 Estado: parcial por condiciones de foros y detalles de imágenes aún no recuperados.
+
+
+## 27. Decimocuarta ampliación de eventos (2026-11-03)
+
+Se añadieron Italy Euro Trip week y dos Sunday Specials de marzo de 2011: Dutch Apple Berry Pie (domingo 20, fecha derivada) y Spaghetti Aglio e Olio (domingo 27, fecha derivada). El post del 22 de marzo identifica ambos platos y su relación temporal con la semana anterior/actual.
+
+Estado: parcial.

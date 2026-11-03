@@ -1,0 +1,31 @@
+name: Phase 6 Beta client validation
+on:
+  push:
+    paths:
+      - "reconstruction/client/**"
+      - "reconstruction/core/**"
+      - ".github/workflows/phase-6-beta-client.yml"
+  pull_request:
+    paths:
+      - "reconstruction/client/**"
+      - "reconstruction/core/**"
+      - ".github/workflows/phase-6-beta-client.yml"
+jobs:
+  beta-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: reconstruction/client/package-lock.json
+      - name: Install client dependencies
+        working-directory: reconstruction/client
+        run: npm install
+      - name: Build browser beta
+        working-directory: reconstruction/client
+        run: npm run build
+      - name: Run core tests
+        working-directory: reconstruction/core
+        run: node --test

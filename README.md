@@ -72,3 +72,6 @@ Cada dato debe registrar su fuente, versión aplicable, fecha de consulta y esta
 
 - **5.6 — harness de benchmark:** Playwright ejecuta los tres renderers en Chromium, con cargas de 500/1.000/2.000, medición de FPS/frame p95, heap disponible, redimensionado y prueba de input Phaser. Workflow [41733372592](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733372592) pendiente de resultado. La elección PixiJS continúa preliminar.
 - **5.7 — rate limiting de gameplay:** creación de sesiones y comandos ahora usan límites persistentes por jugador/IP; CI API/PostgreSQL [41733120880](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733120880) pasó con cinco pruebas. Ver [hitos de seguridad](docs/research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).
+
+
+- **5.7 — nuevos controles operativos:** se valida IP reenviada solo desde proxies listados en `RC_TRUSTED_PROXY_IPS`; se añadió limpieza de buckets vencidos con runner SQL programable. API/PostgreSQL [41733636169](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733636169) pasó con seis pruebas. Quedan tareas de producción e infraestructura.

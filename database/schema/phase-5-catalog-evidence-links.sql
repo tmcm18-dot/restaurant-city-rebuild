@@ -6,5 +6,6 @@ ALTER TABLE rc2.evidence_links
   CHECK (entity_type IN (
     'game_version','ingredient','ingredient_version','recipe','recipe_version',
     'item','item_version','event','event_version','asset',
-    'achievement','mission_version','mission_objective'
+    'achievement','mission_version','mission_objective',
+    'config_parameter_definition','config_value'
   ));

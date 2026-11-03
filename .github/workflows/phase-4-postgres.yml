@@ -7,6 +7,7 @@ on:
       - "database/schema/phase-4-runtime-command-store.sql"
       - "database/schema/phase-5-web-auth.sql"
       - "database/migrations/phase-5-apply.sh"
+      - "database/ops/**"
       - "database/migrations/phase-4-apply.sh"
       - "database/tests/phase-4-runtime-smoke.sql"
       - "reconstruction/server/**"
@@ -52,3 +53,9 @@ jobs:
         run: npm test
       - name: Verify durable command idempotency and event append
         run: psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/tests/phase-4-runtime-smoke.sql
+      - name: Verify logical backup and restore
+        env:
+          RESTORE_DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_restore_test
+        run: |
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c "CREATE DATABASE restaurant_city_restore_test"
+          bash database/ops/backup-restore-smoke.sh

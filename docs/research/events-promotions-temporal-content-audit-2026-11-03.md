@@ -307,3 +307,22 @@ El CSV pasó de 122 a **126 registros** (+4 IDs). Se amplió además el detalle 
 
 ### Estado
 126 registros; la cobertura del archivo oficial mejora, pero el bloque no se declara completo hasta revisar tags temáticos y verificar que no falten ventanas de recetas, Sunday Specials o promociones de canales externos.
+
+
+## 23. Undécima ampliación: segunda tanda navideña 2009 y Outer Space 2010 (2026-11-03)
+
+El CSV pasó de 126 a **128 registros** (+2 IDs únicos). Se amplió también la fila Easter 2010 para anotar la promoción cruzada de Hotel City incluida en el mismo post.
+
+### Hallazgos nuevos
+- **15 dic. 2009:** segunda tanda de recetas limitadas de Navidad: Festive Turkey, Yule Log y Festive Hot Chocolate; las tres debían aprenderse antes del 5 de enero de 2010. Se separan de la tanda del 8 de diciembre (Reindeer's Favourite, Gingerbread House y Festive Pudding).
+- **23 mar. 2010:** Outer Space week. Zero Gravity Fruit (26 abr.), Meteor Crater Surprise (12 abr.) y Moon Cheese Cake (19 abr.) tenían plazos diferentes; Ray Gun Stove (+25%) y UFO Grill (+8%) salían de tienda el 22 de abril. Hypnotic Artifact añade +1 segundo de paciencia, no acumulable.
+- El post Outer Space también documenta el Easter Egg Hunt; esa mecánica social sigue en su fila independiente y no se duplicó.
+- El post Easter 2010 del 30 de marzo también promociona Hotel City con ropa de bellboy para avatares; se anotó como cross-promotion en la fila existente.
+
+### Fuentes oficiales
+- Gingerbread, Gingerbread, Gingerbread (15 dic. 2009): https://officialrestaurantcity.wordpress.com/2009/12/15/gingerbread-gingerbread-gingerbread-all-the-way/
+- Let's Go to Outer Space (23 mar. 2010): https://officialrestaurantcity.wordpress.com/2010/03/23/lets-go-to-outer-space/
+- Do You Need an Eggsplanation (30 mar. 2010): https://officialrestaurantcity.wordpress.com/2010/03/30/do-you-need-an-eggsplanation/
+
+### Estado
+128 registros; el bloque sigue parcial hasta cerrar la conciliación de los Sunday Specials, tags y referencias comunitarias.

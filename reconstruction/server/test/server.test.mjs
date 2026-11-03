@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {Pool} from "pg";
+import {createRuntimeServer} from "../src/server.mjs";
+import {readFile} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {dirname,resolve} from "node:path";
+
+const here=dirname(fileURLToPath(import.meta.url));
+const profile=JSON.parse(await readFile(resolve(here,"../../content/profiles/development-v1.json"),"utf8"));
+test("authenticated API persists a complete idempotent restaurant cycle",async()=>{
+  const pool=new Pool({connectionString:process.env.DATABASE_URL});
+  const token="phase4-integration-secret";
+  let server=createRuntimeServer({pool,token,profile});
+  const listen=async(s)=>{await new Promise((resolve,reject)=>{s.once("error",reject);s.listen(0,"127.0.0.1",resolve);});return "http://127.0.0.1:"+s.address().port;};
+  const close=async(s)=>await new Promise(resolve=>s.close(resolve));
+  let base=await listen(server);
+  const headers={"authorization":"Bearer "+token,"content-type":"application/json","x-player-key":"phase4-api-player"};
+  const call=async(path,method="GET",body=null,extra={})=>{
+    const response=await fetch(base+path,{method,headers:{...headers,...extra},body:body===null?undefined:JSON.stringify(body)});
+    return {status:response.status,body:await response.json()};
+  };
+  try{
+    assert.equal((await call("/health","GET",null,{"authorization":""})).status,200);
+    assert.equal((await call("/v1/sessions","POST",{playerKey:"phase4-api-player"} ,{"authorization":""})).status,401);
+    const created=await call("/v1/sessions","POST",{playerKey:"phase4-api-player",displayName:"API Test Player",restaurantName:"API Test Restaurant"});
+    assert.equal(created.status,201);
+    const id=created.body.sessionId;
+    assert.equal(created.body.state.status,"closed");
+    assert.equal((await call("/v1/sessions/"+id,"GET",null,{"x-player-key":"someone-else"})).status,403);
+
+    const command=async(commandId,type,payload)=>call("/v1/sessions/"+id+"/commands","POST",{commandId,type,payload});
+    assert.equal((await command("stock-1","ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:2})).status,200);
+    assert.equal((await command("layout-1","PLACE_FURNITURE",{item:{key:"table",width:1,height:1},position:{x:1,y:1}})).status,200);
+    const opened=await command("open-1","OPEN_RESTAURANT",{});
+    assert.equal(opened.status,200);
+    const duplicate=await command("open-1","OPEN_RESTAURANT",{});
+    assert.equal(duplicate.body.duplicate,true);
+    assert.equal((await command("open-1","CLOSE_RESTAURANT",{})).status,409);
+    assert.equal((await command("arrival-1","ADMIT_CUSTOMER",{})).status,200);
+    const snapshot=(await call("/v1/sessions/"+id)).body.state;
+    const customerId=snapshot.customers[0].id;
+    assert.equal((await command("seat-1","SEAT_CUSTOMER",{customerId,seatKey:"table-1"})).status,200);
+    assert.equal((await command("order-1","CREATE_ORDER",{customerId,recipe:profile.recipes[0]})).status,200);
+    const orderId=(await call("/v1/sessions/"+id)).body.state.orders[0].id;
+    assert.equal((await command("prep-1","START_PREPARATION",{orderId})).status,200);
+    assert.equal((await command("tick-1","ADVANCE_SIMULATION",{ticks:2})).status,200);
+    assert.equal((await command("serve-1","SERVE_ORDER",{orderId})).status,200);
+    assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:80})).status,200);
+    const settled=await call("/v1/sessions/"+id);
+    assert.equal(settled.body.state.wallet,profile.recipes[0].price);
+    assert.equal(settled.body.state.customers[0].status,"departed");
+    assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:80})).body.duplicate,true);
+    assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:50})).status,409);
+
+    await close(server);
+    server=createRuntimeServer({pool,token,profile});
+    base=await listen(server);
+    const afterRestart=await call("/v1/sessions/"+id);
+    assert.equal(afterRestart.status,200);
+    assert.equal(afterRestart.body.state.wallet,profile.recipes[0].price);
+    assert.equal(afterRestart.body.version,10);
+    const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
+    assert.equal(Number(counts.rows[0].receipts),10);
+    assert.equal(Number(counts.rows[0].events),10);
+  }finally{
+    await close(server);
+    await pool.end();
+  }
+});

@@ -66,3 +66,10 @@ Estado: parcial. Food Quiz: pregunta diaria, tres opciones, diez segundos y un i
 Expediente: [`events-promotions-temporal-content-audit-2026-11-03.md`](../research/events-promotions-temporal-content-audit-2026-11-03.md). Datos: [`events_promotions_historical.csv`](../../database/events/events_promotions_historical.csv).
 
 Estado: parcial. Ciclos del blog oficial y fuentes externas recuperables cerrados; catálogo total no exhaustivo por newsletters originales, FAQs de foros no recuperables e imágenes no transcritas. Se distingue entre recetas que deben aprenderse antes de vencer, artículos de tienda con ventana temporal, colecciones, desafíos, funciones sociales, concursos externos y promociones cruzadas.
+
+
+## Investigación de catálogo histórico de objetos, recompensas y recursos visuales
+
+Expediente: [`item-catalog-visual-assets-audit-2026-11-03.md`](../research/item-catalog-visual-assets-audit-2026-11-03.md). Datos: [`item_catalog_historical.csv`](../../database/items/item_catalog_historical.csv).
+
+Estado: parcial. Primera extracción de objetos y recompensas desde publicaciones oficiales Playfish, con funciones cuantificadas cuando están documentadas. Se distinguen artículos de tienda, regalos, estaciones, coleccionables y recompensas por dominio de recetas. No se han recuperado los SWF/BIN ni las imágenes originales en calidad de assets; tampoco se transcribió por completo el catálogo visual de 2012. No usar este catálogo como inventario completo.

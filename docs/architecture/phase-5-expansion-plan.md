@@ -121,3 +121,8 @@ La página `reconstruction/client/beta.html` usa PixiJS y `api-client.mjs` para 
 ### 5.5 — promoción canónica de progresión
 
 Workflow [41729135247](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729135247) pasó con 33 logros, 12 desafíos, 12 versiones de misión, 12 objetivos y 57 vínculos de evidencia, reconciliación `passed`. Los desafíos quedan como `draft`; no se infiere repetibilidad ni fechas. Ver [hito 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md).
+
+
+### 5.5 — promoción de parámetros de personal y energía
+
+Workflow [41729503216](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41729503216) pasó con 34 definiciones de parámetros, 34 valores y 68 vínculos de evidencia. El config set histórico queda `frozen`, namespace `read_only` y versión `draft`, no publicado. Los valores contradictorios de recuperación de energía se conservan por separado y disputados. Ver [hito 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md).

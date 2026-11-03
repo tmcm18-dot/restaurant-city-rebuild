@@ -24,9 +24,9 @@ Tres pruebas de integración aprobadas:
 
 ## Límites
 
-- La IP se obtiene de `req.socket.remoteAddress`; detrás de un reverse proxy todos los usuarios podrían compartir la IP del proxy. La extracción de IP reenviada debe configurarse solo con proxies confiables antes de desplegar.
+- La resolución de IP ahora acepta `X-Real-IP` únicamente cuando `req.socket.remoteAddress` coincide exactamente con una dirección declarada en `RC_TRUSTED_PROXY_IPS`. Si la lista está vacía o el peer no coincide, se ignora el header y se usa el socket remoto. El reverse proxy debe eliminar el header entrante del cliente y escribir su propio valor.
 - Se añadió rate limiting persistente para escrituras de juego: 60 comandos/minuto por jugador y 600 solicitudes/minuto por IP y scope; se aplica a creación de sesiones y comandos, con HTTP 429 + Retry-After. El bucket usa hashes y PostgreSQL atómico. No equivale a WAF ni a cuotas globales por cuenta.
-- No hay proceso de limpieza/retención de buckets expirados.
+- Se añadió limpieza operativa de buckets expirados: `database/ops/cleanup-rate-limit-buckets.sh` ejecuta `cleanup-rate-limit-buckets.sql`, que elimina registros no bloqueados o bloqueos vencidos con más de 24 horas. Debe programarse desde el scheduler/cron del entorno.
 - No hay recuperación de cuenta, MFA ni consola administrativa de altas/bajas.
 - El control no sustituye WAF, monitorización ni controles de infraestructura.
 
@@ -55,3 +55,11 @@ La tabla `rc2.web_api_rate_limits` se crea de forma idempotente mediante la migr
 [Workflow API/PostgreSQL 41733120880](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733120880): **success**. Cinco pruebas de integración aprobadas, incluida una que valida 60 comandos aceptados y el rechazo del comando 61 para el mismo jugador.
 
 **Pendiente:** retención/limpieza de buckets, configuración explícita de proxies confiables, recuperación de cuenta/MFA, despliegue HTTPS, backup remoto cifrado/PITR, RPO/RTO, HA, carga y observabilidad.
+
+
+## Cuarto hito 5.7 — IP detrás de proxy y retención de buckets
+
+- `RC_TRUSTED_PROXY_IPS` admite una lista de IPs exactas de proxies confiables. Solo esas conexiones pueden aportar `X-Real-IP`; los headers de conexiones no confiables se ignoran.
+- Se añadió `database/ops/cleanup-rate-limit-buckets.sql` y su runner `database/ops/cleanup-rate-limit-buckets.sh`. La limpieza retiene los buckets activos y elimina los vencidos con más de 24 horas; la ejecución periódica debe configurarse en el entorno operativo.
+- [Workflow API/PostgreSQL 41733636169](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41733636169): **success**, seis pruebas de integración, cero fallos. Incluye límites de gameplay y resolución de IP confiable.
+- Backup/restore lógico continúa validado en el mismo workflow. PITR, cifrado remoto, RPO/RTO y recuperación de región no están cubiertos.

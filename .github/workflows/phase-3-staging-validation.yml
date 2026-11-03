@@ -12,6 +12,7 @@ on:
       - "scripts/phase5_promote_events.py"
       - "scripts/phase5_promote_awards_challenges.py"
       - "scripts/phase5_promote_employee_energy.py"
+      - "scripts/phase5_promote_avatar_features.py"
       - "scripts/phase5_promote_awards_challenges.py"
       - "database/schema/phase-5-catalog-evidence-links.sql"
       - "database/migrations/phase-5-apply.sh"
@@ -64,6 +65,8 @@ jobs:
         run: python scripts/phase5_promote_awards_challenges.py
       - name: Promote historical employee and energy parameters into draft config
         run: python scripts/phase5_promote_employee_energy.py
+      - name: Promote avatar personalization features into draft config
+        run: python scripts/phase5_promote_avatar_features.py
       - name: Assert batch, file, row and canonical counts
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
@@ -199,6 +202,38 @@ jobs:
                 WHERE reconciliation_key LIKE 'phase5-employee-energy:%'
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'employee energy reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='avatar_personalization') <> 22 THEN
+              RAISE EXCEPTION 'avatar feature definition count is not 22';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_values cv
+                JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                WHERE cs.config_set_key='historical_avatar_personalization'
+                  AND csv.version_number=1 AND csv.version_status='draft') <> 22 THEN
+              RAISE EXCEPTION 'avatar feature config value count is not 22';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_parameter_definition' AND relation='supports'
+                  AND entity_id IN (SELECT cpd.id FROM rc2.config_parameter_definitions cpd
+                    JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                    WHERE cn.namespace_key='avatar_personalization')) <> 22 THEN
+              RAISE EXCEPTION 'avatar feature definition evidence links are not 22';
+            END IF;
+            IF (SELECT count(*) FROM rc2.evidence_links
+                WHERE entity_type='config_value' AND relation='supports'
+                  AND entity_id IN (SELECT cv.id FROM rc2.config_values cv
+                    JOIN rc2.config_set_versions csv ON csv.id=cv.config_set_version_id
+                    JOIN rc2.config_sets cs ON cs.id=csv.config_set_id
+                    WHERE cs.config_set_key='historical_avatar_personalization')) <> 22 THEN
+              RAISE EXCEPTION 'avatar feature value evidence links are not 22';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-avatar-features:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'avatar feature reconciliation did not pass';
             END IF;
             IF (SELECT count(*) FROM rc2.evidence_records) <> 1658 THEN
               RAISE EXCEPTION 'evidence record count is not 1658';

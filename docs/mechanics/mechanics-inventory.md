@@ -19,7 +19,7 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Gourmet King | aparición, selección de premio y publicación social | Parcial: anuncio oficial del 2009-12-01 confirma publicación compartida y que el descubridor no reclama su propio post; frecuencia y expiración pendientes. |
 | Decoración | colocación, rotación, espacio y efectos | Provisional |
 | Premios | logros, hitos y recompensas | Provisional |
-| Eventos | contenido temporal y campañas | Parcial: 22 registros iniciales con recetas limitadas, colecciones, desafíos, objetos estacionales, concursos y promociones cruzadas; cobertura 2009–2012 incompleta y fechas/umbrales pendientes |
+| Eventos | contenido temporal y campañas | Parcial: 37 registros con recetas limitadas, colecciones, desafíos, objetos estacionales, concursos y promociones cruzadas; cobertura 2009–2012 incompleta y fechas/umbrales pendientes |
 | Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |
 | Ganancias offline | acumulación, límites y cálculo | Parcial: Playfish anunció tope de hasta 7.000 monedas en febrero 2010 y máquinas offline en mayo 2010; fórmula posterior pendiente |
 | Cámara/álbum | captura y publicación social | Provisional |

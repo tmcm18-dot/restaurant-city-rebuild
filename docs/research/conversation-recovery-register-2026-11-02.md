@@ -304,3 +304,10 @@ El CSV de eventos se amplió de 61 a **75 registros** (+14 IDs únicos). Nuevos 
 Se mantuvieron separados el lanzamiento de Cookbooks y Recipe Madness; la semana Dark Forest y el retorno de Bleu Vampire Steak; y la mecánica de energía del contenido temporal de Under the Sea. Las fechas de cierre no se inventaron cuando la fuente no las declara.
 
 Estado: parcial; no se ha probado cobertura mensual exhaustiva de 2009–2012.
+
+
+## 16. Cuarta ampliación de eventos (2026-11-03)
+
+El CSV pasó de 75 a **80 registros** (+5 IDs únicos). Se añadieron Holiday limited dishes del 1 dic. 2009; Fairy Tale (feb. 2010); New York y sus dos recetas limitadas (mar. 2010); lanzamiento gratuito de Smoothie Station (abr. 2011); y Viking week (ene. 2012). Las fechas de cierre no indicadas se mantienen desconocidas y Bean and Mushroom Noodles continúa separado como Sunday Special.
+
+Estado: parcial; no se ha demostrado cobertura completa de los meses ni de canales externos al blog oficial.

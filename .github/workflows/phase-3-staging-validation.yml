@@ -37,6 +37,8 @@ jobs:
           python-version: "3.12"
       - name: Install importer dependency
         run: python -m pip install "psycopg[binary]>=3.2,<4"
+      - name: Apply complete rc2 schema to clean PostgreSQL
+        run: bash database/migrations/phase-2-apply.sh
       - name: Create isolated staging tables
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/staging/phase-3-staging.sql
       - name: Stage every historical CSV

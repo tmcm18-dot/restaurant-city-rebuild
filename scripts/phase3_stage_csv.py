@@ -48,6 +48,9 @@ FILES = [
     "database/seeds/recipes_master.csv",
     "database/social/social_multiplayer_historical.csv",
     "database/stations/special_stations_unlocks_historical.csv",
+    "database/items/special_stations_historical.csv",
+    "database/items/item_functional_effects_historical.csv",
+    "database/recipes/recipe_mastery_progression_historical.csv",
 ]
 
 def digest(data: bytes) -> str:

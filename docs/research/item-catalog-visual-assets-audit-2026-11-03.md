@@ -1,37 +1,55 @@
 # Auditoría del catálogo histórico de objetos y recompensas (2026-11-03)
 
-## Alcance
+## Alcance y método
 
-Primera extracción estructurada de objetos identificables en publicaciones del blog oficial Playfish/Restaurant City. Se priorizaron posts que describen explícitamente funciones, recompensas, coleccionables y artículos de tienda entre noviembre de 2009 y diciembre de 2011. No se pretende representar todos los objetos de todas las semanas.
+Primera extracción estructurada de objetos nombrados en publicaciones oficiales Playfish/Restaurant City. Se priorizaron publicaciones con descripciones textuales de función, disponibilidad, adquisición y recompensas, complementadas con catálogos de imagen cuyo texto alternativo/caption preserva nombres. Ventana de evidencia: noviembre de 2009–diciembre de 2011; se inspeccionaron además posts visuales de abril–mayo de 2012 para determinar recuperabilidad de imágenes.
 
 Archivo: `database/items/item_catalog_historical.csv`.
 
 ## Resultado de esta pasada
 
-- 62 filas de catálogo (incluye un registro de referencia de cobertura, no un objeto individual; excluirlo de conteos de objetos).
-- Fuentes: publicaciones oficiales Playfish enlazadas fila por fila.
-- Clases separadas: decorativo, funcional, estación funcional, recompensa funcional, coleccionable y decoración funcional.
-- Se registraron explícitamente efectos cuantificados cuando el post los declara: velocidad de cocina/servicio, paciencia, popularidad máxima, monedas por intervalo y duración/velocidad de baños.
-- Se distinguió disponibilidad en tienda, regalo gratuito, recompensa automática y desbloqueo por dominar recetas.
-- No se descargaron ni copiaron imágenes protegidas. El CSV conserva URL de fuente y nombres textuales; no incluye binarios de imágenes ni hashes de assets.
+- **104 filas de objetos**, 11 columnas.
+- **0 filas mal formadas, 0 IDs vacíos, 0 IDs duplicados** en la validación local del contenido recuperado.
+- Fuentes primarias: publicaciones del blog oficial Playfish/Restaurant City, URL por registro.
+- Se distinguen objetos decorativos, funcionales, estaciones, coleccionables, regalos, recompensas de receta y objetos funcionales de ingreso temporizado.
+- Se anotan efectos numéricos solo cuando la publicación los declara.
+- Se separan adquisición por tienda, regalo, permiso de email, Mystery Box y recompensa automática.
+- No se copiaron ni redistribuyeron imágenes protegidas. El CSV registra nombres y referencias; no incluye binarios, sprite sheets ni hashes de assets.
 
-## Hallazgos relevantes
+## Hallazgos consolidados
 
-1. Los objetos con apariencia decorativa pueden tener efectos sistémicos: Eiffel Tower y Onyx Obelisk afectan popularidad máxima; Post Impressionist Painting y Sphinx aumentan paciencia; árboles y objetos ambientales tienen efectos descritos en sus posts.
-2. Las estaciones no deben modelarse como decoración genérica: Coffee Bar combina cocina y dispensación de bebidas; Lounge Bar requiere expediente funcional propio.
-3. Los objetos de recompensa tienen procedencia distinta de los artículos comprados: Sunny Kitchen Stove, Skeletal Reindeer y Trick or Treat Monster House.
-4. Los objetos de arcade pueden generar ingreso temporizado (Blue Retro Arcade Machine, Air Hockey, Ping Pong Table, Trick or Treat Monster House), pero no debe extrapolarse a todos los arcades.
-5. Los nombres visibles en imágenes no bastan para establecer función, ubicación o disponibilidad. Los casos parciales se marcan explícitamente.
+1. **Efectos funcionales explícitos:** velocidad de cocina/servicio, paciencia de clientes, popularidad máxima, duración/velocidad de baños, generación de huellas/efectos ambientales, transformación de basura y emisión de máscaras alienígenas.
+2. **Ingresos temporizados:** Blue Retro Arcade Machine, Air Hockey, Ping Pong Table, Spooky Organ, Halloween Arcade Machine y Trick or Treat Monster House tienen tasas publicadas en sus posts. No se extrapolan a todos los arcades.
+3. **Estaciones especializadas:** Coffee Bar combina cocina y dispensación de bebidas. Lounge Bar aparece como estación, pero su FAQ y sus efectos completos no están transcritos en esta pasada.
+4. **Recompensas y coleccionables:** Trick or Treat Monster House se obtiene al completar tres series de seis figurines; las estufas de cada serie y la casa se añaden automáticamente y son gratuitas. Skeletal Reindeer se obtiene al dominar Frog's Breath; no se compra en tienda.
+5. **Decoración con función o restricciones:** Eiffel Tower y Onyx Obelisk aumentan popularidad máxima; Post Impressionist Painting y Sphinx incrementan paciencia; Dark Magic Water Tile es decoración no transitable que permite crear manchas de agua sin bloquear el paso central.
+6. **Re-ediciones:** las publicaciones de Wedding Week y Mystery Boxes vuelven a mostrar objetos anteriores. Se registran como reissue cuando el texto lo indica y no se afirma que sea la primera fecha de lanzamiento.
+
+## Hallazgo importante: imágenes de 2012 no recuperables
+
+La página oficial de despedida del 1 de mayo de 2012 conserva enlaces separados a cuatro láminas: Recipes, Collectible Item, Vintage Items y Decorations (incluye el equipo RC). La página de Trouble Makers del 19 de abril de 2012 conserva siete láminas: Recipes, Outdoor Items, Outfits, Collectible Item, Functional Items, Vintage Items, Guess the next theme y Decorational Items. Space Adventure (10 de abril) conserva seis láminas: Recipes, Outdoor Items, New Outfits, Vintage Items, Functional y Decorations. Easter (3 de abril) anuncia decoración y vintage items.
+
+Se intentó abrir las imágenes enlazadas desde WordPress; los enlaces redirigen de `triciaplayfish.files.wordpress.com` a `triciaplayfish.wordpress.com/wp-content/uploads/` y el proveedor devuelve error 500/no accesible. Tampoco se pudo descargar una imagen de prueba mediante el entorno de trabajo. Por ello:
+- las imágenes quedan registradas como evidencia visual existente pero no inspeccionable;
+- no se inventan nombres de objetos, collectible, vintage items ni miembros del equipo a partir del título de la lámina;
+- no se declara recuperado el contenido de esas láminas ni se adjuntan imágenes al repositorio.
+
+Referencias de páginas oficiales:
+- https://officialrestaurantcity.wordpress.com/2012/05/01/goodbye-party/
+- https://officialrestaurantcity.wordpress.com/2012/04/19/trouble-makers/
+- https://officialrestaurantcity.wordpress.com/2012/04/10/space-adventure/
+- https://officialrestaurantcity.wordpress.com/2012/04/03/happy-easter/
 
 ## Límites y pendientes
 
-- El blog oficial publica catálogos en imágenes que no se han transcrito completamente. Los nombres/categorías de varias imágenes y los assets originales no están disponibles en el texto recuperado.
-- No se recuperó el SWF de objetos, archivos BIN, sprite sheets ni inventario interno de IDs.
-- Las imágenes del post de despedida de mayo de 2012 (recetas, collectible, vintage items, decorations y equipo RC) no tienen OCR/transcripción textual completa; se conserva como pendiente.
-- Hay fechas de lanzamiento sin fecha final: no inferir duración de tienda.
-- Algunas publicaciones usan “$” para los ingresos de arcade; este registro mantiene notas de ambigüedad de etiqueta monetaria en vez de normalizar silenciosamente.
-- No se consolidan re-ediciones/reissues con primera publicación sin prueba.
-- No se declara completo el catálogo visual ni el catálogo de tienda 2009–2012.
+- No se cubrieron todos los posts visuales de todos los meses 2009–2012. Esta es una extracción selectiva, no una captura exhaustiva de cada tienda semanal.
+- La mayor parte de los catálogos de imagen no está transcrita en HTML; captions/alt text faltan o solo indican la categoría de la lámina.
+- No se recuperaron SWF, BIN, sprites, IDs internos, dimensiones, animaciones ni texturas.
+- No se dispone de procedencia/hash de assets originales porque no se recuperaron archivos binarios.
+- Algunos objetos se clasifican como funcionales porque el post los coloca en Functional tab, pero el efecto exacto no se describe; esos registros tienen evidencia parcial.
+- Las publicaciones usan ocasionalmente el símbolo "$" para tasas de arcade. El CSV conserva una nota de ambigüedad de etiqueta monetaria; validar contra capturas de UI antes de fijar el tipo de moneda.
+- Fechas sin plazo explícito permanecen como fecha de publicación o ventana aproximada; no se inventa fecha final.
+- No se declara completo el catálogo visual, la tienda ni la colección de recompensas.
 
 ## Fuentes oficiales revisadas
 
@@ -50,7 +68,11 @@ Archivo: `database/items/item_catalog_historical.csv`.
 - https://officialrestaurantcity.wordpress.com/2010/10/27/whats-halloween-without-a-little-mystery/
 - https://officialrestaurantcity.wordpress.com/2011/09/06/its-the-maggie-show/
 - https://officialrestaurantcity.wordpress.com/2011/12/
+- https://officialrestaurantcity.wordpress.com/2012/05/01/goodbye-party/
+- https://officialrestaurantcity.wordpress.com/2012/04/19/trouble-makers/
+- https://officialrestaurantcity.wordpress.com/2012/04/10/space-adventure/
+- https://officialrestaurantcity.wordpress.com/2012/04/03/happy-easter/
 
 ## Estado
 
-**PARCIAL — primera pasada de catálogo visual y objetos funcionales.** El ciclo no se cierra como catálogo exhaustivo: faltan imágenes de 2012, posts visuales de otros meses, nombres individuales de coleccionables, atributos de numerosos objetos y recuperación de assets originales.
+**PARCIAL — extracción selectiva documentada.** Se cerró la primera pasada de posts seleccionados y se registraron explícitamente los límites de recuperación de imágenes de 2012. El ciclo general de catálogo visual no puede darse por terminado: faltan publicaciones semanales no transcritas, catálogos de imágenes inaccesibles, metadatos de assets y archivos originales.

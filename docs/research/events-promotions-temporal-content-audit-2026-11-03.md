@@ -286,3 +286,24 @@ El CSV pasó de 111 a **122 registros** (+11 IDs únicos). Además se amplió la
 
 ### Estado
 122 registros. El archivo oficial de 2009 comienza en junio y se inspeccionaron junio-agosto para distinguir lanzamientos permanentes de promociones temporales. La cobertura general del bloque sigue parcial porque todavía hay posts mensuales, tags, imágenes y fuentes de comunidad por revisar.
+
+
+## 22. Décima ampliación: foto social 2009 y temas de Halloween 2010 (2026-11-03)
+
+El CSV pasó de 122 a **126 registros** (+4 IDs). Se amplió además el detalle de Gothic Nightclub (6 oct. 2010).
+
+### Hallazgos nuevos
+- **29 jun. 2009:** lanzamiento de la función para fotografiar restaurantes y publicar las imágenes en Facebook.
+- **6 oct. 2010:** se amplió el registro Gothic Nightclub con Figsaw Game (1.200 monedas/6 h), Sadacocoa Well (servicio de bebidas 20% más rápido en la oferta de sábado a lunes) y las recetas Coffee Bar Blood Orange Juice/Millionaire Shortbread.
+- **13 oct. 2010:** Transylvania Halloween theme, separado del Gothic Nightclub y del cierre de Halloween.
+- **26 oct. 2010:** Trick or Treat final Halloween week; Halloween Arcade (750 monedas/6 h) solo viernes por 24 h; Spooky Organ (1.500 monedas/6 h) sábado-lunes; recetas ganadoras del Boo-licious contest. Mystery Boxes siguen en su fila propia para no duplicar el ciclo de colección.
+- **3 nov. 2010:** Magic, Mystery and Mayhem / School of Wizardry; Mirror of Gluttony (1.500 monedas/4 h, se rompe tras 15 usos).
+
+### Fuentes oficiales
+- Photo feature (29 jun. 2009): https://officialrestaurantcity.wordpress.com/2009/06/
+- Halloween tag archive (Gothic, Transylvania, Trick or Treat): https://officialrestaurantcity.wordpress.com/tag/halloween/
+- Trick or Treat (26 oct. 2010): https://officialrestaurantcity.wordpress.com/tag/trick-or-treat/
+- Magic Mystery and Mayhem (3 nov. 2010): https://officialrestaurantcity.wordpress.com/tag/restaurant-city-blog/
+
+### Estado
+126 registros; la cobertura del archivo oficial mejora, pero el bloque no se declara completo hasta revisar tags temáticos y verificar que no falten ventanas de recetas, Sunday Specials o promociones de canales externos.

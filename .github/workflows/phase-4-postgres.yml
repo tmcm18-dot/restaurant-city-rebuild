@@ -10,7 +10,6 @@ on:
       - "database/migrations/phase-4-apply.sh"
       - "database/tests/phase-4-runtime-smoke.sql"
       - "reconstruction/server/**"
-      - "database/**"
       - ".github/workflows/phase-4-postgres.yml"
   workflow_dispatch:
 

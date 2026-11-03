@@ -82,7 +82,7 @@ La Etapa 5 continúa ABIERTA. No se declara paridad histórica ni readiness de p
 
 ## Revisión de 5.5 y 5.6 — 2026-11-03
 
-- **5.5 — staging histórico validado; promoción canónica parcial:** se reutilizó la pipeline de staging reproducible. Workflow [41725867184](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41725867184) pasó con 29 CSV, 1.658 filas, 1.658 registros de evidencia, 77 recetas, 61 ingredientes y 222 relaciones canónicas. Ver [hito de staging 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md). Los catálogos de objetos, eventos, construcción, avatar, economía, estaciones, social, comunicación y audio siguen en staging/evidencia; faltan sus promociones canónicas y reconciliación.
+- **5.5 — staging histórico validado; promoción canónica parcial:** se reutilizó la pipeline de staging reproducible. Workflow [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727510306) pasó con 29 CSV, 1.658 filas, 1.658 registros de evidencia, 77 recetas, 61 ingredientes, 222 relaciones y promoción canónica adicional de 219 objetos + 219 versiones + 219 vínculos de evidencia, reconciliación passed. Ver [hito de staging 5.5](../research/phase-5-block-5.5-staging-milestone-2026-11-03.md). Los catálogos de objetos, eventos, construcción, avatar, economía, estaciones, social, comunicación y audio siguen en staging/evidencia; faltan sus promociones canónicas y reconciliación.
 - **5.6 — prototipo PixiJS creado y build multipágina validado:** `reconstruction/client/pixi-prototype.html` y `pixi-prototype.mjs` muestran una escena isométrica con placeholders y cargas seleccionables de 500/1.000/2.000 objetos. Build Vite + PixiJS 8 y suite de 46 pruebas pasaron en [workflow 41726023515](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41726023515). Ver [decisión preliminar Phaser/PixiJS](phase-5-renderer-decision.md). No se declara el renderer definitivo hasta completar benchmark reproducible y pruebas de navegador.
 - **5.7 — pendiente:** rate limiting/anti-abuso, despliegue HTTPS, gestión de cuentas, backups/restore, HA, carga y observabilidad.
 
@@ -96,3 +96,8 @@ La Etapa 5 sigue ABIERTA. La autenticación remota mínima 5.1 está cerrada; es
 - Ver [hitos 5.7](../research/phase-5-block-5.7-auth-hardening-milestone-2026-11-03.md).
 
 5.7 sigue abierto: falta rate limiting de endpoints de juego, retención/limpieza de buckets, IP confiable detrás de proxy, gestión/recuperación de cuentas, TLS y despliegue real, backup remoto cifrado/PITR, pruebas RPO/RTO, HA, carga, observabilidad y alertas.
+
+
+### 5.5 — promoción canónica de objetos
+
+El workflow [41727510306](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41727510306) ejecutó `scripts/phase5_promote_item_catalog.py` sobre PostgreSQL limpio y validó 219 `rc2.items`, 219 `rc2.item_versions` bajo `unknown-historical-build`, 219 vínculos de evidencia y una reconciliación `passed`. Las clasificaciones de familia se marcan como regla provisional; campos no documentados (precio, unlock, footprint, rotación) permanecen NULL. 5.5 continúa con los demás catálogos.

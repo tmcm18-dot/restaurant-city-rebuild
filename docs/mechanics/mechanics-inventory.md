@@ -74,3 +74,10 @@ Estado: parcial. Ciclos del blog oficial y fuentes externas recuperables cerrado
 Expediente: [`item-catalog-visual-assets-audit-2026-11-03.md`](../research/item-catalog-visual-assets-audit-2026-11-03.md). Datos: [`item_catalog_historical.csv`](../../database/items/item_catalog_historical.csv).
 
 Estado: parcial. Extracción selectiva de 219 objetos y recompensas desde publicaciones oficiales Playfish, con funciones cuantificadas cuando están documentadas. Se distinguen artículos de tienda, regalos, estaciones, coleccionables y recompensas por dominio de recetas. No se han recuperado los SWF/BIN ni las imágenes originales en calidad de assets; tampoco se transcribió por completo el catálogo visual de 2012. No usar este catálogo como inventario completo.
+
+
+## Investigación de construcción y distribución
+
+Expediente: [`restaurant-layout-construction-audit-2026-11-03.md`](../research/restaurant-layout-construction-audit-2026-11-03.md). Datos estructurados: [`interior_dimensions_historical.csv`](../../database/construction/interior_dimensions_historical.csv), [`outdoor_expansions_historical.csv`](../../database/construction/outdoor_expansions_historical.csv) y [`construction_placement_rules_historical.csv`](../../database/construction/construction_placement_rules_historical.csv).
+
+Estado: parcial. Playfish confirma tres layouts guardados, expansión exterior y tileado posterior, stacking de un lote específico y giro de un objeto concreto. Las dimensiones por nivel y los requisitos/precios de expansión difieren entre Gamezebo y Wiki; huellas, pivotes, colisiones y rotación general siguen pendientes.

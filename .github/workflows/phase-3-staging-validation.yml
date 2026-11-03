@@ -282,6 +282,36 @@ jobs:
                   AND reconciliation_status='passed') <> 1 THEN
               RAISE EXCEPTION 'communication feature reconciliation did not pass';
             END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='audio_music_interface') <> 21 THEN
+              RAISE EXCEPTION 'audio feature definition count is not 21';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='maintenance_repairs') <> 15 THEN
+              RAISE EXCEPTION 'maintenance feature definition count is not 15';
+            END IF;
+            IF (SELECT count(*) FROM rc2.config_parameter_definitions cpd
+                JOIN rc2.config_namespaces cn ON cn.id=cpd.namespace_id
+                WHERE cn.namespace_key='photo_capture') <> 14 THEN
+              RAISE EXCEPTION 'photo capture feature definition count is not 14';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-feature-set:audio_music_interface:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'audio feature reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-feature-set:maintenance_repairs:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'maintenance feature reconciliation did not pass';
+            END IF;
+            IF (SELECT count(*) FROM rc2.data_reconciliation_runs
+                WHERE reconciliation_key LIKE 'phase5-feature-set:photo_capture:%'
+                  AND reconciliation_status='passed') <> 1 THEN
+              RAISE EXCEPTION 'photo capture feature reconciliation did not pass';
+            END IF;
             IF (SELECT count(*) FROM rc2.evidence_links
                 WHERE entity_type='config_parameter_definition' AND relation='supports'
                   AND entity_id IN (SELECT cpd.id FROM rc2.config_parameter_definitions cpd

@@ -64,3 +64,6 @@ Se creó el registro [`conversation-recovery-register-2026-11-02.md`](conversati
 
 
 - **Estaciones funcionales y progresión por recetas:** auditoría [special-stations-audit-2026-11-03.md](special-stations-audit-2026-11-03.md), datos [special_stations_historical.csv](../../database/items/special_stations_historical.csv). Fuentes oficiales confirman desbloqueos y mejoras de varias estaciones; Pizzeria y algunas cadenas de recetas permanecen parciales. Datos comunitarios de Candy Shop no se elevan a oficiales.
+
+
+- **Niveles de recetas y recompensas de dominio:** auditoría recipe-mastery-progression-audit-2026-11-03.md, datos recipe_mastery_progression_historical.csv. Playfish confirma Cookbooks, boosts y premio de velocidad del 50% por libro completo; 21 requisitos de nivel 10 proceden de páginas Wiki individuales. Escalas GP de Gamezebo y Wiki están en conflicto. Cobertura parcial; niveles 2–9 y catálogo completo pendientes.

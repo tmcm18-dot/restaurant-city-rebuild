@@ -19,6 +19,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Install client renderer dependencies
+        working-directory: reconstruction/client
+        run: npm install --no-package-lock
+      - name: Build remote and PixiJS browser pages
+        working-directory: reconstruction/client
+        run: npm run build
       - name: Syntax check
         working-directory: reconstruction/core
         run: npm run check

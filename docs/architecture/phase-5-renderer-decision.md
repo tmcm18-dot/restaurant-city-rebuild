@@ -57,3 +57,10 @@ No se declara todavía selección definitiva. La decisión se confirma únicamen
 - Ambos ofrecen cargas de 500, 1.000 y 2.000 placeholders, misma grilla y coordenadas de escena, FPS aproximado y frame p95.
 - Vite produce builds multipágina de cliente remoto, PixiJS y Canvas. No se registran números de benchmark en CI porque el rendimiento debe medirse en el mismo navegador/dispositivo de referencia.
 - Phaser permanece como candidato documental, sin tercer prototipo ejecutable todavía.
+
+
+## Tercer prototipo — Phaser 4
+
+Se agregó `reconstruction/client/phaser-prototype.html` y `phaser-prototype.mjs`, con la misma grilla isométrica, placeholders, cargas de 500/1.000/2.000 entidades, orden de profundidad, entrada de puntero y métricas de frame time que los prototipos existentes. Vite incluye la página en el build multipágina.
+
+El build de cliente pasó en [workflow 41732452966](https://github.com/tmcm18-dot/restaurant-city-rebuild/actions/runs/41732452966). Esto valida integración y compilación, no rendimiento medido ni estabilidad real del navegador. Los tres prototipos siguen siendo spikes visuales; la elección PixiJS continúa siendo preliminar hasta benchmark controlado y QA en dispositivos de referencia.

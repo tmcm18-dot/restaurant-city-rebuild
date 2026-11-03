@@ -1,0 +1,51 @@
+name: Phase 2 PostgreSQL validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'database/schema/**'
+      - 'database/migrations/**'
+      - 'database/tests/**'
+      - '.github/workflows/phase-2-postgres-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-schema:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: restaurant_city
+          POSTGRES_USER: rc_test
+          POSTGRES_PASSWORD: rc_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rc_test -d restaurant_city"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://rc_test:rc_test@localhost:5432/restaurant_city
+      PHASE2_VALIDATION_LOG: artifacts/phase-2-postgres-validation.log
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply all Phase 2 schemas and run assertions
+        run: bash database/migrations/phase-2-apply.sh
+      - name: Upload PostgreSQL validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-postgres-validation-log
+          path: artifacts/phase-2-postgres-validation.log
+          if-no-files-found: warn

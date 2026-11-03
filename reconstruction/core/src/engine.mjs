@@ -2,6 +2,8 @@
  * Independent Restaurant City reconstruction core.
  * Proposed rules for the new implementation, not recovered Playfish source.
  */
+import {findPath} from "./navigation.mjs";
+
 export function createRestaurant(config = {}) {
   const width = integer(config.width ?? 12, "width", 1);
   const height = integer(config.height ?? 12, "height", 1);
@@ -71,12 +73,30 @@ export function addIngredientStock(state, id, ingredientKey, quantity) {
     return true;
   });
 }
+function findSpawnPosition(state) {
+  const occupied = new Set(state.furniture.flatMap((item) => item.cells));
+  for (const customer of state.customers) {
+    if (customer.position && !["departed","rejected"].includes(customer.status)) {
+      occupied.add(customer.position.x + "," + customer.position.y);
+    }
+  }
+  for (let y=0; y<state.config.height; y++) {
+    for (let x=0; x<state.config.width; x++) {
+      if (!occupied.has(x + "," + y)) return {x,y};
+    }
+  }
+  return null;
+}
 export function admitCustomer(state, id, customer = {}) {
   return command(state, id, (n) => {
     if (n.status !== "open") return "restaurant_not_open";
     const active = n.customers.filter((c) => !["departed","rejected"].includes(c.status)).length;
     if (active >= n.config.capacity) return "restaurant_at_capacity";
-    n.customers.push({ id:n.nextIds.customer++, externalKey:customer.externalKey ?? null, status:"waiting", arrivedAtTick:n.tick, seatKey:null, satisfaction:null });
+    const position = findSpawnPosition(n);
+    if (!position) return "no_spawn_cell";
+    n.customers.push({ id:n.nextIds.customer++, externalKey:customer.externalKey ?? null,
+      status:"waiting", arrivedAtTick:n.tick, seatKey:null, satisfaction:null,
+      position, destination:null, movementState:"idle", movementFailure:null });
     return true;
   });
 }
@@ -89,6 +109,52 @@ export function seatCustomer(state, id, customerId, seatKey) {
     if (n.customers.some((x)=>x.seatKey===seatKey && x.status==="seated")) return "seat_occupied";
     c.status="seated"; c.seatKey=seatKey; return true;
   });
+}
+export function setCustomerDestination(state, id, customerId, destination) {
+  return command(state, id, (n) => {
+    const customer=n.customers.find((item)=>item.id===customerId);
+    if (!customer) return "customer_not_found";
+    if (!["waiting","walking"].includes(customer.status)) return "customer_not_available_for_movement";
+    const x=integer(destination?.x,"destination.x"), y=integer(destination?.y,"destination.y");
+    if (x>=n.config.width || y>=n.config.height) return "destination_outside_restaurant_bounds";
+    const blocked=n.furniture.flatMap((item)=>item.cells.map((cell)=>{const [cx,cy]=cell.split(",").map(Number);return {x:cx,y:cy};}));
+    for (const other of n.customers) {
+      if (other.id!==customerId && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    }
+    const path=findPath({width:n.config.width,height:n.config.height,start:customer.position,goal:{x,y},blocked});
+    if (!path) return "route_unavailable";
+    customer.destination={x,y};
+    customer.status="walking";
+    customer.movementState="walking";
+    customer.movementFailure=null;
+    return true;
+  });
+}
+function advanceCustomerMovement(state) {
+  const moving=state.customers.filter((customer)=>customer.status==="walking" && customer.destination)
+    .sort((a,b)=>a.id-b.id);
+  for (const customer of moving) {
+    const blocked=state.furniture.flatMap((item)=>item.cells.map((cell)=>{const [x,y]=cell.split(",").map(Number);return {x,y};}));
+    for (const other of state.customers) {
+      if (other.id!==customer.id && other.position && !["departed","rejected"].includes(other.status)) blocked.push(other.position);
+    }
+    const path=findPath({width:state.config.width,height:state.config.height,start:customer.position,goal:customer.destination,blocked});
+    if (!path) {
+      customer.status="waiting"; customer.destination=null;
+      customer.movementState="blocked"; customer.movementFailure="route_unavailable";
+      continue;
+    }
+    if (path.length===1) {
+      customer.status="waiting"; customer.destination=null;
+      customer.movementState="arrived"; customer.movementFailure=null;
+      continue;
+    }
+    customer.position=path[1];
+    if (path.length===2) {
+      customer.status="waiting"; customer.destination=null;
+      customer.movementState="arrived"; customer.movementFailure=null;
+    }
+  }
 }
 export function createOrder(state, id, customerId, recipe) {
   return command(state, id, (n) => {
@@ -118,8 +184,12 @@ export function startPreparation(state, id, orderId) {
 export function advanceSimulation(state, id, ticks=1) {
   return command(state, id, (n) => {
     if (n.status!=="open") return "restaurant_not_open";
-    integer(ticks,"ticks",1); n.tick+=ticks;
-    for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
+    integer(ticks,"ticks",1);
+    for (let step=0; step<ticks; step++) {
+      n.tick++;
+      for (const o of n.orders) if (o.status==="preparing" && o.readyAtTick<=n.tick) o.status="ready";
+      advanceCustomerMovement(n);
+    }
     return true;
   });
 }
@@ -149,6 +219,6 @@ export function settleCustomer(state, id, customerId, satisfaction=null) {
 }
 export function inspectRestaurant(state) {
   return {status:state.status,tick:state.tick,wallet:state.wallet,inventory:{...state.inventory},
-    furnitureCount:state.furniture.length,customers:state.customers.map(({id,status,seatKey})=>({id,status,seatKey})),
+    furnitureCount:state.furniture.length,customers:state.customers.map(({id,status,seatKey,position,destination,movementState,movementFailure})=>({id,status,seatKey,position,destination,movementState,movementFailure})),
     orders:state.orders.map(({id,customerId,recipeKey,status})=>({id,customerId,recipeKey,status})),ledgerEntries:state.ledger.length};
 }

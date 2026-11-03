@@ -32,6 +32,7 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const command=async(commandId,type,payload)=>call("/v1/sessions/"+id+"/commands","POST",{commandId,type,payload});
     assert.equal((await command("stock-1","ADD_INGREDIENT_STOCK",{ingredientKey:"tomato",quantity:2})).status,200);
     assert.equal((await command("layout-1","PLACE_FURNITURE",{item:{key:"table",category:"table",width:1,height:1,seats:[{key:"north",access:{x:0,y:-1}}]},position:{x:1,y:1}})).status,200);
+    assert.equal((await command("station-1","PLACE_FURNITURE",{item:{key:"kitchen-station",category:"station",stationType:"kitchen",stationCapacity:1,width:1,height:1},position:{x:3,y:3}})).status,200);
     assert.equal((await command("exit-1","CONFIGURE_RESTAURANT_EXIT",{point:{x:11,y:11}})).status,200);
     assert.equal((await command("hire-1","HIRE_EMPLOYEE",{employee:{role:"waiter"}})).status,200);
     assert.equal((await command("task-1","QUEUE_EMPLOYEE_TASK",{task:{type:"serve",requiredRole:"waiter",destination:{x:10,y:10},durationTicks:2,priority:3}})).status,200);
@@ -56,7 +57,11 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     assert.equal((await command("order-1","CREATE_ORDER",{customerId,recipe:profile.recipes[0]})).status,200);
     const orderId=(await call("/v1/sessions/"+id)).body.state.orders[0].id;
     assert.equal((await command("prep-1","START_PREPARATION",{orderId})).status,200);
+    let preparingState=(await call("/v1/sessions/"+id)).body.state;
+    assert.deepEqual(preparingState.furniture.find(item=>item.category==="station").activeOrderIds,[orderId]);
     assert.equal((await command("tick-1","ADVANCE_SIMULATION",{ticks:2})).status,200);
+    let readyState=(await call("/v1/sessions/"+id)).body.state;
+    assert.deepEqual(readyState.furniture.find(item=>item.category==="station").activeOrderIds,[]);
     assert.equal((await command("serve-1","SERVE_ORDER",{orderId})).status,200);
     assert.equal((await command("settle-1","SETTLE_CUSTOMER",{customerId,satisfaction:80})).status,200);
     const settled=await call("/v1/sessions/"+id);
@@ -78,11 +83,11 @@ test("authenticated API persists a complete idempotent restaurant cycle",async()
     const afterRestart=await call("/v1/sessions/"+id);
     assert.equal(afterRestart.status,200);
     assert.equal(afterRestart.body.state.wallet,profile.recipes[0].price);
-    assert.equal(afterRestart.body.version,19);
+    assert.equal(afterRestart.body.version,20);
     assert.equal(afterRestart.body.status,"closed");
     const counts=await pool.query("SELECT (SELECT count(*) FROM rc2.runtime_command_receipts WHERE session_id=$1) AS receipts,(SELECT count(*) FROM rc2.runtime_domain_events WHERE session_id=$1) AS events",[id]);
-    assert.equal(Number(counts.rows[0].receipts),20);
-    assert.equal(Number(counts.rows[0].events),19);
+    assert.equal(Number(counts.rows[0].receipts),21);
+    assert.equal(Number(counts.rows[0].events),20);
   }finally{
     await close(server);
     await pool.end();

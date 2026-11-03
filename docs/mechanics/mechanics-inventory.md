@@ -19,7 +19,7 @@ Este inventario reúne sistemas reportados en fuentes secundarias y comunitarias
 | Gourmet King | aparición, selección de premio y publicación social | Parcial: anuncio oficial del 2009-12-01 confirma publicación compartida y que el descubridor no reclama su propio post; frecuencia y expiración pendientes. |
 | Decoración | colocación, rotación, espacio y efectos | Provisional |
 | Premios | logros, hitos y recompensas | Provisional |
-| Eventos | contenido temporal y campañas | Parcial: 135 registros con recetas limitadas, colecciones, desafíos, temas semanales, lanzamientos de estaciones y funciones, objetos estacionales, concursos, transiciones monetarias y promociones cruzadas; cobertura mensual 2009–2012 incompleta |
+| Eventos | contenido temporal y campañas | Parcial: 135 registros; pasada mensual y por etiquetas del blog oficial (jun. 2009–may. 2012) completada; faltan imágenes no transcritas, newsletters, FAQs/foros y promociones exclusivas de fan page |
 | Arcade | minijuegos y recompensas | Parcial: 1 moneda por uso en anuncio 2009; acumulación temporizada offline desde 2010; ingresos de objetos clasificados por evidencia |
 | Ganancias offline | acumulación, límites y cálculo | Parcial: Playfish anunció tope de hasta 7.000 monedas en febrero 2010 y máquinas offline en mayo 2010; fórmula posterior pendiente |
 | Cámara/álbum | captura y publicación social | Provisional |
@@ -65,4 +65,4 @@ Estado: parcial. Food Quiz: pregunta diaria, tres opciones, diez segundos y un i
 
 Expediente: [`events-promotions-temporal-content-audit-2026-11-03.md`](../research/events-promotions-temporal-content-audit-2026-11-03.md). Datos: [`events_promotions_historical.csv`](../../database/events/events_promotions_historical.csv).
 
-Estado: parcial. Se distingue entre recetas que deben aprenderse antes de vencer, artículos de tienda con ventana temporal, colecciones, desafíos, funciones sociales, concursos externos y promociones cruzadas. La regla de persistencia de recetas aprendidas está documentada; la cobertura de eventos y campañas de 2009–2012 no es exhaustiva.
+Estado: parcial. Pasada del blog oficial completada; la reconstrucción global sigue abierta por imágenes no transcritas, newsletters, FAQs/foros y promociones de fan page sin archivo completo. Se distingue entre recetas que deben aprenderse antes de vencer, artículos de tienda con ventana temporal, colecciones, desafíos, funciones sociales, concursos externos y promociones cruzadas.

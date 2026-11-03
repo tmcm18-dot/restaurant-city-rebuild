@@ -422,3 +422,62 @@ La pasada de blog oficial queda **completada**. El bloque global de eventos/prom
 5. Los posts comunitarios, concursos externos y versiones por región/build pueden añadir ventanas o condiciones que no aparecen en el anuncio oficial.
 
 Por lo tanto, queda cerrado el subbloque solicitado de **búsqueda mensual y por etiquetas del blog oficial**, pero no se declara final la reconstrucción de todos los eventos y promociones de Restaurant City.
+
+
+## 29. Ciclo de recuperación externa: newsletters, fan page y FAQs comunitarias (2026-11-03)
+
+### A. Regalos de fan page recuperados mediante archivo contemporáneo
+El CSV pasó de 135 a **141 registros** (+6 IDs). Se documentaron promociones que no estaban individualizadas:
+- 25 ene. 2010: Chocolate gratis junto al lanzamiento de Chocolate Chip Cookies.
+- 4 mar. 2010: Pumpkin y 500 coins para fans durante Rock Cafe; se reporta un bonus adicional por likes.
+- 20–21 abr. 2010: Salmon gratis durante 24h antes de Salmon Surprise.
+- 9–10 may. 2010: Wasabi gratis durante 24h para impulsar Sushi Bar/Salmon Sashimi.
+- 10 may. 2010: Sugar gratis por unas 20 horas para Drink Me Potion.
+- 13–14 oct. 2010: Goth Club Waiter, Almond, 5.000 coins, Chili, Garlic y 9.000 coins; una segunda oferta de Almond. Varios enlaces expiraban en 24h.
+- 8 mar. 2011: el post oficial de Ireland Euro Trip también regala Ham; se añadió a la fila existente, no se creó un duplicado.
+- 29 mar. 2010: la recopilación de seis regalos (Chicken, Chili, 500 coins, Chocolate Bunny, Orange y Cheese) ya estaba en el CSV; no se duplicó.
+
+Fuentes contemporáneas:
+- AOL 25 ene.: https://www.aol.com/2010/01/25/c-is-for-cookie-restaurant-city-adds-chocolate-chip-cookies-to/
+- AOL 4 mar.: https://www.aol.com/2010/03/04/restaurant-citys-fan-freebies-of-the-day-500-coins-and-a-pumpk/
+- AOL 20 abr.: https://www.aol.com/news/2010-04-20-restaurant-city-free-salmon-ingredient-for-tomorrows-salmon-su.html
+- AOL 9 may.: https://www.aol.com/news/2010-05-09-get-free-wasabi-for-being-a-fan-of-restaurant-city.html
+- AOL 10 may.: https://www.aol.com/news/2010-05-10-restaurant-city-shrink-your-customers-with-drink-me-potion-re.html
+- AOL 14 oct.: https://www.aol.com/news/2010-10-14-restaurant-city-colossal-coin-giveaway-offers-14-000-coins-and.html
+- Playfish official Ireland 8 mar.: https://officialrestaurantcity.wordpress.com/category/weekly-updates/
+
+### B. Newsletter: evidencia funcional y límites de recuperación
+- Gamezebo documenta que The Restaurant City Times era un newsletter semanal, visible al abrir el juego y accesible desde el mailbox; se utilizaba para recordar objetos especiales y cambios.
+- Los posts oficiales del 9 feb. 2011 y 29 mar. 2011 dicen expresamente que el newsletter semanal entregaba un Heart Candy gratis y la lista de ingredientes del Sunday Special, respectivamente.
+- El post oficial de Smoothie Station (28 abr. 2011) confirma que Bean and Mushroom Noodles estaba disponible solo 24h GMT el domingo y que sus ingredientes se enviaban por email.
+- No se recuperó una colección verificable de emails completos ni adjuntos/listas de ingredientes. No se deben inventar recetas, ingredientes ni horarios a partir del nombre de la newsletter.
+
+Fuentes:
+- Gamezebo: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/
+- Official Valentine 2011: https://officialrestaurantcity.wordpress.com/2011/02/
+- Official Smoothie Station: https://officialrestaurantcity.wordpress.com/author/chorna/
+- Official Airport Week: https://officialrestaurantcity.wordpress.com/category/weekly-updates/
+
+### C. FAQs y foros: material preservado
+- Se localizó una FAQ española comunitaria que enlaza el foro oficial Playfish y compila mecánicas de ingredientes, quiz, Gourmet King, regalos, fan page y emails. Es una traducción/compilación de comunidad, no una FAQ primaria de Playfish.
+- La FAQ indica: hasta 3 ingredientes por racha diaria; un ingrediente por quiz correcto; regalos de amigos; crates con intercambio/publicación; fan page y algunos emails; ingrediente por primera visita a cada amigo; ingredientes del mercado; mecanismos de intercambio y bloqueo.
+- Gamezebo confirma de forma independiente newsletter semanal en el mailbox, quiz de 10 segundos, un ingrediente aleatorio por respuesta correcta y espera de 24h para siguiente quiz.
+- La FAQ española contiene cifras/afirmaciones de otras versiones o épocas (por ejemplo, máximo de 11 empleados y popularidad 50–90). No se incorporan automáticamente a mecánicas ya auditadas y no se usan como evidencia de eventos.
+- Los enlaces históricos a foros forum.playfish.com y playfi.sh de Smoothie Station, Ireland, Airport Week y challenges fueron encontrados en publicaciones oficiales, pero la apertura actual falla (cache miss/redirect no recuperable). Los detalles internos de los FAQs de esos retos permanecen no recuperados.
+
+Fuentes:
+- FAQ comunitaria española: https://es-restaurantcity.blogspot.com/p/preguntas-frecuentes-de-restaurant-city.html
+- Gamezebo: https://www.gamezebo.com/walkthroughs/restaurant-city-walkthrough/
+- Official User Generated Content (20 nov. 2010): https://officialrestaurantcity.wordpress.com/category/user-generated-content/
+- Official Smoothie Station/forum links: https://officialrestaurantcity.wordpress.com/author/chorna/
+- Official Pizzeria/Euro Trip/forum links: https://officialrestaurantcity.wordpress.com/tag/pizzeria/
+
+### D. Clasificación de evidencia
+- Playfish official posts: primary.
+- AOL Games reports from 2010: secondary contemporary reports of links published by the official fan page; the original Facebook claim endpoints are mostly dead, so mark secondary_contemporary, not primary.
+- Gamezebo: secondary contemporary guide.
+- Spanish FAQ: community translation/compilation, provisional for disputed mechanics.
+- Forum links inaccessible today: existence of FAQ confirmed by official link, contents not recovered.
+
+### E. Estado de este ciclo
+Se recuperaron siete promociones/gifts individualizados (seis nuevas filas y un regalo añadido a una fila existente), newsletter workflow and community FAQ evidence. No newsletter email corpus or full Playfish challenge FAQ archive was recovered. Este ciclo de búsqueda externa queda documentado como **parcial con límites de archivo**, no como catálogo total de regalos ni recetas dominicales.

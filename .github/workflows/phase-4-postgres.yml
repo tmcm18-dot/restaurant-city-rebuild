@@ -63,3 +63,5 @@ jobs:
         run: |
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c "CREATE DATABASE restaurant_city_restore_test"
           bash database/ops/backup-restore-smoke.sh
+      - name: Verify PostgreSQL point-in-time recovery
+        run: bash database/ops/pitr-smoke.sh

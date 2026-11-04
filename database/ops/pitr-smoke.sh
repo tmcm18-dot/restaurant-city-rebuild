@@ -28,18 +28,19 @@ for _ in $(seq 1 60); do
 done
 docker exec "$SOURCE" pg_isready -U postgres >/dev/null
 
-docker exec "$SOURCE" pg_basebackup -h 127.0.0.1 -U postgres -D /backup -X stream -c fast
+docker exec -e PGPASSWORD=pitr_test "$SOURCE" pg_basebackup -h 127.0.0.1 -U postgres -D /backup -X stream -c fast
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "CREATE TABLE pitr_probe (event text PRIMARY KEY)"
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "INSERT INTO pitr_probe VALUES ('before_target')"
 TARGET="$(docker exec "$SOURCE" psql -U postgres -X -A -t -c "SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US')")"
 sleep 2
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "INSERT INTO pitr_probe VALUES ('after_target')"
+ARCHIVED_BEFORE="$(docker exec "$SOURCE" psql -U postgres -X -A -t -c "SELECT archived_count FROM pg_stat_archiver" | tr -d '[:space:]')"
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "SELECT pg_switch_wal()"
 
 ARCHIVED=0
 for _ in $(seq 1 60); do
   ARCHIVED="$(docker exec "$SOURCE" psql -U postgres -X -A -t -c "SELECT archived_count FROM pg_stat_archiver" | tr -d '[:space:]')"
-  [[ "${ARCHIVED:-0}" =~ ^[0-9]+$ ]] && (( ARCHIVED > 0 )) && break
+  [[ "${ARCHIVED:-0}" =~ ^[0-9]+$ ]] && (( ARCHIVED > ARCHIVED_BEFORE )) && break
   sleep 1
 done
 if [[ ! "${ARCHIVED:-0}" =~ ^[0-9]+$ ]] || (( ARCHIVED < 1 )); then
@@ -53,7 +54,7 @@ cp -a "$ROOT/base/." "$ROOT/restore/"
 touch "$ROOT/restore/recovery.signal"
 cat >> "$ROOT/restore/postgresql.auto.conf" <<EOF
 restore_command = 'cp /wal/%f %p'
-recovery_target_time = '$TARGET+00'
+recovery_target_time = '$TARGET'
 recovery_target_inclusive = 'true'
 recovery_target_action = 'promote'
 EOF

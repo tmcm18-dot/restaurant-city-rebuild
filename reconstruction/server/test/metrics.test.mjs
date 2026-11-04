@@ -19,7 +19,7 @@ test("protected Prometheus metrics expose bounded route labels and HTTP latency"
   const body=await metrics.text();
   assert.match(body,/rc_http_requests_total\{method="GET",route="\/health",status="200"\} 1/);
   assert.match(body,/rc_http_requests_total\{method="GET",route="\/metrics",status="401"\} 1/);
-  assert.match(body,/rc_http_requests_total\{method="GET",route="\/v1\/sessions",status="401"\} 1/);
+  assert.match(body,/rc_http_requests_total\{method="GET",route="\/v1\/sessions\/:id",status="401"\} 1/);
   assert.match(body,/rc_http_request_duration_seconds_count\{method="GET",route="\/health"\} 1/);
   assert.match(body,/rc_http_requests_in_flight 1/);
   assert.match(body,/rc_process_uptime_seconds/);

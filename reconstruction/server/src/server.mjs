@@ -167,8 +167,8 @@ function metricRoute(pathname){
  if(pathname==="/health"||pathname==="/ready"||pathname==="/metrics")return pathname;
  if(pathname==="/auth/login"||pathname==="/auth/me"||pathname==="/auth/logout")return pathname;
  if(pathname==="/v1/sessions")return pathname;
- if(/^\\/v1\\/sessions\\/\\d+\\/commands$/.test(pathname))return "/v1/sessions/:id/commands";
- if(/^\\/v1\\/sessions\\/\\d+$/.test(pathname))return "/v1/sessions/:id";
+ if(/^\/v1\/sessions\/\d+\/commands$/.test(pathname))return "/v1/sessions/:id/commands";
+ if(/^\/v1\/sessions\/\d+$/.test(pathname))return "/v1/sessions/:id";
  return "/other";
 }
 function prometheusMetrics(requests,durations,inFlight){
@@ -200,7 +200,7 @@ function prometheusMetrics(requests,durations,inFlight){
  lines.push("# HELP rc_process_uptime_seconds Process uptime in seconds.");
  lines.push("# TYPE rc_process_uptime_seconds gauge");
  lines.push(`rc_process_uptime_seconds ${process.uptime().toFixed(3)}`);
- return lines.join("\\n")+"\\n";
+ return lines.join("\n")+"\n";
 }
 export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.env.RC_ALLOWED_ORIGINS??"http://localhost:3000").split(",").map(value=>value.trim()).filter(Boolean),cookieSecure=process.env.RC_COOKIE_SECURE!=="false",sessionTtlSeconds=60*60*24*7,trustedProxyIps=(process.env.RC_TRUSTED_PROXY_IPS??"").split(",").map(value=>value.trim()).filter(Boolean)}){
  if(!pool)throw new TypeError("pool_required");

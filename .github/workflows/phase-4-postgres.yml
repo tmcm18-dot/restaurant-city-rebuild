@@ -57,6 +57,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y age
       - name: Verify backup encryption and decryption roundtrip
         run: bash database/ops/age-encryption-smoke.sh
+      - name: Validate backup operation scripts
+        run: bash -n database/ops/backup-encrypted-remote.sh database/ops/verify-encrypted-remote.sh database/ops/backup-retention.sh database/ops/pitr-smoke.sh
       - name: Verify logical backup and restore
         env:
           RESTORE_DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_restore_test

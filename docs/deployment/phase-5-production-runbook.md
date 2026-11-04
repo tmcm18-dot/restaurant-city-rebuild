@@ -54,7 +54,17 @@ Comprobaciones:
 
 El volumen `postgres_data` persiste la base; `caddy_data` y `caddy_config` conservan certificados y configuración. Los volúmenes locales no son backups.
 
-La CI prueba `pg_dump`/ `pg_restore` lógico y snapshots de estado cada 50 comandos. Este bundle todavía **no configura** backup remoto cifrado, archivado WAL/PITR, rotación off-site, RPO/RTO, restauración de región ni HA. Antes de tráfico real, conectar un destino de backup independiente, programar backups y pruebas de restauración, definir RPO/RTO y monitorizar la expiración de certificados.
+La CI prueba `pg_dump`/`pg_restore` lógico y snapshots de estado cada 50 comandos. Se agregó `database/ops/backup-encrypted-remote.sh`: genera un dump custom, lo cifra con age (clave pública `AGE_RECIPIENT`) y lo sube con rclone a `BACKUP_REMOTE`. No almacena la clave privada en el servidor ni en el repositorio. La CI verifica el roundtrip de cifrado/descifrado, pero no simula un proveedor remoto ni confirma credenciales, retención o restauración desde ese proveedor.
+
+Configuración operativa requerida antes de usarlo:
+- Instalar `postgresql-client`, `age` y `rclone` en el host de backup.
+- Guardar `AGE_RECIPIENT` como configuración no secreta y configurar las credenciales de rclone mediante un gestor de secretos o identidad de workload con permisos mínimos de escritura/lectura.
+- Definir `DATABASE_URL` y `BACKUP_REMOTE` en el entorno protegido del job. Ejecutar `bash database/ops/backup-encrypted-remote.sh` mediante un scheduler externo.
+- Conservar la identidad privada age fuera del servidor y probar periódicamente la restauración en una base aislada.
+
+Restauración manual: descargar el archivo `.dump.age` y su manifiesto con `rclone copyto`; validar el archivo con `sha256sum -c <archivo>.sha256`; descifrar con `age --decrypt --identity <identidad-privada> --output restore.dump <archivo>.dump.age`; restaurar con `pg_restore --exit-on-error --clean --if-exists --no-owner --no-acl --dbname "$RESTORE_DATABASE_URL" restore.dump`.
+
+Esto no implementa todavía archivado WAL/PITR, rotación/retención remota, alertas por fallos, RPO/RTO verificados, restauración de región ni HA. No considerar los backups remotos operativos hasta configurar el destino real y ejecutar una restauración de extremo a extremo.
 
 ## Alcance y limitaciones
 

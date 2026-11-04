@@ -163,13 +163,79 @@ function cookieValue(name,value,{httpOnly=false,secure=true,maxAge=0}={}) {
  return name+"="+encodeURIComponent(value)+"; Path=/; SameSite=Strict; Max-Age="+maxAge+
   (httpOnly?"; HttpOnly":"")+(secure?"; Secure":"");
 }
+function metricRoute(pathname){
+ if(pathname==="/health"||pathname==="/ready"||pathname==="/metrics")return pathname;
+ if(pathname==="/auth/login"||pathname==="/auth/me"||pathname==="/auth/logout")return pathname;
+ if(pathname==="/v1/sessions")return pathname;
+ if(/^\\/v1\\/sessions\\/\\d+\\/commands$/.test(pathname))return "/v1/sessions/:id/commands";
+ if(/^\\/v1\\/sessions\\/\\d+$/.test(pathname))return "/v1/sessions/:id";
+ return "/other";
+}
+function prometheusMetrics(requests,durations,inFlight){
+ const lines=[
+  "# HELP rc_http_requests_total Completed HTTP requests.",
+  "# TYPE rc_http_requests_total counter"
+ ];
+ for(const [key,value] of requests){
+  const [method,route,status]=JSON.parse(key);
+  lines.push(`rc_http_requests_total{method="${method}",route="${route}",status="${status}"} ${value}`);
+ }
+ lines.push("# HELP rc_http_request_duration_seconds HTTP request duration in seconds.");
+ lines.push("# TYPE rc_http_request_duration_seconds histogram");
+ const buckets=[0.005,0.01,0.025,0.05,0.1,0.25,0.5,1,2.5,5,10];
+ for(const [key,value] of durations){
+  const [method,route]=JSON.parse(key);
+  let cumulative=0;
+  for(let i=0;i<buckets.length;i++){
+   cumulative+=value.buckets[i];
+   lines.push(`rc_http_request_duration_seconds_bucket{method="${method}",route="${route}",le="${buckets[i]}"} ${cumulative}`);
+  }
+  lines.push(`rc_http_request_duration_seconds_bucket{method="${method}",route="${route}",le="+Inf"} ${value.count}`);
+  lines.push(`rc_http_request_duration_seconds_sum{method="${method}",route="${route}"} ${value.sum.toFixed(6)}`);
+  lines.push(`rc_http_request_duration_seconds_count{method="${method}",route="${route}"} ${value.count}`);
+ }
+ lines.push("# HELP rc_http_requests_in_flight Current requests being handled.");
+ lines.push("# TYPE rc_http_requests_in_flight gauge");
+ lines.push(`rc_http_requests_in_flight ${inFlight}`);
+ lines.push("# HELP rc_process_uptime_seconds Process uptime in seconds.");
+ lines.push("# TYPE rc_process_uptime_seconds gauge");
+ lines.push(`rc_process_uptime_seconds ${process.uptime().toFixed(3)}`);
+ return lines.join("\\n")+"\\n";
+}
 export function createRuntimeServer({pool,token,profile,allowedOrigins=(process.env.RC_ALLOWED_ORIGINS??"http://localhost:3000").split(",").map(value=>value.trim()).filter(Boolean),cookieSecure=process.env.RC_COOKIE_SECURE!=="false",sessionTtlSeconds=60*60*24*7,trustedProxyIps=(process.env.RC_TRUSTED_PROXY_IPS??"").split(",").map(value=>value.trim()).filter(Boolean)}){
  if(!pool)throw new TypeError("pool_required");
  if(!token)throw new TypeError("api_token_required");
+ const requestCounts=new Map(),requestDurations=new Map();
+ let requestsInFlight=0;
+ const durationBuckets=[0.005,0.01,0.025,0.05,0.1,0.25,0.5,1,2.5,5,10];
  return http.createServer(async(req,res)=>{
+  const started=process.hrtime.bigint();
+  requestsInFlight++;
+  res.once("finish",()=>{
+   requestsInFlight=Math.max(0,requestsInFlight-1);
+   const method=["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"].includes(req.method)?req.method:"OTHER";
+   let route="/other";
+   try{route=metricRoute(new URL(req.url,"http://localhost").pathname);}catch{}
+   const status=String(res.statusCode);
+   const requestKey=JSON.stringify([method,route,status]);
+   requestCounts.set(requestKey,(requestCounts.get(requestKey)||0)+1);
+   const durationKey=JSON.stringify([method,route]);
+   let metric=requestDurations.get(durationKey);
+   if(!metric){metric={buckets:Array(durationBuckets.length).fill(0),count:0,sum:0};requestDurations.set(durationKey,metric);}
+   const seconds=Number(process.hrtime.bigint()-started)/1e9;
+   metric.count++;metric.sum+=seconds;
+   const bucket=durationBuckets.findIndex(limit=>seconds<=limit);
+   if(bucket>=0)metric.buckets[bucket]++;
+  });
   try{
    const url=new URL(req.url,"http://localhost");
    if(req.method==="GET"&&url.pathname==="/health")return send(res,200,{ok:true,service:"restaurant-city-rebuild"});
+   if(req.method==="GET"&&url.pathname==="/metrics"){
+    if(!authorized(req,token))return send(res,401,{error:"unauthorized"});
+    const body=prometheusMetrics(requestCounts,requestDurations,requestsInFlight);
+    res.writeHead(200,{"content-type":"text/plain; version=0.0.4; charset=utf-8","content-length":Buffer.byteLength(body),"cache-control":"no-store"});
+    return res.end(body);
+   }
    if(req.method==="GET"&&url.pathname==="/ready"){
     try{await pool.query("SELECT 1");return send(res,200,{ok:true,database:"ready"});}
     catch{return send(res,503,{ok:false,database:"unavailable"});}

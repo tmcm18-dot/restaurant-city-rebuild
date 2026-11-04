@@ -56,6 +56,13 @@ El volumen `postgres_data` persiste la base; `caddy_data` y `caddy_config` conse
 
 La CI prueba `pg_dump`/`pg_restore` lógico y snapshots de estado cada 50 comandos. Se agregó `database/ops/backup-encrypted-remote.sh`: genera un dump custom, lo cifra con age (clave pública `AGE_RECIPIENT`) y lo sube con rclone a `BACKUP_REMOTE`. No almacena la clave privada en el servidor ni en el repositorio. La CI verifica el roundtrip de cifrado/descifrado, pero no simula un proveedor remoto ni confirma credenciales, retención o restauración desde ese proveedor.
 
+PITR / recuperación a un instante:
+- `database/ops/pitr-smoke.sh` levanta dos contenedores PostgreSQL 16 aislados, habilita `wal_level=replica` y `archive_mode=on`, genera un base backup, archiva WAL y restaura con `recovery.signal` + `recovery_target_time`.
+- La prueba inserta un registro antes del instante objetivo y otro después; exige que el restaurado contenga el primero y excluya el segundo. La CI ejecuta este smoke test usando Docker.
+- Es una validación local del mecanismo de recuperación, no una política de backup de producción. El despliegue Compose aún no configura `archive_mode`, `archive_command`, destino WAL remoto ni `restore_command` de producción.
+- Para PITR real se necesita un base backup periódico consistente y todos los segmentos WAL posteriores, almacenados fuera del host y protegidos/cifrados; la restauración debe ensayarse en un entorno aislado. Sin esos WAL no existe recuperación temporal garantizada.
+- RPO/RTO no están medidos ni garantizados. La prueba no cubre pérdida del host, credenciales de proveedor, retención, corrupción del repositorio remoto ni recuperación regional.
+
 Configuración operativa requerida antes de usarlo:
 - Instalar `postgresql-client`, `age` y `rclone` en el host de backup.
 - Guardar `AGE_RECIPIENT` como configuración no secreta y configurar las credenciales de rclone mediante un gestor de secretos o identidad de workload con permisos mínimos de escritura/lectura.

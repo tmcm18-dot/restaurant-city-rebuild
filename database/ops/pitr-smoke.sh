@@ -12,6 +12,7 @@ cleanup() {
 trap cleanup EXIT
 
 mkdir -p "$ROOT/wal" "$ROOT/base" "$ROOT/restore"
+chmod 0777 "$ROOT/wal" "$ROOT/base"
 docker run -d --name "$SOURCE" \
   -e POSTGRES_PASSWORD=pitr_test \
   -v "$ROOT/wal:/wal" \
@@ -28,7 +29,7 @@ for _ in $(seq 1 60); do
 done
 docker exec "$SOURCE" pg_isready -U postgres >/dev/null
 
-docker exec -e PGPASSWORD=pitr_test "$SOURCE" pg_basebackup -h 127.0.0.1 -U postgres -D /backup -X stream -c fast
+docker exec -u postgres -e PGPASSWORD=pitr_test "$SOURCE" pg_basebackup -h 127.0.0.1 -U postgres -D /backup -X stream -c fast
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "CREATE TABLE pitr_probe (event text PRIMARY KEY)"
 docker exec "$SOURCE" psql -U postgres -v ON_ERROR_STOP=1 -c "INSERT INTO pitr_probe VALUES ('before_target')"
 TARGET="$(docker exec "$SOURCE" psql -U postgres -X -A -t -c "SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US')")"
@@ -51,13 +52,16 @@ fi
 
 docker rm -f "$SOURCE" >/dev/null
 cp -a "$ROOT/base/." "$ROOT/restore/"
+chown -R 999:999 "$ROOT/restore"
 touch "$ROOT/restore/recovery.signal"
+chown 999:999 "$ROOT/restore/recovery.signal"
 cat >> "$ROOT/restore/postgresql.auto.conf" <<EOF
 restore_command = 'cp /wal/%f %p'
 recovery_target_time = '$TARGET'
 recovery_target_inclusive = 'true'
 recovery_target_action = 'promote'
 EOF
+chown 999:999 "$ROOT/restore/postgresql.auto.conf"
 
 docker run -d --name "$RESTORE" \
   -e POSTGRES_PASSWORD=pitr_test \

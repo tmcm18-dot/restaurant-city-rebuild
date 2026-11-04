@@ -19,6 +19,7 @@ The server listens on PORT (default 3000).
 ## Endpoints
 
 - GET /health — health check.
+- GET /metrics — protected Prometheus exposition for HTTP request counts, duration histograms, in-flight requests and process uptime. Requires `Authorization: Bearer RC_API_TOKEN`; route labels are normalized and never include session/player IDs. Metrics are in-memory and reset on process restart.
 - POST /v1/sessions — create player, restaurant and durable reconstruction session. Body: playerKey, optional displayName and restaurantName.
 - GET /v1/sessions/:id — read session state. Requires x-player-key.
 - POST /v1/sessions/:id/commands — apply a validated command. Requires x-player-key. Body: commandId, type and payload.

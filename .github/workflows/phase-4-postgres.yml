@@ -53,6 +53,10 @@ jobs:
         run: npm test
       - name: Verify durable command idempotency and event append
         run: psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/tests/phase-4-runtime-smoke.sql
+      - name: Install age encryption utility
+        run: sudo apt-get update && sudo apt-get install -y age
+      - name: Verify backup encryption and decryption roundtrip
+        run: bash database/ops/age-encryption-smoke.sh
       - name: Verify logical backup and restore
         env:
           RESTORE_DATABASE_URL: postgresql://rc:rc_test@localhost:5432/restaurant_city_restore_test

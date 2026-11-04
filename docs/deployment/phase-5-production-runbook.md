@@ -66,8 +66,11 @@ PITR / recuperación a un instante:
 Configuración operativa requerida antes de usarlo:
 - Instalar `postgresql-client`, `age` y `rclone` en el host de backup.
 - Guardar `AGE_RECIPIENT` como configuración no secreta y configurar las credenciales de rclone mediante un gestor de secretos o identidad de workload con permisos mínimos de escritura/lectura.
-- Definir `DATABASE_URL` y `BACKUP_REMOTE` en el entorno protegido del job. Ejecutar `bash database/ops/backup-encrypted-remote.sh` mediante un scheduler externo.
+- Definir `DATABASE_URL` y `BACKUP_REMOTE` en el entorno protegido del job. Ejecutar `bash database/ops/backup-encrypted-remote.sh` mediante un scheduler externo. El script ahora ejecuta `rclone check` para comparar los dos objetos subidos antes de informar éxito.
 - Conservar la identidad privada age fuera del servidor y probar periódicamente la restauración en una base aislada.
+- Verificación de último backup remoto: configurar `AGE_IDENTITY_FILE` (ruta protegida a la identidad privada) y ejecutar `bash database/ops/verify-encrypted-remote.sh`. El script descarga el backup y manifiesto, valida SHA-256, descifra con age y comprueba que `pg_restore --list` puede leer el catálogo. Puede fijarse `BACKUP_TIMESTAMP`; si se omite, selecciona el backup timestamped más reciente. Esto no sustituye una restauración completa en una base de prueba.
+- Retención remota: ejecutar primero `BACKUP_REMOTE=... RETENTION_DAYS=30 bash database/ops/backup-retention.sh` (modo dry-run). Revisar los candidatos. Para borrar, repetir con `RETENTION_APPLY=true`. Solo considera backups con manifiesto correspondiente; omite huérfanos. Los borrados son permanentes según el comportamiento del proveedor/rclone: confirmar versionado o política de recuperación del proveedor antes de habilitarlo en producción.
+- Programar la verificación remota después de cada backup y la retención en una tarea separada. Enviar stdout/stderr y el código de salida a la monitorización externa; el repositorio aún no incluye un servicio de alertas.
 
 Restauración manual: descargar el archivo `.dump.age` y su manifiesto con `rclone copyto`; validar el archivo con `sha256sum -c <archivo>.sha256`; descifrar con `age --decrypt --identity <identidad-privada> --output restore.dump <archivo>.dump.age`; restaurar con `pg_restore --exit-on-error --clean --if-exists --no-owner --no-acl --dbname "$RESTORE_DATABASE_URL" restore.dump`.
 

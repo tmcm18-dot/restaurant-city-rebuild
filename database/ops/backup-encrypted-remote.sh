@@ -24,4 +24,5 @@ age --recipient "$AGE_RECIPIENT" --output "$ENCRYPTED" "$DUMP"
 )
 rclone copyto "$ENCRYPTED" "$BACKUP_REMOTE/$(basename "$ENCRYPTED")"
 rclone copyto "$MANIFEST" "$BACKUP_REMOTE/$(basename "$MANIFEST")"
+rclone check "$TMP_DIR" "$BACKUP_REMOTE" --include "restaurant-city-$STAMP.dump.age" --include "restaurant-city-$STAMP.dump.age.sha256"
 printf 'ENCRYPTED_BACKUP_UPLOADED file=%s remote=%s/%s\n' "$(basename "$ENCRYPTED")" "$BACKUP_REMOTE" "$(basename "$ENCRYPTED")"

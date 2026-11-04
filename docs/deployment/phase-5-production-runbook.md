@@ -29,6 +29,12 @@ docker compose logs --tail=100 migrate api web
 
 El servicio `migrate` aplica los esquemas de Etapas 2, 4 y 5 sobre PostgreSQL antes de iniciar la API. La API no publica un puerto del host; Caddy es el único servicio expuesto. Caddy termina TLS, sirve el cliente estático y reenvía `/auth/*`, `/v1/*`, `/health` y `/ready` a la API.
 
+Observabilidad:
+- La API expone `GET /metrics` en formato Prometheus, protegido por `Authorization: Bearer RC_API_TOKEN`.
+- El endpoint no está publicado por Caddy; el scraper debe ejecutarse dentro de la red privada Docker y usar el secreto desde un gestor de secretos, nunca desde el navegador.
+- Incluye contadores HTTP, histogramas de latencia, solicitudes en curso y uptime. Las etiquetas usan rutas normalizadas (sin IDs); las métricas viven en memoria y se reinician al reiniciar la API.
+- Este endpoint no sustituye logs centralizados, alertas, trazas distribuidas ni almacenamiento histórico de métricas.
+
 Comprobaciones:
 - `https://DOMAIN/ready` debe devolver HTTP 200 y `database=ready`.
 - `https://DOMAIN/beta.html` debe servir el cliente Beta.
